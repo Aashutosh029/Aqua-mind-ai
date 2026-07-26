@@ -1,0 +1,58 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Environment Files & Secrets (STRICT SECURITY RULE)
+.env
+.env.*
+!.env.example
+
+# Cryptographic Keys & Certificates
+*.pem
+*.key
+*.p12
+
+# Cloud & Service Credentials
+credentials.json
+service-account.json
+secrets.json
+
+# Virtual Environments
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Streamlit & Notebooks
+.streamlit/
+.ipynb_checkpoints
+
+# IDEs & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Project-specific Ignore Rules
+datasets/*
+!datasets/.gitkeep
+reports/*
+!reports/.gitkeep
+
+# Trained ML Models & Artifacts
+models/*.pkl
+artifacts/
+
+# Logs & Token Caches
+logs/*.log
+backend/logs/
+.token_cache.json
+frontend/.token_cache.json
+
+frontend/logs/
+*.log

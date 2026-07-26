@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: aquamind_db
+    restart: always
+    environment:
+      POSTGRES_USER: aquamind_user
+      POSTGRES_PASSWORD: aquamind_password
+      POSTGRES_DB: aquamind_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aquamind_user -d aquamind_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: aquamind_backend
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://aquamind_user:aquamind_password@db:5432/aquamind_db
+      - DEBUG=True
+      - SECRET_KEY=development_secret_key
+      - JWT_SECRET_KEY=your_jwt_secret_key_here
+      - JWT_REFRESH_SECRET=your_jwt_refresh_secret_here
+      - SMTP_HOST=smtp.mailtrap.io
+      - SMTP_PORT=2525
+      - SMTP_USERNAME=mock_username
+      - SMTP_PASSWORD=mock_password
+      - SMTP_FROM_EMAIL=noreply@aquamind.io
+      - OPENWEATHER_API_KEY=your_openweather_api_key_here
+      - WEATHER_CACHE_MINUTES=60
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: aquamind_frontend
+    restart: always
+    ports:
+      - "8501:8501"
+    environment:
+      - BACKEND_API_URL=http://backend:8000/api/v1
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

@@ -1,0 +1,507 @@
+/* Global Styling Rules for AquaMind AI - Premium Climate-Tech Theme */
+
+/* 1. Global Font, Background and Animations Setup */
+@keyframes fade-in-page {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body, html, .stApp, [data-testid="stApp"], [data-testid="stAppViewContainer"], main {
+    font-family: var(--font-sans) !important;
+    color: var(--text-primary) !important;
+    background-color: var(--background-primary) !important;
+}
+
+/* Apply premium page lift transition globally to the main container */
+[data-testid="stAppViewBlockContainer"] {
+    animation: fade-in-page 0.6s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+[data-testid="stHeader"] {
+    background-color: transparent !important;
+}
+
+/* 2. Hide Sidebar Completely */
+[data-testid="stSidebar"] {
+    display: none !important;
+}
+
+[data-testid="stSidebarCollapseButton"] {
+    display: none !important;
+}
+
+/* 3. Center App and Adjust Width */
+[data-testid="stAppViewBlockContainer"] {
+    max-width: 1060px !important;
+    margin: 0 auto !important;
+    padding-top: 60px !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    padding-bottom: 160px !important;
+}
+
+/* 4. Typography Details */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display) !important;
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+    margin-top: 0px;
+    letter-spacing: -0.4px !important;
+}
+
+h1 { font-size: var(--font-size-title) !important; line-height: 1.25 !important; }
+h2 { font-size: var(--font-size-h2) !important; }
+h3 { font-size: var(--font-size-h3) !important; }
+
+/* Lucide Icon Base Styling */
+.lucide {
+    vertical-align: middle;
+    stroke-width: 1.75px;
+    color: var(--primary-color);
+}
+
+/* 5. Glassmorphic / Solid Containers (Premium Nature Cards) */
+.custom-card {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-lg) !important; /* 16px */
+    padding: var(--spacing-xl) !important;
+    margin-bottom: var(--spacing-xl) !important;
+    box-shadow: var(--box-shadow-sm) !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.custom-card:hover {
+    box-shadow: var(--box-shadow-md) !important;
+    transform: translateY(-4px) !important;
+    border-color: rgba(var(--primary-rgb), 0.5) !important;
+}
+
+/* 6. Metric Cards */
+.custom-metric-card {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-md) !important;
+    padding: var(--spacing-lg) !important;
+    box-shadow: var(--box-shadow-sm) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.custom-metric-card:hover {
+    box-shadow: var(--box-shadow-md) !important;
+    transform: translateY(-2px) !important;
+}
+
+.custom-metric-title {
+    font-size: var(--font-size-xs) !important;
+    color: var(--text-secondary) !important;
+    font-weight: 600 !important;
+    margin-bottom: var(--spacing-sm) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+}
+
+.custom-metric-value {
+    font-size: var(--font-size-title) !important;
+    font-family: var(--font-mono) !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+    line-height: 1.1;
+}
+
+.custom-metric-delta {
+    font-size: var(--font-size-xs) !important;
+    margin-top: var(--spacing-sm) !important;
+    font-weight: 600 !important;
+    font-family: var(--font-mono) !important;
+}
+
+.delta-up { color: var(--color-success) !important; }
+.delta-down { color: var(--color-error) !important; }
+
+/* 7. Custom Buttons */
+div.stButton>button {
+    background-color: var(--primary-color) !important;
+    color: #FFFFFF !important;
+    border-radius: var(--radius-md) !important; /* 12px */
+    border: none !important;
+    padding: 12px 24px !important;
+    font-family: var(--font-sans) !important;
+    font-weight: 600 !important;
+    font-size: var(--font-size-small) !important;
+    box-shadow: var(--box-shadow-sm) !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    width: auto !important;
+    margin: 0 auto !important;
+    display: block !important;
+}
+
+div.stButton>button:hover {
+    background-color: var(--primary-hover) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: var(--box-shadow-md) !important;
+}
+
+div.stButton>button:active {
+    background-color: var(--primary-active) !important;
+    transform: translateY(0px) !important;
+}
+
+/* Secondary Button styles */
+div.stButton>button[kind="secondary"] {
+    background-color: transparent !important;
+    color: var(--primary-color) !important;
+    border: 1px solid var(--primary-color) !important;
+    box-shadow: none !important;
+}
+
+div.stButton>button[kind="secondary"]:hover {
+    background-color: rgba(var(--primary-rgb), 0.05) !important;
+    border-color: var(--primary-hover) !important;
+    color: var(--primary-hover) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Danger/Destructive */
+div.stButton>button[kind="primary"][data-testid="stBaseButton-destructive"] {
+    background-color: var(--color-error) !important;
+}
+
+/* Wizard Progress Bar Stepper */
+.wizard-progress-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    padding: 12px 18px !important;
+    border-radius: var(--radius-md) !important;
+    margin-bottom: var(--spacing-xl) !important;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.wizard-step {
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    color: var(--text-secondary) !important;
+    opacity: 0.55 !important;
+    padding: 6px 12px !important;
+    border-radius: var(--radius-sm) !important;
+    transition: all 0.2s ease !important;
+    white-space: nowrap;
+    border: 1px solid transparent;
+}
+
+.wizard-step.active {
+    color: var(--primary-color) !important;
+    background-color: rgba(var(--primary-rgb), 0.1) !important;
+    opacity: 1 !important;
+    font-weight: 700 !important;
+    border: 1px solid var(--primary-color) !important;
+}
+
+.wizard-step.completed {
+    color: var(--secondary-color) !important;
+    background-color: rgba(var(--secondary-rgb), 0.08) !important;
+    opacity: 0.95 !important;
+    font-weight: 700 !important;
+    border: 1px dashed var(--secondary-color) !important;
+}
+
+.wizard-step.upcoming {
+    color: var(--text-secondary) !important;
+    opacity: 0.5 !important;
+}
+
+/* Step Card Visuals */
+.step-card {
+    background-color: var(--card-bg) !important;
+    padding: 24px !important;
+    border-radius: var(--radius-lg) !important;
+    border: 1px solid var(--border-color) !important;
+    transition: all 0.2s ease !important;
+    text-align: center;
+    height: 100%;
+}
+
+.step-card:hover {
+    transform: translateY(-2px) !important;
+    border-color: rgba(var(--primary-rgb), 0.3) !important;
+    box-shadow: var(--box-shadow-sm) !important;
+}
+
+/* 9. Fixed Bottom Navigation Layout - Floating macOS Dock style */
+div[data-testid="stHorizontalBlock"]:has(button[key="footer_prev_btn"]),
+div[data-testid="stHorizontalBlock"]:has(button[key="footer_next_btn"]) {
+    position: fixed !important;
+    bottom: 24px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: calc(100% - 60px) !important;
+    max-width: 1020px !important;
+    background-color: rgba(var(--background-primary-rgb), 0.85) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-full) !important;
+    padding: 12px 32px !important;
+    z-index: 9999 !important;
+    box-shadow: var(--box-shadow-lg) !important;
+    margin: 0 !important;
+}
+
+div[data-testid="stHorizontalBlock"]:has(button[key="footer_prev_btn"]) > div[data-testid="column"] {
+    display: flex !important;
+    align-items: center !important;
+}
+
+div[data-testid="stHorizontalBlock"]:has(button[key="footer_prev_btn"]) button {
+    padding: 12px 24px !important;
+    font-size: var(--font-size-small) !important;
+    border-radius: var(--radius-md) !important;
+    box-shadow: var(--box-shadow-sm) !important;
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color) !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+div[data-testid="stHorizontalBlock"]:has(button[key="footer_prev_btn"]) button:hover {
+    border-color: var(--primary-color) !important;
+    color: var(--primary-color) !important;
+    background-color: rgba(var(--primary-rgb), 0.05) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: var(--box-shadow-md) !important;
+}
+
+/* 10. Shimmering Skeletons Loading States */
+@keyframes skeleton-shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.skeleton {
+    background: linear-gradient(90deg, rgba(var(--border-rgb), 0.15) 25%, rgba(var(--border-rgb), 0.3) 50%, rgba(var(--border-rgb), 0.15) 75%) !important;
+    background-size: 200% 100% !important;
+    animation: skeleton-shimmer 1.5s infinite linear !important;
+}
+
+.skeleton-hero { height: 380px !important; border-radius: var(--radius-lg) !important; margin-bottom: 40px !important; }
+.skeleton-card { height: 160px !important; border-radius: var(--radius-md) !important; margin-bottom: 20px !important; }
+.skeleton-chart { height: 220px !important; border-radius: var(--radius-md) !important; margin-bottom: 20px !important; }
+.skeleton-text { border-radius: var(--radius-sm) !important; }
+.skeleton-text.title { height: 24px !important; margin-bottom: 16px !important; }
+.skeleton-text.body { height: 14px !important; margin-bottom: 10px !important; }
+
+/* Status Badges */
+.status-badge {
+    display: inline-block !important;
+    padding: 4px 10px !important;
+    border-radius: var(--radius-full) !important;
+    font-size: var(--font-size-xs) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+}
+
+/* Cinematic Welcome Hero Style */
+.cinematic-hero {
+    position: relative !important;
+    width: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: var(--radius-lg) !important;
+    overflow: hidden !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-direction: column !important;
+    text-align: center !important;
+    padding: 20px !important;
+    margin-bottom: 40px !important;
+    box-shadow: var(--box-shadow-md) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.cinematic-hero::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.55)) !important;
+    z-index: 1 !important;
+}
+
+.hero-content {
+    position: relative !important;
+    z-index: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center;
+}
+
+/* Force light color for text on cinematic or welcome hero banners */
+.cinematic-hero h1, .cinematic-hero p, .hero-content h1, .hero-content p {
+    color: #ffffff !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* 11. Form Components Styling Standardization */
+div[data-baseweb="input"] > div,
+div[data-baseweb="select"] > div,
+div[data-baseweb="textarea"] > div {
+    border-radius: var(--radius-md) !important;
+    border: 1px solid var(--border-color) !important;
+    background-color: var(--card-bg) !important;
+    min-height: 44px !important;
+    padding: 0 12px !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+div[data-baseweb="input"] > div:focus-within,
+div[data-baseweb="select"] > div:focus-within,
+div[data-baseweb="textarea"] > div:focus-within {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.2) !important;
+}
+
+div[data-baseweb="checkbox"] label {
+    font-family: var(--font-sans) !important;
+    font-size: var(--font-size-small) !important;
+}
+
+/* 12. Progress Bars Overrides */
+div[data-testid="stProgressBar"] > div > div {
+    background-color: #E5E7EB !important; /* Neutral track */
+    border-radius: var(--radius-full) !important;
+}
+
+div[data-testid="stProgressBar"] > div > div > div {
+    background-color: var(--primary-color) !important; /* Green fill */
+    border-radius: var(--radius-full) !important;
+}
+
+/* Guest Navigation active primary buttons */
+.guest-nav-marker + div[data-testid="stHorizontalBlock"] div[data-testid="column"] button[class*="primary"] {
+    background-color: var(--primary-color) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    box-shadow: var(--box-shadow-sm) !important;
+}
+.guest-nav-marker + div[data-testid="stHorizontalBlock"] div[data-testid="column"] button[class*="primary"]:hover {
+    background-color: var(--primary-hover) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: var(--box-shadow-md) !important;
+}
+
+/* 13. Reusable Typography & Layout Utilities (Design System) */
+.text-center { text-align: center !important; }
+.text-primary { color: var(--text-primary) !important; }
+.text-secondary { color: var(--text-secondary) !important; }
+.text-accent { color: var(--primary-color) !important; }
+.text-success { color: var(--color-success) !important; }
+.text-warning { color: var(--color-warning) !important; }
+.text-error { color: var(--color-error) !important; }
+
+/* Flexbox Layouts */
+.flex-center {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+.flex-align-center {
+    display: flex !important;
+    align-items: center !important;
+}
+.gap-sm { gap: 8px !important; }
+.gap-md { gap: 16px !important; }
+
+/* Spacing Utilities */
+.mb-xs { margin-bottom: var(--spacing-xs) !important; }
+.mb-sm { margin-bottom: var(--spacing-sm) !important; }
+.mb-md { margin-bottom: var(--spacing-md) !important; }
+.mb-lg { margin-bottom: var(--spacing-lg) !important; }
+.mb-xl { margin-bottom: var(--spacing-xl) !important; }
+.mt-sm { margin-top: var(--spacing-sm) !important; }
+.mt-md { margin-top: var(--spacing-md) !important; }
+.mt-lg { margin-top: var(--spacing-lg) !important; }
+.mt-xl { margin-top: var(--spacing-xl) !important; }
+
+/* Typography Hierarchy */
+.display-title {
+    font-family: var(--font-display) !important;
+    font-size: 2.2rem !important;
+    font-weight: 800 !important;
+    color: var(--text-primary) !important;
+    line-height: 1.2 !important;
+}
+.display-subtitle {
+    font-family: var(--font-sans) !important;
+    font-size: 1.1rem !important;
+    color: var(--text-secondary) !important;
+    line-height: 1.5 !important;
+}
+.section-title {
+    font-family: var(--font-display) !important;
+    color: var(--primary-color) !important;
+    font-size: var(--font-size-h2) !important;
+    font-weight: 700 !important;
+    margin-bottom: var(--spacing-sm) !important;
+}
+.section-subtitle {
+    font-family: var(--font-sans) !important;
+    color: var(--text-secondary) !important;
+    font-size: var(--font-size-small) !important;
+}
+.page-header {
+    font-family: var(--font-display) !important;
+    margin-bottom: var(--spacing-lg) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+.divider {
+    border-top: 1px solid var(--border-color) !important;
+    margin: var(--spacing-lg) 0 !important;
+    border-bottom: none !important;
+    border-left: none !important;
+    border-right: none !important;
+}
+
+/* 14. Table Utilities */
+.info-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-family: var(--font-sans) !important;
+    font-size: 0.95rem !important;
+}
+.info-table tr {
+    border-bottom: 1px solid var(--border-color) !important;
+}
+.info-table td {
+    padding: 12px 0 !important;
+    color: var(--text-primary) !important;
+}
+.info-table td.label {
+    font-weight: 600 !important;
+    color: var(--text-secondary) !important;
+    width: 35% !important;
+}
+.info-table td.mono {
+    font-family: var(--font-mono) !important;
+}
+
