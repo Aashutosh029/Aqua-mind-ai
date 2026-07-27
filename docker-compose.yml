@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   db:
     image: postgres:15-alpine
@@ -38,8 +36,8 @@ services:
       - SMTP_USERNAME=mock_username
       - SMTP_PASSWORD=mock_password
       - SMTP_FROM_EMAIL=noreply@aquamind.io
-      - OPENWEATHER_API_KEY=your_openweather_api_key_here
-      - WEATHER_CACHE_MINUTES=60
+      - OPENWEATHER_API_KEY=${OPENWEATHER_API_KEY}
+      - WEATHER_CACHE_MINUTES=5
     depends_on:
       db:
         condition: service_healthy
