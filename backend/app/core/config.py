@@ -36,7 +36,7 @@ class Settings(BaseSettings):
     SMTP_FROM_EMAIL: str = Field(..., description="Sender email address for SMTP messages")
 
     OPENWEATHER_API_KEY: str = Field(..., description="API Key for OpenWeather")
-    WEATHER_CACHE_MINUTES: int = Field(60, description="Weather cache expiry in minutes")
+    WEATHER_CACHE_MINUTES: int = Field(5, description="Weather cache expiry in minutes")
 
     # Gemini Integration
     GEMINI_API_KEY: str = Field(..., description="Google Gemini API Key")

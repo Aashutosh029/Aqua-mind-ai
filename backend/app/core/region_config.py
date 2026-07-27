@@ -18,7 +18,11 @@ ALL_ML_CROPS: Set[str] = {
 # Regional Eligible Crops Map
 REGION_CROP_ELIGIBILITY: Dict[str, Set[str]] = {
     "ALL": ALL_ML_CROPS,  # Developer / Testing mode - all 22 crops eligible
-    "RAJASTHAN": ALL_ML_CROPS,  # Full crop catalog access for Rajasthan Decision Support
+    "RAJASTHAN": {
+        "blackgram", "chickpea", "cotton", "grapes", "kidneybeans", "lentil", "maize", "mango",
+        "mothbeans", "mungbean", "muskmelon", "orange", "papaya", "pigeonpeas", "pomegranate",
+        "rice", "watermelon"
+    },
     "KARNATAKA": {
         "coffee", "cotton", "rice", "maize", "coconut", "banana", "mango",
         "pomegranate", "pigeonpeas", "blackgram", "chickpea"

@@ -80,36 +80,73 @@ RAJASTHAN_DISTRICT_COORDINATES = {
 }
 
 # --------------------------------------------------------------------------
-# FALLBACK AGRONOMIC CROP CATALOG METADATA
+# DISTRICT KHARIF RAINFALL BASELINES (in mm)
 # --------------------------------------------------------------------------
+DISTRICT_KHARIF_RAINFALL_BASELINE: Dict[str, float] = {
+    "jaisalmer": 160.0,
+    "barmer": 220.0,
+    "bikaner": 240.0,
+    "churu": 280.0,
+    "jodhpur": 300.0,
+    "nagaur": 320.0,
+    "jalore": 350.0,
+    "ajmer": 420.0,
+    "tonk": 480.0,
+    "jaipur": 450.0,
+    "sikar": 380.0,
+    "jhunjhunu": 380.0,
+    "pali": 400.0,
+    "sirohi": 500.0,
+    "alwar": 520.0,
+    "dausa": 500.0,
+    "udaipur": 650.0,
+    "bhilwara": 580.0,
+    "chittorgarh": 680.0,
+    "bundi": 620.0,
+    "kota": 720.0,
+    "baran": 800.0,
+    "jhalawar": 850.0,
+    "banswara": 920.0,
+    "dungarpur": 750.0,
+    "pratapgarh": 820.0,
+    "rajsamand": 550.0,
+    "sawai madhopur": 580.0,
+    "karauli": 560.0,
+    "bharatpur": 540.0,
+    "dholpur": 560.0,
+    "sri ganganagar": 220.0,
+    "hanumangarh": 240.0
+}
+
+# --------------------------------------------------------------------------
+# CROP AGRONOMIC OPTIMAL PROFILES
+# --------------------------------------------------------------------------
+CROP_AGRONOMIC_PROFILES: Dict[str, Dict[str, Any]] = {
+    "mothbeans": {"season": "Kharif", "water": 250.0, "opt_temp": 32.0, "opt_hum": 45.0, "opt_ph": 6.8, "n": 20, "p": 40, "k": 20},
+    "mungbean": {"season": "Kharif", "water": 300.0, "opt_temp": 30.0, "opt_hum": 50.0, "opt_ph": 6.5, "n": 20, "p": 40, "k": 20},
+    "blackgram": {"season": "Kharif", "water": 350.0, "opt_temp": 29.0, "opt_hum": 55.0, "opt_ph": 6.5, "n": 25, "p": 50, "k": 20},
+    "maize": {"season": "Kharif", "water": 500.0, "opt_temp": 26.0, "opt_hum": 65.0, "opt_ph": 6.5, "n": 90, "p": 45, "k": 45},
+    "pigeonpeas": {"season": "Kharif", "water": 600.0, "opt_temp": 28.0, "opt_hum": 60.0, "opt_ph": 6.8, "n": 30, "p": 60, "k": 30},
+    "kidneybeans": {"season": "Kharif", "water": 450.0, "opt_temp": 22.0, "opt_hum": 55.0, "opt_ph": 5.8, "n": 20, "p": 60, "k": 20},
+    "cotton": {"season": "Kharif", "water": 700.0, "opt_temp": 31.0, "opt_hum": 50.0, "opt_ph": 7.2, "n": 120, "p": 60, "k": 60},
+    "rice": {"season": "Kharif", "water": 1200.0, "opt_temp": 26.0, "opt_hum": 80.0, "opt_ph": 6.0, "n": 120, "p": 60, "k": 40},
+    "papaya": {"season": "Kharif", "water": 800.0, "opt_temp": 28.0, "opt_hum": 70.0, "opt_ph": 6.5, "n": 100, "p": 50, "k": 50},
+    "pomegranate": {"season": "Kharif", "water": 600.0, "opt_temp": 33.0, "opt_hum": 40.0, "opt_ph": 7.5, "n": 40, "p": 20, "k": 40},
+    "chickpea": {"season": "Rabi", "water": 300.0, "opt_temp": 20.0, "opt_hum": 45.0, "opt_ph": 6.8, "n": 40, "p": 60, "k": 80},
+    "lentil": {"season": "Rabi", "water": 350.0, "opt_temp": 18.0, "opt_hum": 50.0, "opt_ph": 6.8, "n": 20, "p": 40, "k": 20},
+    "wheat": {"season": "Rabi", "water": 450.0, "opt_temp": 19.0, "opt_hum": 55.0, "opt_ph": 6.5, "n": 100, "p": 50, "k": 40},
+    "mustard": {"season": "Rabi", "water": 300.0, "opt_temp": 18.0, "opt_hum": 50.0, "opt_ph": 6.8, "n": 80, "p": 40, "k": 40},
+    "grapes": {"season": "Rabi", "water": 700.0, "opt_temp": 22.0, "opt_hum": 60.0, "opt_ph": 6.5, "n": 30, "p": 70, "k": 40},
+    "muskmelon": {"season": "Zaid", "water": 300.0, "opt_temp": 33.0, "opt_hum": 40.0, "opt_ph": 6.5, "n": 100, "p": 50, "k": 50},
+    "watermelon": {"season": "Zaid", "water": 350.0, "opt_temp": 34.0, "opt_hum": 40.0, "opt_ph": 6.5, "n": 100, "p": 50, "k": 50},
+    "mango": {"season": "Perennial", "water": 1000.0, "opt_temp": 30.0, "opt_hum": 50.0, "opt_ph": 6.5, "n": 40, "p": 20, "k": 30},
+    "orange": {"season": "Perennial", "water": 900.0, "opt_temp": 27.0, "opt_hum": 55.0, "opt_ph": 6.5, "n": 30, "p": 10, "k": 10},
+}
+
+# Fallback crop catalog mapping
 DEFAULT_CROP_CATALOG = {
-    "muskmelon": {"season": "Zaid", "water_requirement": 300.0},
-    "watermelon": {"season": "Zaid", "water_requirement": 350.0},
-    "papaya": {"season": "Kharif", "water_requirement": 800.0},
-    "rice": {"season": "Kharif", "water_requirement": 1200.0},
-    "maize": {"season": "Kharif", "water_requirement": 500.0},
-    "chickpea": {"season": "Rabi", "water_requirement": 350.0},
-    "kidneybeans": {"season": "Kharif", "water_requirement": 450.0},
-    "pigeonpeas": {"season": "Kharif", "water_requirement": 600.0},
-    "mothbeans": {"season": "Kharif", "water_requirement": 250.0},
-    "mungbean": {"season": "Kharif", "water_requirement": 300.0},
-    "blackgram": {"season": "Kharif", "water_requirement": 350.0},
-    "lentil": {"season": "Rabi", "water_requirement": 350.0},
-    "pomegranate": {"season": "Kharif", "water_requirement": 600.0},
-    "banana": {"season": "Perennial", "water_requirement": 1500.0},
-    "mango": {"season": "Perennial", "water_requirement": 1000.0},
-    "grapes": {"season": "Rabi", "water_requirement": 700.0},
-    "apple": {"season": "Rabi", "water_requirement": 800.0},
-    "orange": {"season": "Perennial", "water_requirement": 900.0},
-    "coconut": {"season": "Perennial", "water_requirement": 1400.0},
-    "cotton": {"season": "Kharif", "water_requirement": 700.0},
-    "jute": {"season": "Kharif", "water_requirement": 1000.0},
-    "coffee": {"season": "Perennial", "water_requirement": 1200.0},
-    "wheat": {"season": "Rabi", "water_requirement": 450.0},
-    "mustard": {"season": "Rabi", "water_requirement": 300.0},
-    "pearl millet": {"season": "Kharif", "water_requirement": 280.0},
-    "sorghum": {"season": "Kharif", "water_requirement": 400.0},
-    "cluster bean": {"season": "Kharif", "water_requirement": 250.0},
+    crop: {"season": meta["season"], "water_requirement": meta["water"]}
+    for crop, meta in CROP_AGRONOMIC_PROFILES.items()
 }
 
 
@@ -124,30 +161,106 @@ class RecommendationService:
     ML prediction inference, and structured agronomic recommendations.
     """
 
-    def _calibrate_suitability_scores(self, raw_tuples: List[tuple]) -> List[tuple]:
+    def _calculate_crop_suitability_and_breakdown(
+        self,
+        crop_name: str,
+        raw_ml_prob: float,
+        top_ml_prob: float,
+        crop_response: Optional[CropResponse],
+        requested_season: Optional[str],
+        district_name: str,
+        soil_n: float, soil_p: float, soil_k: float, soil_ph: float,
+        temperature: float, humidity: float, rainfall: float,
+        water_level: float
+    ) -> Tuple[float, Dict[str, float]]:
         """
-        Calibrates raw 22-class ML probability vectors into interpretable agronomic suitability scores.
-        Preserves strict descending ranking order.
+        Computes a crop-differentiated scientific suitability score (0.0 to 1.0) and breakdown factor dictionary.
+        Weights:
+        - Season Compatibility (+20%)
+        - ML Prediction Model (+30%)
+        - Crop-Specific Weather Fit: Temp & Humidity (+20%)
+        - Crop-Specific Soil Fit: N-P-K & pH (+15%)
+        - Crop-Differentiated Water & Groundwater Security (+15%)
+        - Water Deficit & Drought Penalties (0% to -25%)
         """
-        if not raw_tuples:
-            return []
+        norm_key = crop_name.lower().strip().replace('_', ' ').replace('-', ' ')
+        profile = CROP_AGRONOMIC_PROFILES.get(norm_key, {
+            "season": crop_response.season if crop_response else "Kharif",
+            "water": crop_response.water_requirement if crop_response else 400.0,
+            "opt_temp": 28.0, "opt_hum": 55.0, "opt_ph": 6.5, "n": 50, "p": 40, "k": 30
+        })
 
-        p1 = raw_tuples[0][1]
-        if p1 <= 0:
-            return raw_tuples
+        crop_season = profile["season"]
+        req_water = profile["water"]
 
-        s1 = min(0.96, max(0.65, p1 + 0.35))
+        # 1. Season Match Score (Max +20%)
+        if not requested_season or requested_season.lower() in ("any season", "all seasons", "any", "all", "none"):
+            season_score = 20.0
+        elif crop_season.lower() == requested_season.lower() or crop_season.lower() == "perennial":
+            season_score = 20.0
+        else:
+            season_score = 3.0
 
-        calibrated = []
-        for i, (crop_name, pi) in enumerate(raw_tuples):
-            if i == 0:
-                score = s1
-            else:
-                ratio = max(0.0, pi / p1)
-                score = max(0.15, s1 * (ratio ** 0.6))
-            calibrated.append((crop_name, round(score, 4)))
+        # 2. ML Prediction & Probability Score (Max +30%)
+        if top_ml_prob > 0:
+            rel_ratio = max(0.01, raw_ml_prob / top_ml_prob)
+            ml_score = round(30.0 * (rel_ratio ** 0.75), 1)
+        else:
+            ml_score = 15.0
 
-        return calibrated
+        # 3. Crop-Specific Weather Fit: Temperature & Humidity (Max +20%)
+        t_opt = profile["opt_temp"]
+        h_opt = profile["opt_hum"]
+        temp_fit = max(0.0, 15.0 - abs(temperature - t_opt) * 0.7)
+        hum_fit = max(0.0, 5.0 - abs(humidity - h_opt) * 0.15)
+        weather_score = round(temp_fit + hum_fit, 1)
+
+        # 4. Crop-Specific Soil Fit: N-P-K & pH (Max +15%)
+        ph_opt = profile["opt_ph"]
+        ph_fit = max(0.0, 5.0 - abs(soil_ph - ph_opt) * 2.0)
+        n_ratio = min(1.0, soil_n / max(1.0, profile["n"]))
+        p_ratio = min(1.0, soil_p / max(1.0, profile["p"]))
+        k_ratio = min(1.0, soil_k / max(1.0, profile["k"]))
+        npk_fit = 10.0 * (0.4 * n_ratio + 0.3 * p_ratio + 0.3 * k_ratio)
+        soil_score = round(ph_fit + npk_fit, 1)
+
+        # 5. Crop-Differentiated Groundwater & Water Security (Max +15%)
+        gw_status = get_groundwater_status(water_level)
+        dist_key = district_name.lower().strip()
+        base_rain = DISTRICT_KHARIF_RAINFALL_BASELINE.get(dist_key, 450.0)
+        
+        # Low water crops (<= 350mm) vs High water crops (> 500mm)
+        if req_water <= 350.0:
+            gw_score = 15.0
+            water_deficit_penalty = 0.0
+            drought_penalty = 0.0 if (gw_status in ("Healthy", "Moderate") or base_rain >= 250) else 5.0
+        elif req_water <= 600.0:
+            gw_score = 15.0 if gw_status in ("Healthy", "Moderate") else 9.0
+            deficit_mm = max(0.0, req_water - (base_rain + 150.0))
+            water_deficit_penalty = min(8.0, deficit_mm * 0.02)
+            drought_penalty = 0.0 if gw_status == "Healthy" else 5.0
+        else:  # High water requirement crops (Rice, Cotton, Sugarcane)
+            gw_score = 15.0 if gw_status == "Healthy" else (8.0 if gw_status == "Moderate" else 4.0)
+            deficit_mm = max(0.0, req_water - (base_rain + 100.0))
+            water_deficit_penalty = min(15.0, deficit_mm * 0.025)
+            drought_penalty = 0.0 if gw_status == "Healthy" else 10.0
+
+        total_score_pct = season_score + ml_score + weather_score + soil_score + gw_score - water_deficit_penalty - drought_penalty
+        total_score_pct = max(30.0, min(96.0, total_score_pct))
+        final_score = round(total_score_pct / 100.0, 4)
+
+        breakdown = {
+            "Season": season_score,
+            "ML_Model": ml_score,
+            "Weather": weather_score,
+            "Soil": soil_score,
+            "Groundwater": gw_score,
+            "Water_Deficit": -round(water_deficit_penalty, 1),
+            "Drought_Penalty": -round(drought_penalty, 1),
+            "Final_Score_Pct": round(total_score_pct, 1)
+        }
+
+        return final_score, breakdown
 
     async def generate_recommendations(
         self, db: AsyncSession, request: RecommendationRequest
@@ -187,7 +300,26 @@ class RecommendationService:
         soil_k = request.soil_potassium if request.soil_potassium is not None else 43.0
         soil_ph = request.soil_ph if request.soil_ph is not None else 6.5
 
-        # 5. Invoke Crop Prediction ML Model Service
+        # 5. Compute District-Specific Effective Cumulative Seasonal Water Availability (in mm)
+        dist_key = district_obj.district_name.lower().strip()
+        season_name = (request.season.strip() if request.season else "Kharif").lower()
+        if "kharif" in season_name:
+            base_rain = DISTRICT_KHARIF_RAINFALL_BASELINE.get(dist_key, 450.0)
+        elif "zaid" in season_name:
+            base_rain = 300.0
+        elif "rabi" in season_name:
+            base_rain = 250.0
+        else:
+            base_rain = DISTRICT_KHARIF_RAINFALL_BASELINE.get(dist_key, 400.0)
+
+        gw_supplement = 250.0 if water_level >= -10.0 else (150.0 if water_level >= -20.0 else 50.0)
+        
+        if request.rainfall_override is not None:
+            effective_rainfall = float(request.rainfall_override)
+        else:
+            effective_rainfall = base_rain + (float(rainfall) * 10.0) + gw_supplement
+
+        # 6. Invoke Crop Prediction ML Model Service with Effective Water Input
         prediction_request = CropPredictionRequest(
             n=soil_n,
             p=soil_p,
@@ -195,7 +327,7 @@ class RecommendationService:
             temperature=temperature,
             humidity=humidity,
             ph=soil_ph,
-            rainfall=rainfall,
+            rainfall=effective_rainfall,
         )
 
         crop_prediction_service.ensure_model_loaded()
@@ -207,7 +339,7 @@ class RecommendationService:
 
             primary_crop = str(pred_result.get("prediction"))
             primary_confidence = float(pred_result.get("confidence") or 1.0)
-            probs_dict = pred_result.get("probabilities_dict")
+            probs_dict = pred_result.get("probabilities_dict") or {primary_crop: primary_confidence}
         except ModelNotLoadedError as e:
             logger.error(f"[RECOMMENDATION] Model load failure: {e}")
             raise RecommendationError(f"Model loading failure: {str(e)}") from e
@@ -221,82 +353,83 @@ class RecommendationService:
             logger.exception(f"[RECOMMENDATION] Unexpected error during model inference: {e}")
             raise RecommendationError(f"Prediction failed: An unexpected error occurred during prediction.") from e
 
-        # 6. Prepare Multi-Crop Recommendations List & Calibrate Scores
-        recommendations_tuples = []
-        if probs_dict:
-            sorted_crops = sorted(probs_dict.items(), key=lambda x: x[1], reverse=True)
-            for crop_name, score in sorted_crops:
-                if score >= 0.05 or crop_name.lower() == primary_crop.lower():
-                    recommendations_tuples.append((crop_name, score))
-        else:
-            recommendations_tuples.append((primary_crop, primary_confidence))
+        # 7. Prepare Multi-Crop Recommendations List
+        sorted_crops = sorted(probs_dict.items(), key=lambda x: x[1], reverse=True)
+        top_ml_prob = sorted_crops[0][1] if sorted_crops else 1.0
 
-        # Calibrate raw probabilities into interpretable suitability scores
-        recommendations_tuples = self._calibrate_suitability_scores(recommendations_tuples)
-
-        # Region Eligibility Filter (Phase 3 & 4)
+        # Region Eligibility Filter
         target_region = request.region or request.additional_filters.get("region") or "ALL"
         eligible_crops = get_eligible_crops_for_region(target_region)
 
         filtered_by_region = []
-        for crop_name, score in recommendations_tuples:
+        for crop_name, raw_prob in sorted_crops:
             norm_crop = crop_name.lower().strip().replace('_', ' ').replace('-', ' ')
             if norm_crop in eligible_crops or target_region.upper() in ("ALL", "DEVELOPER"):
-                filtered_by_region.append((crop_name, score))
+                filtered_by_region.append((crop_name, raw_prob))
 
-        # Normalized case-insensitive batched lookup for crop_details
+        # Case-insensitive lookup for crop metadata
         crop_details_map = await self._build_crop_lookup(db, filtered_by_region)
 
         gw_status = get_groundwater_status(water_level)
-
-        # Optional Season Filtering (Phase 1 & 2)
         requested_season = request.season.strip() if request.season else None
         skip_season_filter = not requested_season or requested_season.lower() in ("any season", "all seasons", "any", "all", "none")
 
         crop_recs: List[CropRecommendation] = []
-        for crop_name, score in filtered_by_region:
+        for crop_name, raw_prob in filtered_by_region:
             norm_key = crop_name.lower().strip().replace('_', ' ').replace('-', ' ')
             crop_response = crop_details_map.get(norm_key)
 
-            # Filter by season if specified and not 'Any Season'
+            # Filter by season if specified
             if not skip_season_filter and crop_response:
-                if crop_response.season.lower() != requested_season.lower():
+                if crop_response.season.lower() != requested_season.lower() and crop_response.season.lower() != "perennial":
                     continue
 
-            # Generate crop-specific agronomic justification reasons
+            # Calculate multi-factor calibrated suitability score and breakdown
+            calibrated_score, breakdown = self._calculate_crop_suitability_and_breakdown(
+                crop_name=crop_name,
+                raw_ml_prob=raw_prob,
+                top_ml_prob=top_ml_prob,
+                crop_response=crop_response,
+                requested_season=requested_season,
+                district_name=district_obj.district_name,
+                soil_n=soil_n, soil_p=soil_p, soil_k=soil_k, soil_ph=soil_ph,
+                temperature=temperature, humidity=humidity, rainfall=rainfall,
+                water_level=water_level
+            )
+
+            # Generate agronomic justification reasons with score breakdown
             reasons = self._generate_crop_reasons(
                 crop_name=crop_name,
-                score=score,
+                score=calibrated_score,
+                breakdown=breakdown,
                 crop_response=crop_response,
-                soil_n=soil_n,
-                soil_p=soil_p,
-                soil_k=soil_k,
-                soil_ph=soil_ph,
-                temperature=temperature,
-                rainfall=rainfall,
-                water_level=water_level,
-                gw_status=gw_status,
+                soil_n=soil_n, soil_p=soil_p, soil_k=soil_k, soil_ph=soil_ph,
+                temperature=temperature, rainfall=rainfall,
+                water_level=water_level, gw_status=gw_status,
                 season_filter=request.season
             )
 
             crop_recs.append(
                 CropRecommendation(
                     crop_name=crop_name,
-                    suitability_score=round(score, 4),
+                    suitability_score=round(calibrated_score, 4),
                     crop_details=crop_response,
                     reasons=reasons,
                 )
             )
 
-        # 7. Calculate Water Management Advice using standardized categories
+        # Sort recommendations descending by calibrated suitability score
+        crop_recs.sort(key=lambda c: c.suitability_score, reverse=True)
+
+        # 8. Calculate Water Management Advice
         groundwater_status, irrigation_required, irrigation_strategy, predicted_water_deficit = self._calculate_water_advice(
             water_level, rainfall, crop_recs
         )
 
-        # 8. Generate Dynamic Environmental Alerts
+        # 9. Generate Dynamic Environmental Alerts
         self._generate_alerts(alerts, using_weather_fallback, using_gw_fallback, water_level, rainfall, temperature, soil_ph)
 
-        # 9. Format response payload with zero nulls
+        # 10. Format response payload
         return self._build_response(
             district_obj=district_obj,
             crop_recs=crop_recs,
@@ -469,6 +602,7 @@ class RecommendationService:
         self,
         crop_name: str,
         score: float,
+        breakdown: Optional[Dict[str, float]],
         crop_response: Optional[CropResponse],
         soil_n: float,
         soil_p: float,
@@ -481,7 +615,7 @@ class RecommendationService:
         season_filter: Optional[str]
     ) -> List[str]:
         """
-        Generates 3-5 rich, crop-specific agronomic justification reasons.
+        Generates 3-5 rich, crop-specific agronomic justification reasons plus detailed factor breakdown.
         """
         reasons = []
         c_title = crop_name.title()
@@ -510,6 +644,19 @@ class RecommendationService:
             reasons.append(f"{c_title} grows well in neutral to slightly alkaline soil (pH {soil_ph:.1f}); apply organic compost.")
 
         reasons.append(f"Ambient temperature ({temperature:.1f}°C) matches {c_title}'s physiological growth window.")
+
+        if breakdown:
+            b_str = (
+                f"Score Breakdown: Weather: +{breakdown.get('Weather', 0)}%, "
+                f"Season: +{breakdown.get('Season', 0)}%, "
+                f"Soil: +{breakdown.get('Soil', 0)}%, "
+                f"Groundwater: +{breakdown.get('Groundwater', 0)}%, "
+                f"ML Model: +{breakdown.get('ML_Model', 0)}%, "
+                f"Water Deficit: {breakdown.get('Water_Deficit', 0)}%, "
+                f"Drought Penalty: {breakdown.get('Drought_Penalty', 0)}% → "
+                f"Final Score: {breakdown.get('Final_Score_Pct', 0)}%"
+            )
+            reasons.append(b_str)
 
         return reasons
 
