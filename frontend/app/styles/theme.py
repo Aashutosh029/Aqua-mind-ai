@@ -43,9 +43,9 @@ TYPOGRAPHY_TOKENS: Dict[str, Dict[str, str]] = {
 
 # Border Radius & Shadows
 SHADOW_TOKENS: Dict[str, str] = {
-    "sm": "0 2px 4px 0 rgba(0, 0, 0, 0.05)",
-    "md": "0 4px 12px 0 rgba(0, 0, 0, 0.08)",
-    "lg": "0 8px 30px 0 rgba(0, 0, 0, 0.12)"
+    "sm": "0 2px 4px 0 rgba(120, 100, 60, 0.08)",
+    "md": "0 4px 12px 0 rgba(120, 100, 60, 0.12)",
+    "lg": "0 8px 30px 0 rgba(120, 100, 60, 0.16)"
 }
 
 RADIUS_TOKENS: Dict[str, str] = {
@@ -57,7 +57,7 @@ RADIUS_TOKENS: Dict[str, str] = {
 
 
 def hex_to_rgb(hex_str: str) -> str:
-    """Converts hex color code to comma-separated RGB string (e.g. #B5502F -> 181, 80, 47)"""
+    """Converts hex color code to comma-separated RGB string (e.g. #2E7D5B -> 46, 125, 91)"""
     hex_str = hex_str.lstrip('#')
     if len(hex_str) == 3:
         hex_str = "".join(c*2 for c in hex_str)
@@ -69,8 +69,9 @@ def inject_custom_css() -> None:
     Reads the main global CSS file and injects its values dynamically 
     along with CSS custom properties matching current design tokens for automatic Light/Dark mode.
     """
-    # Load fonts from Google Fonts and Lucide Icons
+    # Load fonts from Google Fonts, Lucide Icons, and OS Theme Meta
     font_import = """
+    <meta name="color-scheme" content="light dark">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -78,41 +79,71 @@ def inject_custom_css() -> None:
     """
     st.markdown(font_import, unsafe_allow_html=True)
     
-    # Compile tokens into CSS Variables with automatic theme switching
+    # Compile tokens into CSS Variables with automatic OS theme switching
     css_vars = f"""
     <style>
-    /* Default (Light Mode: Warm Nature Theme) */
+    /* Centralized Brand & Design Tokens (Source of Truth) */
     :root {{
-        /* Colors */
-        --primary-color: #2E7D32;
-        --primary-rgb: {hex_to_rgb("#2E7D32")};
-        --primary-hover: #1B5E20;
-        --primary-active: #145A32;
+        /* Brand / Accent Tokens */
+        --color-brand-green: #2E7D5B;
+        --color-brand-green-hover: #256B4D;
+        --color-brand-green-pressed: #1E5A40;
+        --color-brand-green-soft: #A8CDBB;
+        --color-brand-gold: #C9A24B;
+
+        /* Light Mode Design Tokens (Warm Sand Palette) */
+        --color-bg-page: #F5EFE2;
+        --color-surface-card: #FFFDF9;
+        --color-surface-nav: #FFFFFF;
+        --color-border: #E3D9C4;
+        --color-border-strong: #D0C3A5;
+        --color-text-primary: #2B2620;
+        --color-text-secondary: #5E564A;
+        --color-text-muted: #8A8072;
+        --color-icon-default: #4A4438;
+        --color-shadow: rgba(120, 100, 60, 0.12);
+
+        /* Light Mode Semantic Colors */
+        --color-success: #2E7D5B;
+        --color-warning: #B8862E;
+        --color-error: #B3453B;
+        --color-info: #3B7A9E;
+
+        /* Legacy Mapped Tokens for Theme System */
+        --primary-color: #2E7D5B;
+        --primary-rgb: {hex_to_rgb("#2E7D5B")};
+        --primary-hover: #256B4D;
+        --primary-active: #1E5A40;
         
-        --secondary-color: #1B5E20;
-        --secondary-rgb: {hex_to_rgb("#1B5E20")};
+        --secondary-color: #C9A24B;
+        --secondary-rgb: {hex_to_rgb("#C9A24B")};
         
-        --background-primary: #F7F0DF;
-        --background-primary-rgb: {hex_to_rgb("#F7F0DF")};
-        --background-secondary: #FFF9ED;
+        --background-primary: #F5EFE2;
+        --background-primary-rgb: {hex_to_rgb("#F5EFE2")};
+        --background-secondary: #EFE8DA;
         
-        --card-bg: #FFFCF5;
-        --border-color: #E8DCC4;
-        --border-rgb: {hex_to_rgb("#E8DCC4")};
+        --card-bg: #FFFDF9;
+        --border-color: #E3D9C4;
+        --border-rgb: {hex_to_rgb("#E3D9C4")};
         
-        --text-primary: #2F2A24;
-        --text-primary-rgb: {hex_to_rgb("#2F2A24")};
-        --text-secondary: #6B6257;
-        --text-secondary-rgb: {hex_to_rgb("#6B6257")};
-        
-        --color-success: #43A047;
-        --color-warning: #D97706;
-        --color-error: #DC2626;
+        --text-primary: #2B2620;
+        --text-primary-rgb: {hex_to_rgb("#2B2620")};
+        --text-secondary: #5E564A;
+        --text-secondary-rgb: {hex_to_rgb("#5E564A")};
+        --text-muted: #8A8072;
+        --text-muted-rgb: {hex_to_rgb("#8A8072")};
+        --text-accent: #2E7D5B;
+        --text-success: #2E7D5B;
+        --text-warning: #B8862E;
+        --text-error: #B3453B;
+
+        --accent-color: #2E7D5B;
+        --accent-rgb: {hex_to_rgb("#2E7D5B")};
 
         /* Shadows, Radius, Typography, Spacing (Global) */
-        --box-shadow-sm: {SHADOW_TOKENS["sm"]};
-        --box-shadow-md: {SHADOW_TOKENS["md"]};
-        --box-shadow-lg: {SHADOW_TOKENS["lg"]};
+        --box-shadow-sm: 0 2px 4px 0 rgba(120, 100, 60, 0.08);
+        --box-shadow-md: 0 4px 12px 0 rgba(120, 100, 60, 0.12);
+        --box-shadow-lg: 0 8px 30px 0 rgba(120, 100, 60, 0.16);
         --radius-sm: {RADIUS_TOKENS["sm"]};
         --radius-md: {RADIUS_TOKENS["md"]};
         --radius-lg: {RADIUS_TOKENS["lg"]};
@@ -136,56 +167,171 @@ def inject_custom_css() -> None:
         --spacing-md: {SPACING_TOKENS["md"]};
         --spacing-lg: {SPACING_TOKENS["lg"]};
         --spacing-xl: {SPACING_TOKENS["xl"]};
-        
-        /* Compat aliases for old code until fully refactored */
-        --accent-color: #1B5E20;
-        --accent-rgb: {hex_to_rgb("#1B5E20")};
     }}
 
-    /* Dark Mode (Forest Theme) */
+    .stApp[data-theme="light"] {{
+        --color-bg-page: #F5EFE2;
+        --color-surface-card: #FFFDF9;
+        --color-surface-nav: #FFFFFF;
+        --color-border: #E3D9C4;
+        --color-border-strong: #D0C3A5;
+        --color-text-primary: #2B2620;
+        --color-text-secondary: #5E564A;
+        --color-text-muted: #8A8072;
+        --color-icon-default: #4A4438;
+        --color-shadow: rgba(120, 100, 60, 0.12);
+
+        --color-success: #2E7D5B;
+        --color-warning: #B8862E;
+        --color-error: #B3453B;
+        --color-info: #3B7A9E;
+
+        --primary-color: #2E7D5B;
+        --primary-rgb: {hex_to_rgb("#2E7D5B")};
+        --primary-hover: #256B4D;
+        --primary-active: #1E5A40;
+        
+        --secondary-color: #C9A24B;
+        --secondary-rgb: {hex_to_rgb("#C9A24B")};
+        
+        --background-primary: #F5EFE2;
+        --background-primary-rgb: {hex_to_rgb("#F5EFE2")};
+        --background-secondary: #EFE8DA;
+        
+        --card-bg: #FFFDF9;
+        --border-color: #E3D9C4;
+        --border-rgb: {hex_to_rgb("#E3D9C4")};
+        
+        --text-primary: #2B2620;
+        --text-primary-rgb: {hex_to_rgb("#2B2620")};
+        --text-secondary: #5E564A;
+        --text-secondary-rgb: {hex_to_rgb("#5E564A")};
+        --text-muted: #8A8072;
+        --text-muted-rgb: {hex_to_rgb("#8A8072")};
+        --text-accent: #2E7D5B;
+        --text-success: #2E7D5B;
+        --text-warning: #B8862E;
+        --text-error: #B3453B;
+
+        --accent-color: #2E7D5B;
+        --accent-rgb: {hex_to_rgb("#2E7D5B")};
+    }}
+
+    /* Centralized Dark Theme Tokens System */
     @media (prefers-color-scheme: dark) {{
         :root {{
-            --primary-color: #4CAF50;
-            --primary-rgb: {hex_to_rgb("#4CAF50")};
-            --primary-hover: #43A047;
-            --primary-active: #2E7D32;
+            --color-bg-page: #12181A;
+            --color-surface-card: #1B2326;
+            --color-surface-nav: #182022;
+            --color-border: #2A3336;
+            --color-border-strong: #3E4A4E;
+            --color-text-primary: #F2F0EA;
+            --color-text-secondary: #B8BCB8;
+            --color-text-muted: #8A908E;
+            --color-icon-default: #E8E6E0;
+            --color-shadow: rgba(0, 0, 0, 0.4);
+
+            --color-success: #4CAF87;
+            --color-warning: #D9A44E;
+            --color-error: #E06B5F;
+            --color-info: #5FA3C7;
+
+            --primary-color: #4CAF87;
+            --primary-rgb: {hex_to_rgb("#4CAF87")};
+            --primary-hover: #389570;
+            --primary-active: #2E7D5B;
             
-            --secondary-color: #43A047;
-            --secondary-rgb: {hex_to_rgb("#43A047")};
+            --secondary-color: #D9A44E;
+            --secondary-rgb: {hex_to_rgb("#D9A44E")};
             
-            --background-primary: #101513;
-            --background-primary-rgb: {hex_to_rgb("#101513")};
-            --background-secondary: #1A221D;
+            --background-primary: #12181A;
+            --background-primary-rgb: {hex_to_rgb("#12181A")};
+            --background-secondary: #1B2326;
             
-            --card-bg: #243128;
-            --border-color: #37463A;
-            --border-rgb: {hex_to_rgb("#37463A")};
+            --card-bg: #1B2326;
+            --border-color: #2A3336;
+            --border-rgb: {hex_to_rgb("#2A3336")};
             
-            --text-primary: #F5F5F5;
-            --text-primary-rgb: {hex_to_rgb("#F5F5F5")};
-            --text-secondary: #B8C2B9;
-            --text-secondary-rgb: {hex_to_rgb("#B8C2B9")};
+            --text-primary: #F2F0EA;
+            --text-primary-rgb: {hex_to_rgb("#F2F0EA")};
+            --text-secondary: #B8BCB8;
+            --text-secondary-rgb: {hex_to_rgb("#B8BCB8")};
+            --text-muted: #8A908E;
+            --text-muted-rgb: {hex_to_rgb("#8A908E")};
+            --text-accent: #4CAF87;
+            --text-success: #4CAF87;
+            --text-warning: #D9A44E;
+            --text-error: #E06B5F;
             
-            --color-success: #43A047;
-            --color-warning: #D97706;
-            --color-error: #DC2626;
-            
-            --accent-color: #43A047;
-            --accent-rgb: {hex_to_rgb("#43A047")};
+            --accent-color: #4CAF87;
+            --accent-rgb: {hex_to_rgb("#4CAF87")};
             --box-shadow-sm: 0 2px 4px 0 rgba(0, 0, 0, 0.4);
             --box-shadow-md: 0 4px 12px 0 rgba(0, 0, 0, 0.6);
             --box-shadow-lg: 0 8px 30px 0 rgba(0, 0, 0, 0.8);
         }}
     }}
-    
-    /* Ensure Streamlit App Background exactly matches the theme */
-    .stApp {{
-        background-color: var(--background-primary) !important;
+
+    .stApp[data-theme="dark"] {{
+        --color-bg-page: #12181A;
+        --color-surface-card: #1B2326;
+        --color-surface-nav: #182022;
+        --color-border: #2A3336;
+        --color-border-strong: #3E4A4E;
+        --color-text-primary: #F2F0EA;
+        --color-text-secondary: #B8BCB8;
+        --color-text-muted: #8A908E;
+        --color-icon-default: #E8E6E0;
+        --color-shadow: rgba(0, 0, 0, 0.4);
+
+        --color-success: #4CAF87;
+        --color-warning: #D9A44E;
+        --color-error: #E06B5F;
+        --color-info: #5FA3C7;
+
+        --primary-color: #4CAF87;
+        --primary-rgb: {hex_to_rgb("#4CAF87")};
+        --primary-hover: #389570;
+        --primary-active: #2E7D5B;
+        
+        --secondary-color: #D9A44E;
+        --secondary-rgb: {hex_to_rgb("#D9A44E")};
+        
+        --background-primary: #12181A;
+        --background-primary-rgb: {hex_to_rgb("#12181A")};
+        --background-secondary: #1B2326;
+        
+        --card-bg: #1B2326;
+        --border-color: #2A3336;
+        --border-rgb: {hex_to_rgb("#2A3336")};
+        
+        --text-primary: #F2F0EA;
+        --text-primary-rgb: {hex_to_rgb("#F2F0EA")};
+        --text-secondary: #B8BCB8;
+        --text-secondary-rgb: {hex_to_rgb("#B8BCB8")};
+        --text-muted: #8A908E;
+        --text-muted-rgb: {hex_to_rgb("#8A908E")};
+        --text-accent: #4CAF87;
+        --text-success: #4CAF87;
+        --text-warning: #D9A44E;
+        --text-error: #E06B5F;
+        
+        --accent-color: #4CAF87;
+        --accent-rgb: {hex_to_rgb("#4CAF87")};
+        --box-shadow-sm: 0 2px 4px 0 rgba(0, 0, 0, 0.4);
+        --box-shadow-md: 0 4px 12px 0 rgba(0, 0, 0, 0.6);
+        --box-shadow-lg: 0 8px 30px 0 rgba(0, 0, 0, 0.8);
     }}
     
-    /* Add subtle transitions to interactive elements globally */
-    button, input, select, textarea, .stButton > button, div[data-testid="stVerticalBlock"] {{
-        transition: all 0.2s ease !important;
+    /* Ensure Streamlit App Background & Text match Warm Sand / Dark theme with smooth transitions */
+    .stApp {{
+        background-color: var(--color-bg-page) !important;
+        color: var(--color-text-primary) !important;
+        transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease !important;
+    }}
+    
+    /* Global smooth 240ms theme transitions */
+    button, input, select, textarea, .stButton > button, div[data-testid="stVerticalBlock"], .custom-card, .step-card {{
+        transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease !important;
     }}
     </style>
     """

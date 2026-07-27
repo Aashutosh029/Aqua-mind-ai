@@ -104,48 +104,48 @@ def render_page() -> None:
         color="#10b981",
     )
 
-    summary_card_html = f"""<div class='custom-card' style='padding: 24px; background: #1e293b; border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 12px; margin-bottom: 24px;'>
-<div style='display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 14px; margin-bottom: 16px;'>
+    summary_card_html = f"""<div class='custom-card' style='padding: 24px; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; margin-bottom: 24px;'>
+<div style='display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 14px; margin-bottom: 16px;'>
 <div>
-<h3 style='margin: 0; color: #34d399; font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 8px;'>
+<h3 style='margin: 0; color: var(--text-success); font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 8px;'>
 💧 Assessment Complete: {dist_name}, {state_name}
 </h3>
-<div style='font-size: 0.82rem; color: #94a3b8; margin-top: 4px;'>Generated: {gen_time_str}</div>
+<div style='font-size: 0.82rem; color: var(--text-secondary); margin-top: 4px;'>Generated: {gen_time_str}</div>
 </div>
-<span style='background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid #10b981; padding: 4px 12px; border-radius: 9999px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase;'>
+<span style='background: rgba(16, 185, 129, 0.15); color: var(--text-success); border: 1px solid var(--primary-color); padding: 4px 12px; border-radius: 9999px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase;'>
 Official Audit Ready
 </span>
 </div>
 
 <div style='display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px;'>
-<div style='background: rgba(15, 23, 42, 0.6); padding: 14px; border-radius: 8px;'>
-<div style='font-size: 0.78rem; color: #94a3b8; text-transform: uppercase;'>Target District</div>
-<div style='font-size: 1.2rem; font-weight: 700; color: #f8fafc; margin-top: 2px;'>{dist_name}</div>
+<div style='background: var(--card-bg); border: 1px solid var(--border-color); padding: 14px; border-radius: 8px;'>
+<div style='font-size: 0.78rem; color: var(--text-secondary); text-transform: uppercase;'>Target District</div>
+<div style='font-size: 1.2rem; font-weight: 700; color: var(--text-primary); margin-top: 2px;'>{dist_name}</div>
 </div>
 
-<div style='background: rgba(15, 23, 42, 0.6); padding: 14px; border-radius: 8px;'>
-<div style='font-size: 0.78rem; color: #94a3b8; text-transform: uppercase;'>Recommended Crop</div>
-<div style='font-size: 1.2rem; font-weight: 700; color: #34d399; margin-top: 2px;'>{top_crop_name}</div>
+<div style='background: var(--card-bg); border: 1px solid var(--border-color); padding: 14px; border-radius: 8px;'>
+<div style='font-size: 0.78rem; color: var(--text-secondary); text-transform: uppercase;'>Recommended Crop</div>
+<div style='font-size: 1.2rem; font-weight: 700; color: var(--text-success); margin-top: 2px;'>{top_crop_name}</div>
 </div>
 
-<div style='background: rgba(15, 23, 42, 0.6); padding: 14px; border-radius: 8px;'>
-<div style='font-size: 0.78rem; color: #94a3b8; text-transform: uppercase;'>Suitability Score</div>
-<div style='font-size: 1.2rem; font-weight: 700; color: #38bdf8; margin-top: 2px;'>{top_score_pct:.1f}%</div>
+<div style='background: var(--card-bg); border: 1px solid var(--border-color); padding: 14px; border-radius: 8px;'>
+<div style='font-size: 0.78rem; color: var(--text-secondary); text-transform: uppercase;'>Suitability Score</div>
+<div style='font-size: 1.2rem; font-weight: 700; color: var(--text-accent); margin-top: 2px;'>{top_score_pct:.1f}%</div>
 </div>
 
-<div style='background: rgba(15, 23, 42, 0.6); padding: 14px; border-radius: 8px;'>
-<div style='font-size: 0.78rem; color: #94a3b8; text-transform: uppercase;'>Selected Season</div>
-<div style='font-size: 1.05rem; font-weight: 600; color: #f8fafc; margin-top: 2px;'>{selected_season}</div>
+<div style='background: var(--card-bg); border: 1px solid var(--border-color); padding: 14px; border-radius: 8px;'>
+<div style='font-size: 0.78rem; color: var(--text-secondary); text-transform: uppercase;'>Selected Season</div>
+<div style='font-size: 1.05rem; font-weight: 600; color: var(--text-primary); margin-top: 2px;'>{selected_season}</div>
 </div>
 
-<div style='background: rgba(15, 23, 42, 0.6); padding: 14px; border-radius: 8px;'>
-<div style='font-size: 0.78rem; color: #94a3b8; text-transform: uppercase;'>Groundwater Status</div>
-<div style='font-size: 1.05rem; font-weight: 600; color: #fbbf24; margin-top: 2px;'>{gw_status}</div>
+<div style='background: var(--card-bg); border: 1px solid var(--border-color); padding: 14px; border-radius: 8px;'>
+<div style='font-size: 0.78rem; color: var(--text-secondary); text-transform: uppercase;'>Groundwater Status</div>
+<div style='font-size: 1.05rem; font-weight: 600; color: var(--text-warning); margin-top: 2px;'>{gw_status}</div>
 </div>
 
-<div style='background: rgba(15, 23, 42, 0.6); padding: 14px; border-radius: 8px;'>
-<div style='font-size: 0.78rem; color: #94a3b8; text-transform: uppercase;'>Weather Summary</div>
-<div style='font-size: 0.88rem; font-weight: 500; color: #cbd5e1; margin-top: 2px;'>{weather_summary_line}</div>
+<div style='background: var(--card-bg); border: 1px solid var(--border-color); padding: 14px; border-radius: 8px;'>
+<div style='font-size: 0.78rem; color: var(--text-secondary); text-transform: uppercase;'>Weather Summary</div>
+<div style='font-size: 0.88rem; font-weight: 500; color: var(--text-secondary); margin-top: 2px;'>{weather_summary_line}</div>
 </div>
 </div>
 </div>"""

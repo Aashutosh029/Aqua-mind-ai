@@ -129,29 +129,26 @@ def render_page() -> None:
     """
     token = session_state.auth_token or ""
     
-    # 1. Base template layout
-    render_base_page(
-        title="Crop Advisor & Recommendation Engine",
-        subtitle="Submit soil and climate factors to predict optimal crops using our ML Model.",
-        breadcrumbs=["AquaMind AI", "Crop Advisor"]
-    )
-    
     # 2. Initialize Single Source of Truth
     params = init_recommendation_parameters()
     step = st.session_state.wizard_step
     
-    # 3. Wizard Launcher view (if not started)
     if step is None:
-        from app.components.layout.image_system import render_responsive_image
-        render_responsive_image(
-            image_filename="farmer_crop_ai.png",
-            alt_text="Crop Recommendation Assessment",
-            object_fit="cover",
-            height_px=220,
-            margin_bottom="0px"
+        from app.components.layout.image_system import render_split_hero_section
+        render_split_hero_section(
+            image_filename="crop_recommendation.png",
+            title="AI Crop Advisor & Recommendation Engine",
+            subtitle="Machine learning classifier recommending optimal high-yield crops based on soil N-P-K chemistry, thermal profile, and aquifer safety.",
+            breadcrumbs=["AquaMind AI", "Crop Advisor"],
+            badge_text="DECISION INTELLIGENCE",
+            alt_text="Crop Advisor Banner",
+            image_width_ratio=0.46,
+            max_height_px=250,
+            margin_bottom="16px"
         )
+        
         st.markdown(
-            f"<div class='custom-card text-center' style='border-top-left-radius: 0; border-top-right-radius: 0; margin-top: -4px;'>"
+            f"<div class='custom-card text-center'>"
             f"<h2 class='section-title text-accent mb-md'>Guided Agricultural Assessment</h2>"
             f"<p class='text-secondary' style='max-width: 600px; margin: 0 auto 24px auto; line-height: 1.6; font-size: 1.05rem;'>"
             f"Start our step-by-step diagnostic advisor. We will walk you through evaluating soil composition, "
@@ -167,6 +164,13 @@ def render_page() -> None:
                 st.session_state.wizard_step = 1
                 st.rerun()
         return
+
+    # Active Wizard Step Header
+    render_base_page(
+        title="Crop Advisor & Recommendation Engine",
+        subtitle="Submit soil and climate factors to predict optimal crops using our ML Model.",
+        breadcrumbs=["AquaMind AI", "Crop Advisor"]
+    )
 
     # 4. Render Step Progress Bar
     render_progress_bar(step)

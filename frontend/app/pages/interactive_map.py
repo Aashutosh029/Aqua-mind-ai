@@ -29,10 +29,16 @@ def render_page() -> None:
     """
     token = session_state.auth_token or ""
     
-    # 1. BREADCRUMB & 2. INTERACTIVE MAP TITLE
-    render_base_page(
-        title="Interactive Map",
-        breadcrumbs=["AquaMind AI", "Interactive Map"]
+    from app.components.layout.image_system import render_split_hero_section
+    render_split_hero_section(
+        image_filename="map.png",
+        title="Interactive Rajasthan Geospatial Map",
+        subtitle="Geospatial district selection, live weather station pins, aquifer depletion choropleth layer, and synchronized regional analytics.",
+        breadcrumbs=["AquaMind AI", "Interactive Map"],
+        badge_text="GEOSPATIAL EXPLORER",
+        alt_text="Interactive Rajasthan Map Banner",
+        image_width_ratio=0.46,
+        max_height_px=250
     )
 
     # 1-STEP LAG ELIMINATION: Check selectbox widget state FIRST at the very top of script execution
@@ -49,14 +55,14 @@ def render_page() -> None:
     st.markdown("""
         <style>
             .map-header-section { margin-bottom: 1rem; }
-            .map-title { font-size: 1.6rem; font-weight: 700; color: #f8fafc; margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem; }
-            .map-subtitle { color: #94a3b8; font-size: 0.95rem; margin-bottom: 1rem; }
+            .map-title { font-size: 1.6rem; font-weight: 700; color: var(--text-primary) !important; margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem; }
+            .map-subtitle { color: var(--text-secondary) !important; font-size: 0.95rem; margin-bottom: 1rem; }
             .stat-badge { padding: 4px 10px; border-radius: 9999px; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; display: inline-block; }
-            .metric-card { background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(51, 65, 85, 0.5); border-radius: 8px; padding: 12px; }
-            .metric-label { font-size: 0.75rem; color: #94a3b8; font-weight: 600; text-transform: uppercase; margin-bottom: 4px; }
-            .metric-value { font-size: 1.25rem; font-weight: 700; color: #f8fafc; }
-            .assessment-panel { background: rgba(15, 23, 42, 0.4); border: 1px solid rgba(51, 65, 85, 0.6); border-radius: 8px; padding: 14px; margin-top: 12px; }
-            .card-title { color: #38bdf8; font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+            .metric-card { background: var(--card-bg) !important; border: 1px solid var(--border-color) !important; border-radius: 8px; padding: 12px; }
+            .metric-label { font-size: 0.75rem; color: var(--text-secondary) !important; font-weight: 600; text-transform: uppercase; margin-bottom: 4px; }
+            .metric-value { font-size: 1.25rem; font-weight: 700; color: var(--text-primary) !important; }
+            .assessment-panel { background: var(--card-bg) !important; border: 1px solid var(--border-color) !important; border-radius: 8px; padding: 14px; margin-top: 12px; }
+            .card-title { color: var(--text-accent) !important; font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
             
             /* Reduce Non-Selected Weather Marker Clutter */
             .awesome-marker {

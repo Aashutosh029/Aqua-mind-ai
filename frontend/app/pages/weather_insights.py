@@ -20,18 +20,16 @@ def render_page() -> None:
     token = session_state.auth_token or ""
     
     # 1. Page Header bootstrapping
-    render_base_page(
-        title="Weather Intelligence",
-        subtitle="Access climate forecast updates, precipitation warnings, and humidity analytics.",
-        breadcrumbs=["AquaMind AI", "Weather Insights"]
-    )
-    
-    from app.components.layout.image_system import render_responsive_image
-    render_responsive_image(
-        image_filename="weather_climate_telemetry.png",
-        alt_text="Weather Insights",
-        object_fit="cover",
-        height_px=180
+    from app.components.layout.image_system import render_split_hero_section
+    render_split_hero_section(
+        image_filename="weather.png",
+        title="Weather Intelligence & Forecasts",
+        subtitle="Access real-time climate telemetry, precipitation warnings, thermal profiles, and 7-day agricultural weather forecasting across Rajasthan districts.",
+        breadcrumbs=["AquaMind AI", "Weather Insights"],
+        badge_text="LIVE CLIMATE TELEMETRY",
+        alt_text="Weather Intelligence Banner",
+        image_width_ratio=0.46,
+        max_height_px=250
     )
     
     # 2. Location Context Selector

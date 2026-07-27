@@ -31,68 +31,161 @@ WORKFLOW_TITLES = {
     "crop_recommendation": "Crop Recommendation",
     "ai_explanation": "AI Explanation",
     "final_report": "Final Report",
+    "profile": "Profile",
+    "settings": "Settings",
+    "user_management": "User Management",
+    "reports": "Reports",
 }
 
 
 def inject_global_styles():
     """
     Injects global CSS styles for left-aligned navbar progress dots, right-aligned 3-line menu button,
-    and sleek glassmorphic container and button styling for both Guest and Authenticated navbars.
+    and premium glassmorphic container styling adapting seamlessly to both Light and Dark themes.
     """
     global_css = """
     <style>
     @keyframes slideDownFade {
-        0% { transform: translateY(-20px); opacity: 0; }
+        0% { transform: translateY(-16px); opacity: 0; }
         100% { transform: translateY(0); opacity: 1; }
     }
+
+    @keyframes floatSmooth {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-3px); }
+    }
     
-    /* Shared Glassmorphic Header Container Styling for Workflow and Guest Navbars */
-    div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker),
-    div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) {
-        background-color: rgba(255, 255, 255, 0.35) !important;
-        backdrop-filter: blur(16px) saturate(180%) !important;
-        -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
-        border: 1px solid rgba(255, 255, 255, 0.4) !important;
-        border-radius: 24px !important;
-        padding: 10px 24px !important;
+    /* Shared Glassmorphic Header Container Styling for Workflow Navbar */
+    div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) {
+        background: rgba(15, 23, 42, 0.78) !important;
+        backdrop-filter: blur(18px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        border-radius: 9999px !important;
+        padding: 8px 20px !important;
         margin-bottom: 24px !important;
         position: sticky !important;
-        top: 10px !important;
+        top: 12px !important;
         z-index: 999 !important;
+        display: flex !important;
         align-items: center !important;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28) !important;
         animation: slideDownFade 0.4s ease-out forwards;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
+        transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
     }
 
-    @media (prefers-color-scheme: dark) {
-        div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker),
+    /* Light Mode Overrides for Workflow Navbar */
+    @media (prefers-color-scheme: light) {
+        div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) {
+            background: rgba(255, 255, 255, 0.88) !important;
+            border: 1px solid rgba(229, 231, 235, 0.8) !important;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06) !important;
+        }
+    }
+    
+    .stApp[data-theme="light"] div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) {
+        background: rgba(255, 255, 255, 0.88) !important;
+        border: 1px solid rgba(229, 231, 235, 0.8) !important;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06) !important;
+    }
+
+    /* Premium Pill-Shaped Guest Navbar Container */
+    div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) {
+        background: rgba(15, 23, 42, 0.78) !important;
+        backdrop-filter: blur(18px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        border-radius: 9999px !important;
+        padding: 8px 18px !important;
+        margin-bottom: 28px !important;
+        position: sticky !important;
+        top: 12px !important;
+        z-index: 999 !important;
+        display: flex !important;
+        align-items: center !important;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28) !important;
+        animation: slideDownFade 0.4s ease-out forwards;
+        transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+    }
+
+    /* Light Mode Overrides for Guest Navbar */
+    @media (prefers-color-scheme: light) {
         div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) {
-            background-color: rgba(36, 49, 40, 0.65) !important;
-            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            background: rgba(255, 255, 255, 0.88) !important;
+            border: 1px solid rgba(229, 231, 235, 0.8) !important;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06) !important;
+        }
+
+        div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) div.stButton > button {
+            background-color: #ffffff !important;
+            border: 1px solid rgba(209, 213, 219, 0.8) !important;
+            color: #0f172a !important;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+        }
+
+        div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) div.stButton > button:hover {
+            background-color: #f0fdf4 !important;
+            border-color: #10b981 !important;
+            color: #047857 !important;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.18) !important;
+        }
+
+        div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) > div[data-testid="column"]:nth-of-type(4) div.stButton > button {
+            background-color: #059669 !important;
+            border: 1px solid #047857 !important;
+            color: #ffffff !important;
+        }
+
+        div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) > div[data-testid="column"]:nth-of-type(4) div.stButton > button:hover {
+            background-color: #10b981 !important;
+            color: #ffffff !important;
         }
     }
 
-    /* Workflow Column Alignment Rules */
-    div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) > div[data-testid="column"]:nth-of-type(1) {
+    .stApp[data-theme="light"] div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) {
+        background: rgba(255, 255, 255, 0.88) !important;
+        border: 1px solid rgba(229, 231, 235, 0.8) !important;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06) !important;
+    }
+
+    .stApp[data-theme="light"] div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) div.stButton > button {
+        background-color: #ffffff !important;
+        border: 1px solid rgba(209, 213, 219, 0.8) !important;
+        color: #0f172a !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+    }
+
+    .stApp[data-theme="light"] div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) div.stButton > button:hover {
+        background-color: #f0fdf4 !important;
+        border-color: #10b981 !important;
+        color: #047857 !important;
+    }
+
+    /* Column Alignment Rules for Navbars */
+    div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) > div[data-testid="column"] {
         display: flex !important;
-        flex-direction: column !important;
-        justify-content: center !important;
-        align-items: flex-start !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        height: 44px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) > div[data-testid="column"]:nth-of-type(1) {
+        justify-content: flex-start !important;
     }
 
     div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) > div[data-testid="column"]:nth-of-type(2) {
-        display: flex !important;
-        flex-direction: row !important;
         justify-content: flex-end !important;
-        align-items: center !important;
+        padding-right: 4px !important;
     }
 
-    /* Guest Column Alignment Rules - Perfect Vertical Centering */
     div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) > div[data-testid="column"] {
         display: flex !important;
         flex-direction: row !important;
         align-items: center !important;
         justify-content: flex-start !important;
+        height: 44px !important;
         margin: 0 !important;
         padding: 0 !important;
     }
@@ -102,39 +195,69 @@ def inject_global_styles():
         justify-content: flex-end !important;
     }
 
-    /* Modern Guest Navbar Button Styling Overrides */
+    /* Unified Dark Mode Button Styling */
     div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) div.stButton {
         margin: 0 !important;
         padding: 0 !important;
         width: auto !important;
         display: flex !important;
         align-items: center !important;
+        justify-content: center !important;
     }
 
     div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) div.stButton > button {
         border-radius: 9999px !important;
-        border: 1px solid rgba(255, 255, 255, 0.15) !important;
-        background-color: rgba(255, 255, 255, 0.06) !important;
-        color: #f8fafc !important;
+        border: 1px solid rgba(16, 185, 129, 0.3) !important;
+        background-color: rgba(15, 23, 42, 0.6) !important;
+        color: #34d399 !important;
         font-weight: 600 !important;
         font-size: 0.88rem !important;
-        padding: 6px 16px !important;
-        height: 38px !important;
-        min-height: 38px !important;
-        max-height: 38px !important;
+        padding: 0 18px !important;
+        height: 42px !important;
+        min-height: 42px !important;
+        max-height: 42px !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-        transition: all 0.2s ease-in-out !important;
-        box-shadow: none !important;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
         margin: 0 !important;
+    /* Explicit Floating Animation Binding for All 3 Guest Navigation Buttons (Home, Sign In, Sign Up) */
+    div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) div.stButton > button,
+    div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) > div[data-testid="column"]:nth-of-type(1) div.stButton > button,
+    div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) > div[data-testid="column"]:nth-of-type(3) div.stButton > button,
+    div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) > div[data-testid="column"]:nth-of-type(4) div.stButton > button {
+        animation: floatSmooth 3.6s ease-in-out infinite !important;
+    }
+
+    div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) > div[data-testid="column"]:nth-of-type(1) div.stButton > button {
+        animation-delay: 0s !important;
+    }
+
+    div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) > div[data-testid="column"]:nth-of-type(3) div.stButton > button {
+        animation-delay: 0.6s !important;
+    }
+
+    div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) > div[data-testid="column"]:nth-of-type(4) div.stButton > button {
+        animation-delay: 1.2s !important;
     }
 
     div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) div.stButton > button:hover {
+        animation-play-state: paused !important;
         background-color: rgba(16, 185, 129, 0.2) !important;
         border-color: #10b981 !important;
-        color: #34d399 !important;
-        transform: translateY(-1px) !important;
+        color: #6ee7b7 !important;
+        box-shadow: 0 0 14px rgba(16, 185, 129, 0.3) !important;
+        transform: translateY(-4px) scale(1.02) !important;
+    }
+
+    /* Icon-only Home Button Specific Override (Column 1) */
+    div[data-testid="stHorizontalBlock"]:has(.guest-nav-marker) > div[data-testid="column"]:nth-of-type(1) div.stButton > button {
+        width: 42px !important;
+        min-width: 42px !important;
+        max-width: 42px !important;
+        padding: 0 !important;
+        font-size: 1.15rem !important;
     }
 
     /* Primary Filled Accent for Sign Up Button */
@@ -151,37 +274,98 @@ def inject_global_styles():
     }
 
     .workflow-dots-container {
-        text-align: left;
-        margin-bottom: 0px;
-        padding-left: 2px;
-        display: flex;
-        align-items: center;
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        margin-bottom: 0px !important;
+        padding: 4px 6px !important;
     }
     
     .workflow-dot {
-        display: inline-block;
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        margin-right: 8px;
-        background-color: transparent;
-        border: 2px solid var(--primary-color);
-        transition: all 0.3s ease;
+        display: inline-block !important;
+        width: 12px !important;
+        height: 12px !important;
+        border-radius: 50% !important;
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        position: relative !important;
     }
     
     .workflow-dot.completed {
-        background-color: var(--primary-color);
+        background-color: var(--color-brand-green-soft, #A8CDBB) !important;
+        border: 2px solid var(--color-brand-green, #2E7D5B) !important;
     }
     
     .workflow-dot.current {
-        background-color: var(--primary-color);
-        transform: scale(1.3);
-        box-shadow: 0 0 8px rgba(var(--primary-rgb), 0.5);
+        background-color: var(--color-brand-green, #2E7D5B) !important;
+        border: 2px solid var(--color-brand-green, #2E7D5B) !important;
+        transform: scale(1.35) !important;
+        box-shadow: 0 0 10px rgba(46, 125, 91, 0.55) !important;
     }
 
-    /* 3-Line Menu Container & Icon Button Styling */
+    .workflow-dot.upcoming {
+        background-color: rgba(168, 205, 187, 0.2) !important;
+        border: 2px solid var(--color-border-strong, #D0C3A5) !important;
+    }
+
+    .workflow-step-label {
+        font-size: 0.92rem !important;
+        font-weight: 700 !important;
+        color: var(--color-brand-green, #2E7D5B) !important;
+        margin-left: 8px !important;
+        margin-bottom: 0px !important;
+        line-height: 1 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        transform: translateY(-1px) !important; /* Centered perfectly vertically */
+        font-family: var(--font-sans) !important;
+        letter-spacing: 0.3px !important;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .workflow-dot.completed {
+            background-color: #34d399 !important;
+            border-color: #4CAF87 !important;
+        }
+        .workflow-dot.current {
+            background-color: #4CAF87 !important;
+            border-color: #4CAF87 !important;
+            box-shadow: 0 0 10px rgba(76, 175, 135, 0.6) !important;
+        }
+        .workflow-dot.upcoming {
+            background-color: rgba(62, 74, 78, 0.4) !important;
+            border-color: #3E4A4E !important;
+        }
+        .workflow-step-label {
+            color: #4CAF87 !important;
+        }
+    }
+
+    .stApp[data-theme="dark"] .workflow-dot.completed {
+        background-color: #34d399 !important;
+        border-color: #4CAF87 !important;
+    }
+
+    .stApp[data-theme="dark"] .workflow-dot.current {
+        background-color: #4CAF87 !important;
+        border-color: #4CAF87 !important;
+        box-shadow: 0 0 10px rgba(76, 175, 135, 0.6) !important;
+    }
+
+    .stApp[data-theme="dark"] .workflow-dot.upcoming {
+        background-color: rgba(62, 74, 78, 0.4) !important;
+        border-color: #3E4A4E !important;
+    }
+
+    .stApp[data-theme="dark"] .workflow-step-label {
+        color: #4CAF87 !important;
+    }
+
+    /* ------------------------------------------------------------- */
+    /* HAMBURGER MENU POPOVER (3-LINE MENU) STYLING                  */
+    /* ------------------------------------------------------------- */
     div[data-testid="stPopover"] {
         margin-left: auto !important;
+        margin-right: 0 !important;
         display: flex !important;
         justify-content: flex-end !important;
         width: fit-content !important;
@@ -193,8 +377,8 @@ def inject_global_styles():
         width: 42px !important;
         min-width: 42px !important;
         max-width: 42px !important;
-        background-color: var(--card-bg) !important;
-        border: 1px solid var(--border-color) !important;
+        background-color: rgba(30, 41, 59, 0.7) !important;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
         border-radius: 10px !important;
         padding: 0 !important;
         display: flex !important;
@@ -202,15 +386,34 @@ def inject_global_styles():
         justify-content: center !important;
         float: right !important;
         margin-left: auto !important;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+        margin-right: 0 !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
         transition: all 0.2s ease-in-out !important;
     }
-    div[data-testid="stPopover"] > button:hover {
-        border-color: var(--primary-color) !important;
-        transform: scale(1.05);
+
+    @media (prefers-color-scheme: light) {
+        div[data-testid="stPopover"] > button {
+            background-color: #ffffff !important;
+            border: 1px solid rgba(209, 213, 219, 0.8) !important;
+            color: #0f172a !important;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05) !important;
+        }
     }
+
+    .stApp[data-theme="light"] div[data-testid="stPopover"] > button {
+        background-color: #ffffff !important;
+        border: 1px solid rgba(209, 213, 219, 0.8) !important;
+        color: #0f172a !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    div[data-testid="stPopover"] > button:hover {
+        border-color: #10b981 !important;
+        transform: scale(1.04);
+    }
+
     div[data-testid="stPopover"] > button p {
-        color: var(--primary-color) !important;
+        color: #10b981 !important;
         font-size: 22px !important;
         font-weight: 700 !important;
         line-height: 1 !important;
@@ -274,7 +477,7 @@ def render_sidebar() -> str:
             else -1
         )
 
-        nav_cols = st.columns([7, 1], vertical_alignment="center")
+        nav_cols = st.columns([11, 1], vertical_alignment="center")
 
         with nav_cols[0]:
             st.markdown(
@@ -283,19 +486,18 @@ def render_sidebar() -> str:
             )
             if current_idx >= 0:
                 dots_html = ""
-                for i in range(len(WORKFLOW_STEPS)):
+                for i, step_key in enumerate(WORKFLOW_STEPS):
+                    step_title = WORKFLOW_TITLES.get(step_key, step_key.replace("_", " ").title())
                     if i < current_idx:
-                        dots_html += (
-                            "<div class='workflow-dot completed'></div>"
-                        )
+                        dots_html += f"<div class='workflow-dot completed' title='{step_title} (Completed)'></div>"
                     elif i == current_idx:
-                        dots_html += "<div class='workflow-dot current'></div>"
+                        dots_html += f"<div class='workflow-dot current' title='{step_title} (Active)'></div>"
                     else:
-                        dots_html += "<div class='workflow-dot'></div>"
+                        dots_html += f"<div class='workflow-dot upcoming' title='{step_title} (Upcoming)'></div>"
 
-                # Render purely the progress dots indicator (no text title beneath)
+                active_title = WORKFLOW_TITLES.get(current_page, "Dashboard")
                 st.markdown(
-                    f"<div class='workflow-dots-container'>{dots_html}</div>",
+                    f"<div class='workflow-dots-container'>{dots_html}<span class='workflow-step-label'>{active_title}</span></div>",
                     unsafe_allow_html=True,
                 )
 
@@ -313,9 +515,9 @@ def render_sidebar() -> str:
             unsafe_allow_html=True,
         )
 
-        nav_cols = st.columns([2, 5, 1.5, 1.5], vertical_alignment="center")
+        nav_cols = st.columns([0.8, 6.2, 1.5, 1.5], vertical_alignment="center")
         with nav_cols[0]:
-            if st.button("🏠 Home", key="guest_nav_landing"):
+            if st.button("🏠", key="guest_nav_landing", help="Home"):
                 session_state.set(SessionKeys.SELECTED_PAGE, "landing")
                 st.rerun()
         with nav_cols[1]:

@@ -19,19 +19,16 @@ def render_page() -> None:
     """
     token = session_state.auth_token or ""
     
-    # 1. Page Header bootstrapping
-    render_base_page(
-        title="Groundwater Analytics",
-        subtitle="Track sub-surface water depth levels, historical fluctuations, and alert states.",
-        breadcrumbs=["AquaMind AI", "Groundwater Analytics"]
-    )
-    
-    from app.components.layout.image_system import render_responsive_image
-    render_responsive_image(
-        image_filename="groundwater_aquifer_layer.png",
-        alt_text="Groundwater Analytics",
-        object_fit="cover",
-        height_px=180
+    from app.components.layout.image_system import render_split_hero_section
+    render_split_hero_section(
+        image_filename="groundwater.png",
+        title="Groundwater & Aquifer Analytics",
+        subtitle="Track sub-surface water depth levels, historical extraction trends, and critical aquifer safety risk categorization across Rajasthan districts.",
+        breadcrumbs=["AquaMind AI", "Groundwater Analytics"],
+        badge_text="SUB-SURFACE TELEMETRY",
+        alt_text="Groundwater Analytics Banner",
+        image_width_ratio=0.46,
+        max_height_px=250
     )
 
     # Fetch Statewide Overview

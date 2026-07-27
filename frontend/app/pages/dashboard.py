@@ -14,21 +14,16 @@ def render_page() -> None:
     user_name = user_info.get("full_name", "Farmer")
     
     # 1. Base layout structure
-    render_base_page(
-        title="AquaMind AI",
-        breadcrumbs=["AquaMind AI", "Home"]
-    )
-    
-    # 2. Control Center Overview Header
-    st.markdown(
-        f"<div class='custom-card mb-lg' style='text-align: center; padding: 40px 20px; border-top: 4px solid var(--primary-color);'>\n"
-        f"  <span class='status-badge mb-md' style='background-color: rgba(var(--primary-rgb), 0.1); color: var(--primary-color); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;'>Welcome, {user_name}</span>\n"
-        f"  <h2 class='display-title mb-md' style='margin-top: 16px;'>AquaMind AI Control Center</h2>\n"
-        f"  <p class='display-subtitle' style='max-width: 700px; margin: 0 auto; color: var(--text-secondary);'>\n"
-        f"    An intelligent, AI-powered agricultural platform designed to synthesize weather patterns, groundwater telemetry, and geospatial data into actionable crop recommendations.\n"
-        f"  </p>\n"
-        f"</div>\n",
-        unsafe_allow_html=True
+    from app.components.layout.image_system import render_split_hero_section
+    render_split_hero_section(
+        image_filename="dashboard.png",
+        title="AquaMind AI Control Center",
+        subtitle="An intelligent agricultural platform designed to synthesize weather patterns, groundwater telemetry, and geospatial data into actionable crop recommendations.",
+        breadcrumbs=["AquaMind AI", "Home"],
+        badge_text=f"Welcome, {user_name}",
+        alt_text="AquaMind AI Control Center Banner",
+        image_width_ratio=0.46,
+        max_height_px=250
     )
     
     st.markdown("<h3 class='section-title mb-md'>System Readiness</h3>", unsafe_allow_html=True)

@@ -12,32 +12,25 @@ def render_page() -> None:
     """
     Renders the premium marketing and onboarding landing page experience.
     """
-    # 1. Hero Layout
-    hero_left, hero_right = st.columns([1.2, 1])
+    # 1. Full-Screen Hero Section (Official Approved Rajasthan Cinematic Hero Banner)
+    from app.components.layout.image_system import get_image_b64
+    hero_b64 = get_image_b64("landing page.png")
     
-    with hero_left:
-        st.markdown(
-            f"<div style='display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 40px 0;'>\n"
-            f"  <span class='status-badge' style='background-color: var(--secondary-color); color: white; margin-bottom: 20px; width: fit-content;'>AQUAMIND AI PLATFORM</span>\n"
-            f"  <h1 style='font-family: var(--font-display) !important; font-size: 3rem !important; font-weight: 800 !important; margin-bottom: 24px; line-height: 1.2;'>AI-Powered Water Intelligence</h1>\n"
-            f"  <p style='color: var(--text-secondary) !important; font-family: var(--font-sans) !important; font-size: 1.25rem !important; line-height: 1.6; margin-bottom: 32px;'>\n"
-            f"      Helping Rajasthan farmers make smarter irrigation and crop decisions.\n"
-            f"  </p>\n"
-            f"</div>",
-            unsafe_allow_html=True
-        )
-        
-    with hero_right:
-        from app.components.layout.image_system import render_responsive_image
-        render_responsive_image(
-            image_filename="rajasthan_irrigation_hero.png",
-            alt_text="AquaMind AI",
-            object_fit="contain",
-            height_px=420
-        )
+    bg_style = f"background: url('data:image/png;base64,{hero_b64}') center center / cover no-repeat;" if hero_b64 else "background: #0f172a;"
+    
+    hero_html = (
+        f'<div class="landing-hero-fullscreen" style="position: relative; width: 100%; min-height: 72vh; border-radius: var(--radius-lg, 20px); overflow: hidden; margin-bottom: 40px; {bg_style} border: 1px solid var(--border-color); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2); display: flex; align-items: center; padding: 56px 44px;">'
+        f'<div style="position: absolute; top: 0; left: 0; bottom: 0; width: 65%; background: linear-gradient(90deg, rgba(15, 23, 42, 0.65) 0%, rgba(15, 23, 42, 0.35) 60%, rgba(15, 23, 42, 0) 100%); z-index: 1; pointer-events: none;"></div>'
+        f'<div style="max-width: 600px; z-index: 2; position: relative;">'
+        f'<span class="status-badge" style="background: rgba(16, 185, 129, 0.25) !important; color: #ffffff !important; border: 1px solid rgba(52, 211, 153, 0.5) !important; padding: 6px 14px !important; border-radius: 9999px !important; font-size: 0.82rem !important; font-weight: 700 !important; letter-spacing: 1px !important; display: inline-block !important; margin-bottom: 18px !important; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;">AQUAMIND AI PLATFORM</span>'
+        f'<h1 style="font-family: var(--font-display) !important; font-size: 3.2rem !important; font-weight: 800 !important; margin-bottom: 18px !important; line-height: 1.18 !important; color: #ffffff !important; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75), 0 4px 20px rgba(0, 0, 0, 0.5) !important;">AI-Powered Water Intelligence</h1>'
+        f'<p style="color: #e2e8f0 !important; font-family: var(--font-sans) !important; font-size: 1.2rem !important; line-height: 1.6 !important; margin-bottom: 0 !important; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75) !important;">Helping Rajasthan farmers make smarter irrigation and crop decisions.</p>'
+        f'</div>'
+        f'</div>'
+    )
+    st.markdown(hero_html, unsafe_allow_html=True)
     
     # 2. Hero Action Button
-    # Only show ONE context-aware primary call-to-action
     cols_btn = st.columns([1.5, 1, 1.5])
     with cols_btn[1]:
         if session_state.is_authenticated:
@@ -49,7 +42,7 @@ def render_page() -> None:
                 session_state.set(SessionKeys.SELECTED_PAGE, "register")
                 st.rerun()
             
-    st.markdown("<br><br><br>", unsafe_allow_html=True)
+    st.markdown("<br><br>", unsafe_allow_html=True)
     
     # 3. Features Section
     st.markdown("<h2 style='text-align: center; font-family: var(--font-display); margin-bottom: 30px;'>🎯 Platform Capabilities</h2>", unsafe_allow_html=True)
