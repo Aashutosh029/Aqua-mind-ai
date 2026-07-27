@@ -56,3 +56,6 @@ frontend/.token_cache.json
 
 frontend/logs/
 *.log
+
+# Validation output report
+backend/app/services/validation_output/
