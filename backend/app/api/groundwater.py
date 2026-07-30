@@ -11,7 +11,15 @@ from app.schemas.groundwater import (
 )
 from app.services import groundwater_service
 
+from app.schemas.groundwater_prediction import GroundwaterPredictionRequest, GroundwaterPredictionResponse
+from app.services.groundwater_prediction_service import groundwater_prediction_service
+
 router = APIRouter(prefix="/groundwater", tags=["Groundwater"])
+
+@router.post("/predict", response_model=GroundwaterPredictionResponse, status_code=status.HTTP_200_OK, summary="Predict groundwater level depth")
+async def predict_groundwater(request: GroundwaterPredictionRequest, db: AsyncSession = Depends(get_db)):
+    """Predict groundwater level depth (meters bgl) for a location/district."""
+    return await groundwater_prediction_service.predict(request=request, db=db)
 
 @router.post("/", response_model=GroundwaterResponse, status_code=status.HTTP_201_CREATED, summary="Create a new groundwater record")
 async def create_groundwater(groundwater_in: GroundwaterCreate, db: AsyncSession = Depends(get_db)):

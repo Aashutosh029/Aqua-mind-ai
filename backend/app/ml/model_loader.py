@@ -84,6 +84,15 @@ class ModelLoader:
             logger.error(error_msg)
             raise InvalidModelArtifactError(error_msg)
 
+        # Fix scikit-learn version unpickling compatibility for SimpleImputer (_fill_dtype vs _fit_dtype)
+        prep_obj = artifact.get("preprocessor")
+        if prep_obj and hasattr(prep_obj, "preprocessor") and hasattr(prep_obj.preprocessor, "transformers_"):
+            for name, trans, cols in prep_obj.preprocessor.transformers_:
+                if hasattr(trans, "named_steps"):
+                    imp = trans.named_steps.get("imputer")
+                    if imp and not hasattr(imp, "_fill_dtype"):
+                        imp._fill_dtype = getattr(imp, "_fit_dtype", float)
+
         logger.info(f"Successfully loaded model artifact from {path}")
         return artifact
 
@@ -139,6 +148,55 @@ class ModelLoader:
         """
         model_path = Path(MODEL_DIR) / "groundwater_prediction_model.pkl"
         return ModelLoader.load_model(model_path)
+
+    @staticmethod
+    def load_groundwater_gb_model() -> Dict[str, Any]:
+        """
+        Load the Phase 5 Groundwater GradientBoostingRegressor model (v1).
+        """
+        import json
+        possible_paths = [
+            Path(MODEL_DIR) / "groundwater_gb_model_v1.pkl",
+            Path(__file__).resolve().parent.parent.parent / "models" / "groundwater_gb_model_v1.pkl",
+            Path(__file__).resolve().parent.parent.parent.parent / "models" / "groundwater_gb_model_v1.pkl",
+        ]
+        model_path = None
+        for p in possible_paths:
+            if p.exists():
+                model_path = p
+                break
+
+        if not model_path:
+            raise FileNotFoundError(f"Groundwater GB v1 model not found in any of: {possible_paths}")
+
+        raw_pipeline = joblib.load(model_path)
+
+        base_dir = model_path.parent
+        feature_list_path = base_dir / "feature_list.json"
+        feature_meta_path = base_dir / "feature_metadata.json"
+        model_info_path = base_dir / "model_info.json"
+
+        feature_list = []
+        if feature_list_path.exists():
+            with open(feature_list_path, "r") as f:
+                feature_list = json.load(f)
+
+        feature_metadata = {}
+        if feature_meta_path.exists():
+            with open(feature_meta_path, "r") as f:
+                feature_metadata = json.load(f)
+
+        model_info = {}
+        if model_info_path.exists():
+            with open(model_info_path, "r") as f:
+                model_info = json.load(f)
+
+        return {
+            "model": raw_pipeline,
+            "feature_list": feature_list,
+            "feature_metadata": feature_metadata,
+            "model_info": model_info
+        }
 
 
 if __name__ == "__main__":
