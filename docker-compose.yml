@@ -4,15 +4,15 @@ services:
     container_name: aquamind_db
     restart: always
     environment:
-      POSTGRES_USER: aquamind_user
-      POSTGRES_PASSWORD: aquamind_password
-      POSTGRES_DB: aquamind_db
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U aquamind_user -d aquamind_db"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -26,18 +26,19 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=postgresql+asyncpg://aquamind_user:aquamind_password@db:5432/aquamind_db
-      - DEBUG=True
-      - SECRET_KEY=development_secret_key
-      - JWT_SECRET_KEY=your_jwt_secret_key_here
-      - JWT_REFRESH_SECRET=your_jwt_refresh_secret_here
-      - SMTP_HOST=smtp.mailtrap.io
-      - SMTP_PORT=2525
-      - SMTP_USERNAME=mock_username
-      - SMTP_PASSWORD=mock_password
-      - SMTP_FROM_EMAIL=noreply@aquamind.io
+      - DATABASE_URL=${DATABASE_URL}
+      - DEBUG=${DEBUG:-True}
+      - SECRET_KEY=${SECRET_KEY}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY}
+      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET}
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT:-2525}
+      - SMTP_USERNAME=${SMTP_USERNAME}
+      - SMTP_PASSWORD=${SMTP_PASSWORD}
+      - SMTP_FROM_EMAIL=${SMTP_FROM_EMAIL}
       - OPENWEATHER_API_KEY=${OPENWEATHER_API_KEY}
-      - WEATHER_CACHE_MINUTES=5
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - WEATHER_CACHE_MINUTES=${WEATHER_CACHE_MINUTES:-5}
     depends_on:
       db:
         condition: service_healthy
@@ -51,7 +52,7 @@ services:
     ports:
       - "8501:8501"
     environment:
-      - BACKEND_API_URL=http://backend:8000/api/v1
+      - BACKEND_API_URL=${FRONTEND_BACKEND_API_URL:-http://backend:8000/api/v1}
     depends_on:
       - backend
 
