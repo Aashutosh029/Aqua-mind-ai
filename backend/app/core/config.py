@@ -29,17 +29,17 @@ class Settings(BaseSettings):
     DATABASE_URL: str = Field(..., description="Database connection URL")
 
     # SMTP Settings
-    SMTP_HOST: str = Field(..., description="SMTP server host")
-    SMTP_PORT: int = Field(587, description="SMTP server port")
-    SMTP_USERNAME: str = Field(..., description="SMTP server username")
-    SMTP_PASSWORD: str = Field(..., description="SMTP server password")
-    SMTP_FROM_EMAIL: str = Field(..., description="Sender email address for SMTP messages")
+    SMTP_HOST: str = Field(default="smtp.mailtrap.io", description="SMTP server host")
+    SMTP_PORT: int = Field(default=587, description="SMTP server port")
+    SMTP_USERNAME: str = Field(default="mock_username", description="SMTP server username")
+    SMTP_PASSWORD: str = Field(default="mock_password", description="SMTP server password")
+    SMTP_FROM_EMAIL: str = Field(default="noreply@aquamind.io", description="Sender email address for SMTP messages")
 
-    OPENWEATHER_API_KEY: str = Field(..., description="API Key for OpenWeather")
-    WEATHER_CACHE_MINUTES: int = Field(5, description="Weather cache expiry in minutes")
+    OPENWEATHER_API_KEY: str = Field(default="YOUR_OPENWEATHER_API_KEY", description="API Key for OpenWeather")
+    WEATHER_CACHE_MINUTES: int = Field(default=5, description="Weather cache expiry in minutes")
 
     # Gemini Integration
-    GEMINI_API_KEY: str = Field(..., description="Google Gemini API Key")
+    GEMINI_API_KEY: str = Field(default="YOUR_GEMINI_API_KEY", description="Google Gemini API Key")
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 

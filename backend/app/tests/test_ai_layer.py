@@ -138,7 +138,7 @@ def test_response_parser_fallback():
     assert report.disclaimer != ""
 
 
-@pytest.mark.asyncio
+@pytest.mark.anyio
 async def test_gemini_service_execution():
     rec = create_sample_recommendation()
     report = await gemini_explanation_service.generate_explanation_report(rec)
