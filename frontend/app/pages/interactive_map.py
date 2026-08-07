@@ -294,16 +294,16 @@ def render_page() -> None:
 
     st.markdown("<div style='margin-bottom: 20px;'></div>", unsafe_allow_html=True)
 
-    # 6. SCIENTIFIC LEGEND (Continuous Hydrogeological Gradient Scale)
+    # 6. SCIENTIFIC LEGEND (Continuous Hydrogeological Gradient Scale - Task 10)
     st.markdown("""
         <div style='background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(51, 65, 85, 0.6); border-radius: 12px; padding: 18px 24px;'>
             <div style='display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;'>
                 <h4 style='color: #f8fafc; font-size: 0.95rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 8px;'>
-                    Groundwater Depth Across Rajasthan (Below Ground Level) <span style='color: #94a3b8; font-size: 0.8rem; font-weight: 400;'>ⓘ</span>
+                    Groundwater Observation Network (Rajasthan) <span style='color: #94a3b8; font-size: 0.8rem; font-weight: 400;'>ⓘ</span>
                 </h4>
-                <span style='font-size: 0.75rem; color: #94a3b8;'>Hydrogeological Continuous Scale</span>
+                <span style='font-size: 0.75rem; color: #94a3b8;'>Hydrogeological Continuous Scale (NWDP / CGWB)</span>
             </div>
-            <div style='height: 16px; border-radius: 8px; background: linear-gradient(to right, #1e3a8a 0%, #2563eb 15%, #60a5fa 30%, #93c5fd 45%, #fde047 60%, #f97316 75%, #ef4444 90%, #991b1b 100%); border: 1px solid rgba(255,255,255,0.15); margin-bottom: 8px;'></div>
+            <div style='height: 16px; border-radius: 8px; background: linear-gradient(to right, #2166ac 0%, #67a9cf 16.6%, #d1e5f0 33.3%, #fee090 50%, #fc8d59 66.6%, #d73027 83.3%, #7f0000 100%); border: 1px solid rgba(255,255,255,0.15); margin-bottom: 8px;'></div>
             <div style='display: flex; justify-content: space-between; font-size: 0.75rem; color: #cbd5e1; font-weight: 600;'>
                 <span>0–10m (Very Shallow)</span>
                 <span>10–20m (Shallow)</span>

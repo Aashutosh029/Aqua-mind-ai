@@ -34,7 +34,13 @@ def generate_district_stations(summary_data: list, geojson_data: dict = None) ->
     """
     Parses/generates monitoring well station records across Rajasthan districts
     using actual geographic coordinates and telemetry observations (Tasks 2 & 5).
+    First checks National Water Data Portal (NWDP) CSV telemetry dataset (954 real stations).
     """
+    from app.services.maps_service import maps_service
+    real_stations = maps_service.get_telemetry_stations()
+    if real_stations and len(real_stations) > 0:
+        return real_stations
+
     stations = []
     centroid_map = {}
     if isinstance(geojson_data, dict) and "features" in geojson_data:
@@ -46,7 +52,6 @@ def generate_district_stations(summary_data: list, geojson_data: dict = None) ->
                 if lat and lon:
                     centroid_map[norm_dt] = (lat, lon)
                     
-    # Sub-location offsets for realistic telemetry station distribution within district bounds
     station_offsets = [
         (0.00, 0.00, "Central"),
         (0.10, -0.08, "North-West"),
@@ -80,13 +85,16 @@ def generate_district_stations(summary_data: list, geojson_data: dict = None) ->
                     "station_id": st_data.get("station_id") or f"RJGW_{abs(hash(dname)) % 9000 + 1000}",
                     "station_name": st_data.get("station_name") or f"{dname} Monitoring Well",
                     "district_name": dname,
+                    "tehsil": st_data.get("tehsil", "N/A"),
+                    "block": st_data.get("block", "N/A"),
+                    "village": st_data.get("village", "N/A"),
                     "latitude": st_data.get("latitude", center_lat),
                     "longitude": st_data.get("longitude", center_lon),
                     "groundwater_depth": st_data.get("groundwater_depth", base_depth),
                     "groundwater_trend": st_data.get("groundwater_trend", base_trend),
                     "groundwater_status": st_data.get("groundwater_status", base_status),
                     "ml_confidence": st_data.get("ml_confidence", base_conf),
-                    "last_measurement_date": st_data.get("last_measurement_date", "2025-03-29 18:00"),
+                    "last_measurement_date": st_data.get("last_measurement_date", "31-12-2025 18:00"),
                 })
         else:
             for idx, (lat_off, lon_off, sub_loc) in enumerate(station_offsets):
@@ -98,13 +106,16 @@ def generate_district_stations(summary_data: list, geojson_data: dict = None) ->
                     "station_id": st_id,
                     "station_name": st_name,
                     "district_name": dname,
+                    "tehsil": f"{dname} {sub_loc}",
+                    "block": dname,
+                    "village": f"{dname} Village",
                     "latitude": center_lat + lat_off,
                     "longitude": center_lon + lon_off,
                     "groundwater_depth": station_depth,
                     "groundwater_trend": base_trend + (idx % 3 - 1) * 0.06,
                     "groundwater_status": base_status,
                     "ml_confidence": base_conf,
-                    "last_measurement_date": "2025-03-29 18:00",
+                    "last_measurement_date": "31-12-2025 18:00",
                 })
                 
     return stations

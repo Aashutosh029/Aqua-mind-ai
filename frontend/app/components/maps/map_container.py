@@ -114,10 +114,10 @@ def render_map_container(geojson_data: dict, summary_data: list, selected_distri
         </div>
         """
     else:
-        # TASK 8: Continuous Hydrogeological Color Scale Legend
+        # TASK 8 & 10: Continuous Hydrogeological Color Scale Legend
         legend_html = """
-        <div style="position: fixed; bottom: 25px; right: 20px; z-index: 9999; background: rgba(15, 23, 42, 0.92); color: #f8fafc; padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 4px 16px rgba(0,0,0,0.4); font-family: system-ui, sans-serif; font-size: 0.8rem; min-width: 220px;">
-            <strong style="color: #38bdf8; display: block; margin-bottom: 6px; font-size: 0.85rem;">Groundwater Depth (m bgl)</strong>
+        <div style="position: fixed; bottom: 25px; right: 20px; z-index: 9999; background: rgba(15, 23, 42, 0.92); color: #f8fafc; padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 4px 16px rgba(0,0,0,0.4); font-family: system-ui, sans-serif; font-size: 0.8rem; min-width: 230px;">
+            <strong style="color: #38bdf8; display: block; margin-bottom: 6px; font-size: 0.85rem;">Groundwater Observation Network (Rajasthan)</strong>
             
             <div style="height: 10px; border-radius: 4px; margin-bottom: 8px; background: linear-gradient(to right, #2166ac, #67a9cf, #d1e5f0, #fee090, #fc8d59, #d73027, #7f0000); border: 1px solid rgba(255,255,255,0.3);"></div>
 

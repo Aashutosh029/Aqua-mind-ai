@@ -10,6 +10,37 @@ def normalize_name(name: str) -> str:
     n = name.lower().strip().replace("-", " ")
     return re.sub(r'\s+', ' ', n)
 
+# =========================================================================
+# AQUAMIND AI — FUTURE-READY GIS LAYER HIERARCHY ARCHITECTURE (Task 12)
+# -------------------------------------------------------------------------
+# Hierarchy:
+# 1. Base Tile Layer: CartoDB Positron / OpenStreetMap
+# 2. District Boundaries: Active reference outline layer (GeoJSON)
+# 3. Tehsil Boundaries: Prepared future polygon reference layer (Stub)
+# 4. Block Boundaries: Prepared future polygon reference layer (Stub)
+# 5. Village Layer: Prepared future point vector layer (Stub)
+# 6. Telemetry Stations: Active observation point layer (CircleMarkers + MarkerCluster)
+# =========================================================================
+
+def add_tehsil_boundaries(m: folium.Map, tehsil_geojson: dict = None) -> None:
+    """Future layer stub for Tehsil boundary polygons (Task 12)."""
+    if tehsil_geojson and isinstance(tehsil_geojson, dict) and "features" in tehsil_geojson:
+        folium.GeoJson(
+            tehsil_geojson,
+            name="Tehsil Boundaries (Future)",
+            style_function=lambda f: {'fillOpacity': 0, 'weight': 0.8, 'color': '#a1a1aa', 'dashArray': '3, 3'}
+        ).add_to(m)
+
+
+def add_block_boundaries(m: folium.Map, block_geojson: dict = None) -> None:
+    """Future layer stub for Block boundary polygons (Task 12)."""
+    if block_geojson and isinstance(block_geojson, dict) and "features" in block_geojson:
+        folium.GeoJson(
+            block_geojson,
+            name="Block Boundaries (Future)",
+            style_function=lambda f: {'fillOpacity': 0, 'weight': 0.6, 'color': '#d4d4d8', 'dashArray': '2, 2'}
+        ).add_to(m)
+
 
 def add_district_boundaries(m: folium.Map, geojson_data: dict, summary_data: list, selected_district_name: str = None, view_mode: str = "depth"):
     """
