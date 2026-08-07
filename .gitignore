@@ -1,9 +1,13 @@
 # Byte-compiled / optimized / DLL files
 __pycache__/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 *.py[cod]
 *$py.class
 *.pyc
+.coverage
+htmlcov/
 
 # Environment Files & Secrets (STRICT SECURITY RULE)
 .env
@@ -21,7 +25,7 @@ service-account.json
 secrets.json
 
 # Virtual Environments
-.venv
+.venv/
 env/
 venv/
 ENV/
@@ -44,18 +48,24 @@ datasets/*
 reports/*
 !reports/.gitkeep
 
-# Trained ML Models & Artifacts
-models/*.pkl
+# Experimental Outputs & Temporary Artifacts (NOTE: Production ML models in backend/models/ ARE tracked)
 artifacts/
+experiments/
+outputs/
+checkpoints/
+models/experiments/
+scratch/
 
 # Logs & Token Caches
 logs/*.log
+*.log
 backend/logs/
+frontend/logs/
 .token_cache.json
 frontend/.token_cache.json
 
-frontend/logs/
-*.log
-
 # Validation output report
 backend/app/services/validation_output/
+
+# Large Raw Telemetry Datasets (>100MB)
+backend/data/groundwater/*.csv

@@ -1,0 +1,88 @@
+{
+  "stress_level": "Semi-Critical",
+  "risk_level": "MODERATE",
+  "groundwater": [
+    "Exercise moderate caution on groundwater extraction; monitor tube well pumping hours.",
+    "Establish monthly water table monitoring across local observation wells to track seasonal decline.",
+    "Restrict deep aquifer pumping during peak dry season months."
+  ],
+  "irrigation": [
+    "Mandate adoption of micro-irrigation (drip/micro-sprinklers) across at least 50% of cultivated area.",
+    "Schedule irrigation strictly during cool hours (early morning/night) to suppress evaporation.",
+    "Repair open channels and adopt lined pipes to eliminate conveyance water losses."
+  ],
+  "crop": [
+    "Shift crop selection towards low-to-medium water requirement crops (pulses, millets, oilseeds).",
+    "Reduce acreage of water-intensive crops (e.g., sugarcane, paddy) by at least 25-30%.",
+    "Promote short-duration crop varieties to shorten total crop evapotranspiration period."
+  ],
+  "conservation": [
+    "Construct community farm ponds and check dams to capture monsoon runoff for targeted aquifer recharge.",
+    "Utilize organic mulching and residue retention to minimize evaporative water loss from soil.",
+    "Install groundwater recharge shafts in existing dug wells to enhance seasonal replenishment."
+  ],
+  "summary": "Groundwater reserves are approaching critical thresholds. Immediate adoption of micro-irrigation and crop diversification is recommended to prevent further depletion.",
+  "seasonal": {
+    "Monsoon": {
+      "groundwater": [
+        "Maximize monsoon recharge capture by maintaining inlet channels to percolation tanks."
+      ],
+      "crop": [
+        "Sow Kharif pulses (moong, mothbean) early with monsoon onset to utilize soil moisture."
+      ]
+    },
+    "Winter": {
+      "irrigation": [
+        "Apply deficit irrigation on Rabi crops; limit wheat to 3 critical growth stages."
+      ]
+    },
+    "Summer": {
+      "groundwater": [
+        "Enforce strict limit on commercial summer crop pumping in semi-critical aquifers."
+      ]
+    }
+  },
+  "district_groups": {
+    "Arid": {
+      "irrigation": [
+        "Mandate closed pipeline conveyance to eliminate high evaporation and seepage in sandy terrain."
+      ]
+    },
+    "Semi-Arid": {
+      "conservation": [
+        "Install subsurface dykes in seasonal stream beds to retain alluvial groundwater."
+      ]
+    },
+    "Sub-Humid": {
+      "crop": [
+        "Replace paddy acreage with maize or soybean during Kharif season."
+      ]
+    }
+  },
+  "actions": [
+    {
+      "priority": 1,
+      "title": "Adopt Micro-Irrigation Systems",
+      "description": "Mandate drip or micro-sprinklers across 50%+ of cultivated holdings to suppress agricultural water demand.",
+      "urgency": "High",
+      "expected_impact": "High",
+      "timeframe": "Next 30 days"
+    },
+    {
+      "priority": 2,
+      "title": "Crop Diversification to Low-Water Crops",
+      "description": "Reduce acreage of sugarcane and paddy by 25-30% in favor of pulses and millets.",
+      "urgency": "High",
+      "expected_impact": "High",
+      "timeframe": "Next Season"
+    },
+    {
+      "priority": 3,
+      "title": "Construct Farm Ponds & Check Dams",
+      "description": "Build village-level runoff interceptors for artificial groundwater replenishment.",
+      "urgency": "Medium",
+      "expected_impact": "Medium",
+      "timeframe": "1-3 months"
+    }
+  ]
+}

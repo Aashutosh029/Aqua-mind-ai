@@ -10,7 +10,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import streamlit as st
 from app.config.settings import settings as app_settings
 from app.utils.logger import get_logger
-from app.state.session_state import session_state
+from app.state.session_state import SessionKeys, SessionStateManager, session_state
 from app.styles.theme import inject_custom_css
 from app.components.layout.sidebar import render_sidebar
 from app.components.layout.footer import render_footer
@@ -36,17 +36,17 @@ def bootstrap_app() -> None:
         page_title=app_settings.PAGE_TITLE,
         page_icon=app_settings.PAGE_ICON,
         layout=app_settings.LAYOUT,
-        initial_sidebar_state=app_settings.INITIAL_SIDEBAR_STATE
+        initial_sidebar_state="collapsed"
     )
 
-    # 2. Setup Session State Schema
+    # 2. Inject CSS customization properties and classes immediately to prevent FOUC
+    inject_custom_css()
+
+    # 3. Setup Session State Schema
     session_state.initialize()
 
-    # 3. Synchronize / restore active session on start
+    # 4. Synchronize / restore active session on start
     auth_manager.check_auth_session()
-
-    # 4. Inject CSS customization properties and classes
-    inject_custom_css()
 
 
 def main() -> None:
@@ -61,6 +61,11 @@ def main() -> None:
         selected_route = render_sidebar()
         
         logger.debug(f"Navigating to route: '{selected_route}'")
+
+        # Track navigation history
+        if selected_route not in ("profile", "settings", "user_management", "login", "register", "landing"):
+            SessionStateManager.set_previous_page(selected_route)
+        SessionStateManager.push_page(selected_route)
 
         # Centralized Page Guards Enforcement
         if selected_route in ("login", "register"):
@@ -90,6 +95,10 @@ def main() -> None:
         # Dispatch view
         render_view = page_dispatch.get(selected_route, login.render_page)
         
+        # Globally reset scroll position to top (0, 0) for all page transitions
+        from app.utils.scroll import reset_scroll_position
+        reset_scroll_position()
+
         # Execute the page view
         if callable(render_view):
             render_view()

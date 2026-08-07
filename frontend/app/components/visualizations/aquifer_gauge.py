@@ -98,11 +98,11 @@ def render_aquifer_gauge(depth_meters: Optional[float], status: Optional[str] = 
                 </div>
             </div>
             
-            <!-- Telemetry readout -->
+            <!-- Observation readout -->
             <div style="flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 16px;">
                 <div>
                     <div style="display: flex; align-items: center; gap: 6px;">
-                        <span style="font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">Current Depth</span>
+                        <span style="font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">Observed Depth (m bgl)</span>
                         <span title="Physical distance from surface to water table." style="cursor: help; color: var(--accent-color); font-size: 0.9rem;">ⓘ</span>
                     </div>
                     <h2 style="margin: 4px 0 0 0; font-family: var(--font-mono); font-size: 2.2rem; color: var(--text-primary); font-weight: 700; line-height: 1;">{depth_meters:.1f} <span style="font-size: 1.2rem; font-family: var(--font-sans); color: var(--text-secondary);">meters</span></h2>

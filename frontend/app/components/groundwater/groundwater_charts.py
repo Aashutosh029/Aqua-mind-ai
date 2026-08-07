@@ -59,7 +59,33 @@ def render_groundwater_charts(trends: list) -> None:
     
     with chart_cols[0]:
         st.markdown("#### Water Table Depth Trend")
-        st.line_chart(df_level["Depth Below Ground Level (m bgl)"], height=240)
+        import plotly.graph_objects as go
+        fig_trend = go.Figure()
+        fig_trend.add_trace(go.Scatter(
+            x=periods,
+            y=[round(float(v), 2) if v is not None else 0.0 for v in water_levels],
+            mode='lines+markers',
+            name='Depth',
+            line=dict(color='#0284c7', width=3),
+            marker=dict(size=6, color='#0369a1'),
+            hovertemplate="<b>Year: %{x}</b><br>Depth Below Ground Level: <b>%{y:.2f} m bgl</b><extra></extra>"
+        ))
+        fig_trend.update_layout(
+            margin=dict(l=10, r=10, t=10, b=10),
+            height=240,
+            paper_bgcolor='rgba(0,0,0,0)',
+            plot_bgcolor='rgba(0,0,0,0)',
+            xaxis=dict(showgrid=True, gridcolor='rgba(128,128,128,0.15)', title=dict(text="Year", font=dict(size=11, color="gray"))),
+            yaxis=dict(showgrid=True, gridcolor='rgba(128,128,128,0.15)', title=dict(text="Depth (m bgl)", font=dict(size=11, color="gray"))),
+            showlegend=False
+        )
+        st.plotly_chart(fig_trend, use_container_width=True, config={'displayModeBar': False})
+        st.markdown(
+            "<p style='font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; font-style: italic;'>"
+            "Increasing groundwater depth (m bgl) indicates depletion. Decreasing depth indicates groundwater recovery."
+            "</p>",
+            unsafe_allow_html=True
+        )
         
     with chart_cols[1]:
         st.markdown("#### Water Extraction vs Recharge Volumes")
@@ -72,11 +98,17 @@ def render_groundwater_charts(trends: list) -> None:
             st.bar_chart(df_volumes, height=240)
         else:
             html = textwrap.dedent("""
-                <div class="custom-card" style="padding: 24px; text-align: center; border: 1px dashed rgba(var(--text-secondary-rgb), 0.2); background-color: rgba(var(--text-primary-rgb), 0.02); border-radius: 12px; height: 240px; display: flex; flex-direction: column; justify-content: center;">
-                    <i class="lucide lucide-inbox" style="font-size: 2rem; color: var(--text-secondary); margin-bottom: 8px;"></i>
-                    <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">
-                        Volumetric flow telemetry (extraction/recharge) is currently unavailable for this location.
+                <div class="custom-card" style="padding: 20px; text-align: center; border: 1px dashed rgba(128,128,128,0.3); background-color: rgba(128,128,128,0.04); border-radius: 10px; min-height: 240px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                    <i class="lucide lucide-droplets" style="font-size: 1.8rem; color: var(--text-secondary); margin-bottom: 8px;"></i>
+                    <h5 style="margin: 0 0 6px 0; color: var(--text-primary); font-size: 0.95rem; font-weight: 600;">
+                        No recharge telemetry is available for this location.
+                    </h5>
+                    <p style="margin: 0 0 6px 0; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+                        The current groundwater dataset does not contain extraction/recharge telemetry measurements.
                     </p>
+                    <span style="font-size: 0.78rem; color: var(--text-muted); font-style: italic;">
+                        This visualization will automatically appear when telemetry becomes available.
+                    </span>
                 </div>
             """)
             st.markdown(html.replace('\n', ''), unsafe_allow_html=True)

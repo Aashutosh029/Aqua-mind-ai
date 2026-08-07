@@ -1,0 +1,42 @@
+{
+  "Arid": [
+    "Jaisalmer",
+    "Barmer",
+    "Bikaner",
+    "Jodhpur",
+    "Nagaur",
+    "Churu",
+    "Sri Ganganagar",
+    "Hanumangarh"
+  ],
+  "Semi-Arid": [
+    "Pali",
+    "Jalor",
+    "Sikar",
+    "Jhunjhunu",
+    "Sirohi",
+    "Ajmer"
+  ],
+  "Sub-Humid": [
+    "Jaipur",
+    "Dausa",
+    "Alwar",
+    "Bharatpur",
+    "Tonk",
+    "Sawai Madhopur",
+    "Bhilwara"
+  ],
+  "Humid": [
+    "Udaipur",
+    "Rajsamand",
+    "Dungarpur",
+    "Banswara",
+    "Chittorgarh",
+    "Kota",
+    "Bundi",
+    "Baran",
+    "Jhalawar",
+    "Karauli",
+    "Dholpur"
+  ]
+}

@@ -43,7 +43,7 @@ This notebook acts as the permanent scientific validation tool for the AquaMind 
 import os
 
 PROJECT_NAME = "AquaMind_AI"
-DATASET_PATH = "/content/drive/MyDrive/AquaMindAI/data/Rajasthan-GW_Data_From_1991_to_2020.csv"
+DATASET_PATH = "/content/drive/MyDrive/AquaMindAI/data/gwl_tel_6_hourly_rajasthan_gw_rj_2021_2025.csv"
 DATABASE_URL = "postgresql://postgres:postgres@localhost:5432/aquamind"
 API_BASE_URL = "http://localhost:8000/api/v1"
 OUTPUT_ROOT = "/content/drive/MyDrive/AquaMindAI/outputs"

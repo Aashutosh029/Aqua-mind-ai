@@ -1,10 +1,10 @@
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.session import get_db
 from app.schemas.recommendation import RecommendationRequest, RecommendationResponse
 from app.schemas.common import MessageResponse
-from app.services.recommendation_service import recommendation_service
+from app.services.recommendation_service import recommendation_service, RecommendationServiceError
 from app.core.logger import logger
 
 router = APIRouter(prefix="/recommendations", tags=["Recommendations"])
@@ -34,4 +34,15 @@ async def generate_recommendations(
     Generate dynamic recommendations for a district using environmental data and ML predictions.
     """
     logger.info(f"Received recommendation request for district ID: {request.district_id}")
-    return await recommendation_service.generate_recommendations(db, request)
+    try:
+        return await recommendation_service.generate_recommendations(db, request)
+    except RecommendationServiceError as exc:
+        if "not found" in str(exc).lower():
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc))
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(exc))
+    except Exception as exc:
+        logger.exception(f"Unhandled error in recommendation generation: {exc}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="An internal error occurred while generating recommendations."
+        )

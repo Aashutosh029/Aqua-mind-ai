@@ -11,6 +11,7 @@ from .district import router as district_router
 from .crop import router as crop_router
 from .weather import router as weather_router
 from .groundwater import router as groundwater_router
+from .groundwater_prediction import router as groundwater_prediction_router
 from .maps import router as maps_router
 from .ai_reports import router as ai_reports_router
 
@@ -26,6 +27,7 @@ __all__ = [
     "crop_router",
     "weather_router",
     "groundwater_router",
+    "groundwater_prediction_router",
     "maps_router",
     "ai_reports_router"
 ]

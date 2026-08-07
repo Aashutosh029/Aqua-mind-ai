@@ -53,6 +53,7 @@ class DistrictSummaryResponse(BaseModel):
     groundwater_status: str
     median_level: float
     mean_level: float
+    latest_level: Optional[float] = None
     trend: str
     stability: str
     confidence: str

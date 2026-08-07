@@ -91,6 +91,7 @@ class AuthManager:
     def logout(self) -> None:
         """
         Clears tokens from storage and resets the session state parameters.
+        Redirects application to the landing page.
         """
         token = token_storage.load_token()
         if token:
@@ -101,6 +102,7 @@ class AuthManager:
                 
         token_storage.clear_tokens()
         session_state.reset()
+        session_state.set(SessionKeys.SELECTED_PAGE, "landing")
         logger.info("Session logged out and cleared successfully.")
 
     def check_auth_session(self) -> bool:

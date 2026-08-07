@@ -30,12 +30,10 @@ def extract_centroid(geometry: dict):
 
 def add_weather_markers(m: folium.Map, summary_data: list, selected_district_name: str = None, geojson_data: dict = None):
     """
-    Adds weather station markers to the Folium map.
-    The selected district station is rendered with a prominent purple star pin.
-    Non-selected stations are rendered as lighter, smaller blue cloud pins to eliminate map clutter.
-    Tooltips are compact district names to prevent screen text stretching.
+    Renders ONLY ONE active marker for the currently selected district to eliminate map clutter.
+    District polygons provide full continuous groundwater visualization; the single marker highlights active selection.
     """
-    weather_fg = folium.FeatureGroup(name='Weather Stations', show=True)
+    marker_fg = folium.FeatureGroup(name='Active District Location', show=True)
     target_norm = normalize_name(selected_district_name) if selected_district_name else "ajmer"
     
     # Build GeoJSON centroid lookup dictionary
@@ -75,64 +73,31 @@ def add_weather_markers(m: folium.Map, summary_data: list, selected_district_nam
         selected_item["latitude"] = lat
         selected_item["longitude"] = lon
 
-    # Track rendered districts to prevent duplicates
-    rendered_districts = set()
-
-    # Render weather station markers
-    for item in summary_data:
-        dname = item.get("district_name", "")
-        norm_dname = normalize_name(dname)
-        if not norm_dname or norm_dname in rendered_districts:
-            continue
-            
-        item_lat = item.get("latitude")
-        item_lon = item.get("longitude")
+    # Render ONLY ONE active marker for the selected district (Task 4 & 6: White pin with blue center dot and district label)
+    if lat and lon:
+        disp_name = selected_item.get('district_name') or selected_district_name or "Ajmer"
+        html_popup = get_weather_popup(selected_item)
+        popup = folium.Popup(html_popup, max_width=320, show=True)
         
-        if (not item_lat or not item_lon) and norm_dname in centroid_map:
-            item_lat, item_lon = centroid_map[norm_dname]
-            
-        if item_lat and item_lon:
-            is_selected = (norm_dname == target_norm)
-            rendered_districts.add(norm_dname)
-            
-            # Issue 1 & 3: Consistent pin icons & visual hierarchy
-            if is_selected:
-                icon = folium.Icon(color="purple", icon="star", prefix="fa")
-                z_offset = 1000
-                marker_opacity = 1.0
-            else:
-                icon = folium.Icon(color="blue", icon="cloud", prefix="fa")
-                z_offset = 0
-                marker_opacity = 0.70 # Lighter non-selected markers
-                
-            html = get_weather_popup(item)
-            popup = folium.Popup(html, max_width=320, show=is_selected)
-            
-            # Issue 2: Compact, clean tooltip anchored over marker (no long wide banners)
-            tooltip_str = f"⭐ {dname} (Selected)" if is_selected else f"📍 {dname}"
-            
-            folium.Marker(
-                location=[item_lat, item_lon],
-                popup=popup,
-                tooltip=folium.Tooltip(tooltip_str, sticky=False),
-                icon=icon,
-                opacity=marker_opacity,
-                z_index_offset=z_offset
-            ).add_to(weather_fg)
-
-    # Ensure selected district marker exists even if missing from summary_data list
-    if target_norm not in rendered_districts and lat and lon:
-        icon = folium.Icon(color="purple", icon="star", prefix="fa")
-        html = get_weather_popup(selected_item)
-        popup = folium.Popup(html, max_width=320, show=True)
+        # Custom HTML DivIcon matching the reference screenshot:
+        # A white location pin with blue center dot and crisp label
+        marker_html = f"""
+        <div style="text-align: center; pointer-events: auto;">
+            <div style="font-size: 13px; font-weight: 700; color: #ffffff; text-shadow: 0px 1px 4px rgba(0,0,0,0.9); margin-bottom: 2px; font-family: system-ui, sans-serif;">{disp_name}</div>
+            <div style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: #ffffff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 4px 10px rgba(0,0,0,0.5); border: 2px solid #2563eb;">
+                <div style="width: 12px; height: 12px; background: #2563eb; border-radius: 50%; transform: rotate(45deg);"></div>
+            </div>
+        </div>
+        """
+        icon = folium.DivIcon(html=marker_html, icon_size=(100, 60), icon_anchor=(50, 60))
         
         folium.Marker(
             location=[lat, lon],
             popup=popup,
-            tooltip=folium.Tooltip(f"⭐ {selected_district_name} (Selected)", sticky=False),
+            tooltip=folium.Tooltip(f"📍 {disp_name} (Active Focus)", sticky=False),
             icon=icon,
             opacity=1.0,
             z_index_offset=1000
-        ).add_to(weather_fg)
+        ).add_to(marker_fg)
 
-    weather_fg.add_to(m)
+    marker_fg.add_to(m)

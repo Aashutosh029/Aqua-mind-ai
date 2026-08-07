@@ -99,18 +99,18 @@ class WeatherService:
             
         # Return telemetry fallback if API fails
         return {
-            "temperature": 31.8,
-            "feels_like": 33.2,
-            "humidity": 45.0,
-            "rainfall": 0.0,
-            "wind_speed": 4.2,
+            "temperature": None,
+            "feels_like": None,
+            "humidity": None,
+            "rainfall": None,
+            "wind_speed": None,
             "wind_unit": "m/s",
-            "pressure": 1010.0,
-            "visibility": 10.0,
-            "cloud_cover": 20,
-            "condition": "Clear Sky",
+            "pressure": None,
+            "visibility": None,
+            "cloud_cover": None,
+            "condition": "Unavailable",
             "icon": "01d",
-            "updated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            "updated_at": None
         }
 
     def get_weather_forecast(self, district_id: int, days: int, token: str) -> List[Dict[str, Any]]:

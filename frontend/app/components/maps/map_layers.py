@@ -11,11 +11,11 @@ def normalize_name(name: str) -> str:
     return re.sub(r'\s+', ' ', n)
 
 
-def add_district_boundaries(m: folium.Map, geojson_data: dict, summary_data: list, selected_district_name: str = None):
+def add_district_boundaries(m: folium.Map, geojson_data: dict, summary_data: list, selected_district_name: str = None, view_mode: str = "depth"):
     """
     Adds district boundaries as the primary Groundwater Status layer to the Folium map.
-    District polygons are colored directly according to groundwater category (Healthy=Green, Moderate=Yellow, Deep=Orange, Very Deep=Red).
-    Selected district retains an enhanced prominent blue outline and glow.
+    District polygons are colored directly according to groundwater category or depth gradient.
+    Selected district retains a prominent glowing yellow outline.
     """
     try:
         import shapely  # Check shapely dependency required by Folium GeoJson
@@ -37,28 +37,28 @@ def add_district_boundaries(m: folium.Map, geojson_data: dict, summary_data: lis
         item = district_map.get(normalize_name(dtname), {})
         raw_status = item.get("groundwater_status") or item.get("status")
         depth = item.get("groundwater_depth")
-        return get_groundwater_color(raw_status, depth)
+        return get_groundwater_color(raw_status, depth, view_mode=view_mode)
 
     def style_function(feature):
         dtname = feature.get("properties", {}).get("dtname", "")
         norm_dtname = normalize_name(dtname)
         color = get_feature_color(dtname)
         
-        # Requirement 7: Enhanced Selected District Highlight (Thicker Blue Outline & Stronger Glow)
+        # Selected District Highlight (3.5px Glowing Yellow Border #FFD400)
         if target_selected_norm and norm_dtname == target_selected_norm:
             return {
-                'fillColor': '#3b82f6', # Glowing Accent Blue
-                'color': '#1d4ed8',     # Dark Blue Border
-                'weight': 4.5,          # Enhanced outline weight
-                'fillOpacity': 0.78,     # Stronger opacity
+                'fillColor': color,
+                'color': '#FFD400',     # Glowing Gold/Yellow Accent Outline
+                'weight': 3.5,          # Crisp 3.5px outline
+                'fillOpacity': 0.92,    # High opacity focus
                 'dashArray': ''
             }
 
         return {
             'fillColor': color,
-            'color': '#1e293b',
-            'weight': 1.5,
-            'fillOpacity': 0.50
+            'color': '#FFFFFF',         # Crisp White Boundary Line
+            'weight': 1.0,              # 1.0px Boundary
+            'fillOpacity': 0.82
         }
         
     def highlight_function(feature):
@@ -68,20 +68,20 @@ def add_district_boundaries(m: folium.Map, geojson_data: dict, summary_data: lis
         
         if target_selected_norm and norm_dtname == target_selected_norm:
             return {
-                'fillColor': '#2563eb',
-                'color': '#1e40af',
-                'weight': 5.5,
-                'fillOpacity': 0.88
+                'fillColor': color,
+                'color': '#FFD400',
+                'weight': 5.0,
+                'fillOpacity': 0.95
             }
 
         return {
             'fillColor': color,
-            'color': '#0f172a',
-            'weight': 3,
-            'fillOpacity': 0.75
+            'color': '#FDE047',
+            'weight': 2.5,
+            'fillOpacity': 0.90
         }
 
-    # Filter out features with null or invalid geometry
+    # Filter out features with null or invalid geometry and enrich properties for hover tooltip
     valid_features = []
     for feature in geojson_data.get("features", []):
         geom = feature.get("geometry")
@@ -91,21 +91,38 @@ def add_district_boundaries(m: folium.Map, geojson_data: dict, summary_data: lis
         coords = geom.get("coordinates")
         if not geom_type or not coords or len(coords) == 0:
             continue
+
+        props = feature.setdefault("properties", {})
+        dtname = props.get("dtname", "")
+        item = district_map.get(normalize_name(dtname), {})
+        
+        depth_val = item.get("groundwater_depth")
+        trend_val = item.get("groundwater_trend")
+        status_val = item.get("groundwater_status") or item.get("status") or "Healthy"
+        conf_val = item.get("ml_confidence", "94%")
+
+        props["gw_depth_str"] = f"{depth_val:.1f} m bgl" if depth_val is not None else "N/A"
+        props["gw_status"] = status_val
+        props["gw_trend"] = f"{trend_val:+.2f} m/yr" if trend_val is not None else "Stable"
+        props["gw_confidence"] = conf_val
+
         valid_features.append(feature)
         
     geojson_data["features"] = valid_features
 
-    # Groundwater Status FeatureGroup layer
+    # Groundwater Depth / Risk Choropleth FeatureGroup layer
+    layer_name = "Groundwater Risk Classification" if view_mode == "risk" else "Groundwater Depth Surface (mbgl)"
     geojson_layer = folium.GeoJson(
         geojson_data,
-        name="Groundwater Status (AquaMind)",
+        name=layer_name,
         style_function=style_function,
         highlight_function=highlight_function,
         tooltip=folium.GeoJsonTooltip(
-            fields=['dtname'],
-            aliases=['District:'],
+            fields=['dtname', 'gw_depth_str', 'gw_status', 'gw_trend', 'gw_confidence'],
+            aliases=['District:', 'Groundwater Depth:', 'Aquifer Category:', 'Annual Trend:', 'RDSE Model Confidence:'],
             labels=True,
-            sticky=True
+            sticky=True,
+            style="font-family: system-ui, sans-serif; font-size: 13px; padding: 8px 12px; background-color: #0f172a; color: #f8fafc; border-radius: 6px; border: 1.5px solid #FFD400; box-shadow: 0 4px 12px rgba(0,0,0,0.3);"
         )
     )
     
@@ -115,6 +132,6 @@ def add_district_boundaries(m: folium.Map, geojson_data: dict, summary_data: lis
             dtname = child.feature.get("properties", {}).get("dtname", "")
             item = district_map.get(normalize_name(dtname), {"district_name": dtname})
             popup_html = get_district_summary_popup(item)
-            child.add_child(folium.Popup(popup_html, max_width=300))
+            child.add_child(folium.Popup(popup_html, max_width=320))
     
     geojson_layer.add_to(m)

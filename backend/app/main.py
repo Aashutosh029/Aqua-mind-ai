@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import (
     health, auth, users, district, crop, weather, groundwater,
-    diagnosis, recommendation, sensors, ponds, maps, ai_reports
+    groundwater_prediction, diagnosis, recommendation, sensors, ponds, maps, ai_reports
 )
 from app.core.exceptions import setup_exception_handlers
 from app.core.config import settings
@@ -13,22 +13,47 @@ from app.services.crop_prediction_service import (
     CropPredictionServiceError,
     PredictionFailedError
 )
+from app.ml.groundwater_stress_loader import get_loader as get_gw_stress_loader
 from app.core.logger import logger
 
 # Initialize FastAPI app
-app = FastAPI(title="AquaMind AI Backend", version="1.0.0")
+app = FastAPI(
+    title="AquaMind AI Backend",
+    version="1.0.0",
+    description="AquaMind AI - Intelligent Rajasthan Decision Support Engine API",
+    license_info={
+        "name": "Apache 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.html",
+    },
+)
 
 # Setup global exception handlers
 setup_exception_handlers(app)
 
-# Pre-load the lazy loaded ML model during startup
+# Pre-load ML models during startup
 @app.on_event("startup")
 def startup_event():
+    # --- Crop Prediction Model (legacy) ---
     try:
         logger.info("Initializing and pre-loading Crop Prediction ML Model on startup...")
         crop_prediction_service.ensure_model_loaded()
     except Exception as e:
-        logger.error(f"Failed to load ML model on startup: {e}")
+        logger.error(f"Failed to load Crop ML model on startup: {e}")
+
+    # --- Groundwater Stress Model (production v1.0) ---
+    # Hard failure: if validation fails the app MUST NOT start.
+    logger.info("Loading production Groundwater Stress Model …")
+    gw_loader = get_gw_stress_loader()
+    gw_loader.load()
+    status = gw_loader.get_model_status()
+    logger.info(
+        "GW Stress Model status — loaded=%s  ready=%s  version=%s  features=%d  time=%.3fs",
+        status["loaded"],
+        status["ready"],
+        status["model_version"],
+        status["feature_count"],
+        status.get("load_duration_s", 0),
+    )
 
 # Configure CORS
 app.add_middleware(
@@ -50,6 +75,7 @@ app.include_router(users.router, prefix="/api/v1")
 app.include_router(district.router, prefix="/api/v1")
 app.include_router(crop.router, prefix="/api/v1")
 app.include_router(weather.router, prefix="/api/v1")
+app.include_router(groundwater_prediction.router, prefix="/api/v1")
 app.include_router(groundwater.router, prefix="/api/v1")
 app.include_router(diagnosis.router, prefix="/api/v1")
 app.include_router(recommendation.router, prefix="/api/v1")

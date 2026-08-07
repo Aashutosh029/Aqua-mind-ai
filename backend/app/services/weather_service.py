@@ -10,6 +10,12 @@ from app.core.config import settings
 from app.integrations.openweather_client import open_weather_client
 
 class WeatherService(BaseService[Weather, WeatherCreate, WeatherUpdate]):
+    open_weather_client = open_weather_client
+
+    @property
+    def weather_service(self):
+        return self
+
     async def create_weather_record(self, db: AsyncSession, obj_in: WeatherCreate) -> Weather:
         return await self.create(db=db, obj_in=obj_in)
 
@@ -53,15 +59,15 @@ class WeatherService(BaseService[Weather, WeatherCreate, WeatherUpdate]):
         weather_info = weather_list[0] if weather_list else {}
         
         normalized = {
-            "temperature": float(main_info.get("temp", 0.0)),
-            "feels_like": float(main_info.get("feels_like", 0.0)),
-            "humidity": float(main_info.get("humidity", 0.0)),
-            "pressure": float(main_info.get("pressure", 0.0)),
-            "wind_speed": float(wind_info.get("speed", 0.0)),
+            "temperature": float(main_info["temp"]) if "temp" in main_info and main_info["temp"] is not None else None,
+            "feels_like": float(main_info["feels_like"]) if "feels_like" in main_info and main_info["feels_like"] is not None else None,
+            "humidity": float(main_info["humidity"]) if "humidity" in main_info and main_info["humidity"] is not None else None,
+            "pressure": float(main_info["pressure"]) if "pressure" in main_info and main_info["pressure"] is not None else None,
+            "wind_speed": float(wind_info["speed"]) if "speed" in wind_info and wind_info["speed"] is not None else None,
             "wind_unit": "m/s",
-            "rainfall": float(rain_info.get("1h") or rain_info.get("3h") or 0.0),
-            "visibility": float(data.get("visibility", 0.0)),
-            "cloud_cover": float(data.get("clouds", {}).get("all", 0.0)),
+            "rainfall": float(rain_info["1h"]) if "1h" in rain_info and rain_info["1h"] is not None else (float(rain_info["3h"]) if "3h" in rain_info and rain_info["3h"] is not None else 0.0),
+            "visibility": float(data["visibility"]) if data.get("visibility") is not None and data["visibility"] != 0 else None,
+            "cloud_cover": float(data["clouds"]["all"]) if data.get("clouds") and "all" in data["clouds"] and data["clouds"]["all"] is not None else None,
             "weather_main": str(weather_info.get("main", "")),
             "weather_description": str(weather_info.get("description", "")),
             "icon": str(weather_info.get("icon", "")),
@@ -114,35 +120,23 @@ class WeatherService(BaseService[Weather, WeatherCreate, WeatherUpdate]):
             )
             
             new_record = await self.create_weather_record(db=db, obj_in=weather_in)
-            logger.info(f"[WEATHER SERVICE] Database INSERT: New weather record stored for district: {district.district_name}")
+            logger.info(f"[WEATHER SERVICE] Database INSERT: New live weather record stored for district: {district.district_name}")
             return new_record
         except Exception as exc:
-            logger.warning(f"[WEATHER SERVICE] OpenWeather fetch failed for district '{district.district_name}': {exc}. Using fallback weather telemetry.")
+            logger.error(f"[WEATHER SERVICE] OpenWeather fetch failed for district '{getattr(district, 'district_name', district)}': {exc}")
             
-            # If a cached record exists, return it instead of failing
+            # If a cached record exists, return it during temporary network errors
             if latest:
                 logger.info(f"[WEATHER SERVICE] Returning existing cached weather record for district: {district.district_name}")
                 return latest
 
-            # Construct a realistic regional baseline weather record for Rajasthan
-            baseline_in = WeatherCreate(
-                district_id=district.id,
-                date=today_date,
-                temperature=31.8,
-                feels_like=33.2,
-                humidity=45.0,
-                pressure=1010.0,
-                rainfall=0.0,
-                wind_speed=4.2,
-                wind_unit="m/s",
-                visibility=10.0,
-                cloud_cover=20,
-                weather_main="Clear",
-                weather_description="Clear Sky & Warm",
-                icon="01d"
+            # Do NOT insert fake baseline numbers into DB. Raise WeatherIntegrationError explicitly.
+            from app.core.exceptions import WeatherIntegrationError
+            raise WeatherIntegrationError(
+                f"Live weather integration unavailable for district '{getattr(district, 'district_name', district)}': {exc}",
+                status_code=502
             )
-            new_record = await self.create_weather_record(db=db, obj_in=baseline_in)
-            logger.info(f"[WEATHER SERVICE] Baseline INSERT: Created fallback weather record for district: {district.district_name}")
-            return new_record
+
 
 weather_service = WeatherService(Weather)
+

@@ -179,10 +179,10 @@ div.stButton>button[kind="primary"][data-testid="stBaseButton-destructive"] {
 /* Wizard Progress Bar Stepper & Issue 1 Progress Dots */
 .wizard-progress-bar {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    background-color: var(--color-surface-card) !important;
-    border: 1px solid var(--color-border) !important;
+    background-color: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
     padding: 12px 18px !important;
     border-radius: var(--radius-md) !important;
     margin-bottom: var(--spacing-xl) !important;
@@ -191,40 +191,41 @@ div.stButton>button[kind="primary"][data-testid="stBaseButton-destructive"] {
 }
 
 .wizard-step {
-    font-size: 0.78rem !important;
+    font-size: 0.8rem !important;
     font-weight: 600 !important;
-    color: var(--color-text-secondary) !important;
-    background-color: var(--color-brand-green-soft) !important;
-    border: 1.5px solid var(--color-border-strong) !important;
+    color: #1F2937 !important;
+    background-color: #F3F4F6 !important;
+    border: 1.5px solid #D1D5DB !important;
     padding: 6px 14px !important;
     border-radius: var(--radius-sm) !important;
     transition: all 0.2s ease !important;
     white-space: nowrap;
-    opacity: 1 !important; /* Solid fill, never opacity-faded */
+    opacity: 1 !important;
 }
 
 .wizard-step.active {
     color: #FFFFFF !important;
-    background-color: var(--color-brand-green) !important;
-    border: 1.5px solid var(--color-brand-green) !important;
+    background-color: #2F855A !important;
+    border: 1.5px solid #276749 !important;
     opacity: 1 !important;
     font-weight: 700 !important;
-    box-shadow: var(--box-shadow-sm) !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15) !important;
 }
 
 .wizard-step.completed {
-    color: #FFFFFF !important;
-    background-color: var(--color-brand-green-hover) !important;
-    border: 1.5px solid var(--color-brand-green) !important;
+    color: #1F2937 !important;
+    background-color: #EAF7EE !important;
+    border: 1.5px solid #B7D9C4 !important;
     opacity: 1 !important;
     font-weight: 700 !important;
 }
 
 .wizard-step.upcoming {
-    color: var(--color-text-secondary) !important;
-    background-color: var(--color-brand-green-soft) !important;
-    border: 1.5px solid var(--color-border-strong) !important;
+    color: #1F2937 !important;
+    background-color: #F3F4F6 !important;
+    border: 1.5px solid #D1D5DB !important;
     opacity: 1 !important;
+    font-weight: 600 !important;
 }
 
 /* Step Card Visuals */

@@ -17,6 +17,23 @@ AquaMind AI is an integrated agricultural decision intelligence platform designe
 
 ---
 
+## 📊 Primary Groundwater Dataset
+
+The platform evaluates hydro-geological health using six-hourly automated telemetry observations:
+
+- **Dataset Name**: Ground Water Level (Telemetry – Six Hourly / Hourly) Dataset (2021–2025)
+- **State**: Rajasthan
+- **Time Period**: 2021–2025
+- **Data Producer**: Central Ground Water Board (CGWB)
+- **Portal**: National Water Data Portal (NWDP)
+- **Maintained by**: National Water Informatics Centre (NWIC), Ministry of Jal Shakti, Government of India
+- **Format**: CSV / API
+- **Observations**: Six-hourly telemetry groundwater level measurements from CGWB monitoring stations. Includes timestamps, station metadata, geographic hierarchy, and water table depth ($\text{m bgl}$).
+
+> **Official Citation**: Ground Water Level (Telemetry – Six Hourly / Hourly) Dataset (2021–2025), published on the National Water Data Portal (NWDP) by the Central Ground Water Board (CGWB), Ministry of Jal Shakti, Government of India. The portal is managed by the National Water Informatics Centre (NWIC).
+
+---
+
 ## 🛠️ Technology Stack
 
 | Component | Technologies Used |
@@ -146,5 +163,6 @@ We welcome open-source contributions! Please read our [CONTRIBUTING.md](CONTRIBU
 ---
 
 ## 📄 License & Release
-Released under the [MIT License](LICENSE).  
+Released under the [Apache 2.0 License](LICENSE).  
 Current Version: `v1.0.0`
+

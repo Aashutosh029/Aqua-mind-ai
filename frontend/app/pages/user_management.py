@@ -5,6 +5,7 @@ Provides equal card height alignment and clear disabled states for non-MVP actio
 """
 
 import streamlit as st
+from app.auth import auth_manager
 from app.components.feedback.alerts import render_error_alert, render_success_alert
 from app.components.layout.page_template import render_base_page
 from app.state.session_state import SessionKeys, session_state
@@ -216,10 +217,10 @@ def render_page() -> None:
     out_cols = st.columns([1.5, 1, 1.5])
     with out_cols[1]:
         if st.button(
-            "🚪 Sign Out of AquaMind AI",
+            "🚪 Sign Out",
             key="profile_logout_btn",
             type="primary",
             use_container_width=True,
         ):
-            session_state.reset()
+            auth_manager.logout()
             st.rerun()

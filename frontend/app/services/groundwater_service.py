@@ -4,7 +4,7 @@ Accesses backend analytics queries regarding water depth, extraction, and levels
 Synchronized with backend /api/v1/groundwater/ API contracts.
 """
 import datetime
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 from app.utils.logger import get_logger
 
 logger = get_logger("aquamind.groundwater_service")
@@ -77,6 +77,21 @@ class GroundwaterService:
     def get_ml_readiness(self, district_id: int, token: str) -> Dict[str, Any]:
         """Retrieves ML readiness metrics (GET /api/v1/groundwater/district/{district_id}/readiness)."""
         return self._handle_request(f"groundwater/district/{district_id}/readiness", token)
+
+    def predict_groundwater_stress(self, payload: Dict[str, Any], token: Optional[str] = None) -> Dict[str, Any]:
+        """
+        Submits groundwater stress prediction query (POST /api/v1/groundwater/predict).
+        Returns full backend response payload including prediction, probabilities,
+        recommendation, explanation, action_plan, and telemetry metadata.
+        """
+        try:
+            res = self.api_client.post("groundwater/predict", json_data=payload, token=token)
+            if res.is_success and res.data is not None:
+                return res.data
+        except Exception as e:
+            logger.error(f"Failed to execute groundwater prediction API query: {e}")
+            raise e
+        return {}
 
 
 from app.services.api_client import api_client

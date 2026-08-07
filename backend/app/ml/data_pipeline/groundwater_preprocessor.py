@@ -61,12 +61,24 @@ class GroundwaterPreprocessor(BasePreprocessor):
         if is_processed:
             district_col = "district"
             year_col = "year"
-            meas_col = "groundwater_level_telemetry_quadridaily_(meter)"
+            meas_col = None
+            for c in ["groundwater_level_telemetry_6_hourly_(meter)", "groundwater_level_telemetry_quadridaily_(meter)", "water_level"]:
+                if c in df.columns:
+                    meas_col = c
+                    break
+            if not meas_col:
+                meas_col = "groundwater_level_telemetry_6_hourly_(meter)"
             required_cols = [district_col, year_col, meas_col]
         else:
             district_col = "District"
             date_col = "Data Acquisition Time"
-            meas_col = "Groundwater Level Telemetry Quadridaily (meter)"
+            meas_col = None
+            for c in ["Groundwater Level Telemetry 6 Hourly (meter)", "Groundwater Level Telemetry Quadridaily (meter)", "Water Level (m bgl)"]:
+                if c in df.columns:
+                    meas_col = c
+                    break
+            if not meas_col:
+                meas_col = "Groundwater Level Telemetry 6 Hourly (meter)"
             required_cols = [district_col, date_col, meas_col]
 
         # 2. Verify presence of required columns
@@ -165,7 +177,7 @@ class GroundwaterPreprocessor(BasePreprocessor):
         cols_to_drop = []
         for col in cleaned_df.columns:
             # Never drop the target variable
-            if col == "groundwater_level_telemetry_quadridaily_(meter)":
+            if "groundwater_level_telemetry" in col or col == "water_level":
                 continue
                 
             non_nulls = cleaned_df[col].dropna()

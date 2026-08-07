@@ -322,6 +322,49 @@ def inject_custom_css() -> None:
         --box-shadow-lg: 0 8px 30px 0 rgba(0, 0, 0, 0.8);
     }}
     
+    /* Hide Streamlit's default sidebar & nav components instantly */
+    [data-testid="stSidebar"],
+    [data-testid="stSidebarCollapsedControl"],
+    [data-testid="stSidebarNav"] {{
+        display: none !important;
+        visibility: hidden !important;
+        width: 0 !important;
+        height: 0 !important;
+        overflow: hidden !important;
+    }}
+
+    /* Expand main content container to full width */
+    [data-testid="stAppViewContainer"] > .main,
+    section.main {{
+        margin-left: 0 !important;
+        padding-left: 1rem !important;
+    }}
+
+    /* Prevent duplicate password reveal icons on focus across Edge, Chrome, Safari, and WebKit */
+    input[type="password"]::-ms-reveal,
+    input[type="password"]::-ms-clear,
+    input[type="password"]::-webkit-contacts-auto-fill-button,
+    input[type="password"]::-webkit-credentials-auto-fill-button,
+    input::-ms-reveal,
+    input::-ms-clear {{
+        display: none !important;
+        visibility: hidden !important;
+        width: 0 !important;
+        height: 0 !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        -webkit-appearance: none !important;
+        appearance: none !important;
+    }}
+
+    /* Ensure exactly one password visibility toggle icon exists per field */
+    div[data-testid="stTextInput"]:has(input[type="password"]) div[data-testid="stInputPasswordToggle"]:nth-of-type(n+2),
+    div[data-testid="stTextInput"]:has(input[type="password"]) button[data-testid="stInputPasswordToggleButton"]:nth-of-type(n+2) {{
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }}
+
     /* Ensure Streamlit App Background & Text match Warm Sand / Dark theme with smooth transitions */
     .stApp {{
         background-color: var(--color-bg-page) !important;

@@ -11,7 +11,7 @@ from typing import Dict, List, Optional
 import streamlit as st
 from app.auth import auth_manager
 from app.config.settings import settings
-from app.state.session_state import SessionKeys, session_state
+from app.state.session_state import SessionKeys, SessionStateManager, session_state
 
 WORKFLOW_STEPS = [
     "dashboard",
@@ -87,6 +87,102 @@ def inject_global_styles():
         background: rgba(255, 255, 255, 0.88) !important;
         border: 1px solid rgba(229, 231, 235, 0.8) !important;
         box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06) !important;
+    }
+
+    /* Workflow Navbar Back Button Styling */
+    div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) div.stButton {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: auto !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) div.stButton > button {
+        border-radius: 9999px !important;
+        border: 1px solid rgba(16, 185, 129, 0.3) !important;
+        background-color: rgba(15, 23, 42, 0.6) !important;
+        color: #34d399 !important;
+        font-weight: 600 !important;
+        font-size: 0.88rem !important;
+        padding: 0 18px !important;
+        height: 38px !important;
+        min-height: 38px !important;
+        max-height: 38px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+        margin: 0 !important;
+    }
+
+    div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) div.stButton > button:hover {
+        background-color: rgba(16, 185, 129, 0.2) !important;
+        border-color: #10b981 !important;
+        color: #6ee7b7 !important;
+        box-shadow: 0 0 14px rgba(16, 185, 129, 0.3) !important;
+        transform: translateY(-1px) !important;
+    }
+
+    div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) div.stButton > button:disabled,
+    div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) div.stButton > button[disabled] {
+        opacity: 0.35 !important;
+        cursor: not-allowed !important;
+        pointer-events: none !important;
+        border-color: rgba(255, 255, 255, 0.08) !important;
+        background-color: rgba(15, 23, 42, 0.3) !important;
+        color: #64748b !important;
+        box-shadow: none !important;
+        transform: none !important;
+    }
+
+    @media (prefers-color-scheme: light) {
+        div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) div.stButton > button {
+            background-color: #ffffff !important;
+            border: 1px solid rgba(209, 213, 219, 0.8) !important;
+            color: #0f172a !important;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+        }
+
+        div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) div.stButton > button:hover {
+            background-color: #f0fdf4 !important;
+            border-color: #10b981 !important;
+            color: #047857 !important;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.18) !important;
+        }
+
+        div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) div.stButton > button:disabled,
+        div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) div.stButton > button[disabled] {
+            background-color: #f8fafc !important;
+            border-color: rgba(226, 232, 240, 0.8) !important;
+            color: #94a3b8 !important;
+            box-shadow: none !important;
+            opacity: 0.45 !important;
+        }
+    }
+
+    .stApp[data-theme="light"] div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) div.stButton > button {
+        background-color: #ffffff !important;
+        border: 1px solid rgba(209, 213, 219, 0.8) !important;
+        color: #0f172a !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+    }
+
+    .stApp[data-theme="light"] div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) div.stButton > button:hover {
+        background-color: #f0fdf4 !important;
+        border-color: #10b981 !important;
+        color: #047857 !important;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.18) !important;
+    }
+
+    .stApp[data-theme="light"] div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) div.stButton > button:disabled,
+    .stApp[data-theme="light"] div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) div.stButton > button[disabled] {
+        background-color: #f8fafc !important;
+        border-color: rgba(226, 232, 240, 0.8) !important;
+        color: #94a3b8 !important;
+        box-shadow: none !important;
+        opacity: 0.45 !important;
     }
 
     /* Premium Pill-Shaped Guest Navbar Container */
@@ -166,16 +262,13 @@ def inject_global_styles():
         display: flex !important;
         flex-direction: row !important;
         align-items: center !important;
+        justify-content: flex-start !important;
         height: 44px !important;
         margin: 0 !important;
         padding: 0 !important;
     }
 
-    div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) > div[data-testid="column"]:nth-of-type(1) {
-        justify-content: flex-start !important;
-    }
-
-    div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) > div[data-testid="column"]:nth-of-type(2) {
+    div[data-testid="stHorizontalBlock"]:has(.workflow-nav-marker) > div[data-testid="column"]:last-of-type {
         justify-content: flex-end !important;
         padding-right: 4px !important;
     }
@@ -273,93 +366,6 @@ def inject_global_styles():
         box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
     }
 
-    .workflow-dots-container {
-        display: flex !important;
-        align-items: center !important;
-        gap: 10px !important;
-        margin-bottom: 0px !important;
-        padding: 4px 6px !important;
-    }
-    
-    .workflow-dot {
-        display: inline-block !important;
-        width: 12px !important;
-        height: 12px !important;
-        border-radius: 50% !important;
-        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-        position: relative !important;
-    }
-    
-    .workflow-dot.completed {
-        background-color: var(--color-brand-green-soft, #A8CDBB) !important;
-        border: 2px solid var(--color-brand-green, #2E7D5B) !important;
-    }
-    
-    .workflow-dot.current {
-        background-color: var(--color-brand-green, #2E7D5B) !important;
-        border: 2px solid var(--color-brand-green, #2E7D5B) !important;
-        transform: scale(1.35) !important;
-        box-shadow: 0 0 10px rgba(46, 125, 91, 0.55) !important;
-    }
-
-    .workflow-dot.upcoming {
-        background-color: rgba(168, 205, 187, 0.2) !important;
-        border: 2px solid var(--color-border-strong, #D0C3A5) !important;
-    }
-
-    .workflow-step-label {
-        font-size: 0.92rem !important;
-        font-weight: 700 !important;
-        color: var(--color-brand-green, #2E7D5B) !important;
-        margin-left: 8px !important;
-        margin-bottom: 0px !important;
-        line-height: 1 !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        transform: translateY(-1px) !important; /* Centered perfectly vertically */
-        font-family: var(--font-sans) !important;
-        letter-spacing: 0.3px !important;
-    }
-
-    @media (prefers-color-scheme: dark) {
-        .workflow-dot.completed {
-            background-color: #34d399 !important;
-            border-color: #4CAF87 !important;
-        }
-        .workflow-dot.current {
-            background-color: #4CAF87 !important;
-            border-color: #4CAF87 !important;
-            box-shadow: 0 0 10px rgba(76, 175, 135, 0.6) !important;
-        }
-        .workflow-dot.upcoming {
-            background-color: rgba(62, 74, 78, 0.4) !important;
-            border-color: #3E4A4E !important;
-        }
-        .workflow-step-label {
-            color: #4CAF87 !important;
-        }
-    }
-
-    .stApp[data-theme="dark"] .workflow-dot.completed {
-        background-color: #34d399 !important;
-        border-color: #4CAF87 !important;
-    }
-
-    .stApp[data-theme="dark"] .workflow-dot.current {
-        background-color: #4CAF87 !important;
-        border-color: #4CAF87 !important;
-        box-shadow: 0 0 10px rgba(76, 175, 135, 0.6) !important;
-    }
-
-    .stApp[data-theme="dark"] .workflow-dot.upcoming {
-        background-color: rgba(62, 74, 78, 0.4) !important;
-        border-color: #3E4A4E !important;
-    }
-
-    .stApp[data-theme="dark"] .workflow-step-label {
-        color: #4CAF87 !important;
-    }
-
     /* ------------------------------------------------------------- */
     /* HAMBURGER MENU POPOVER (3-LINE MENU) STYLING                  */
     /* ------------------------------------------------------------- */
@@ -444,12 +450,12 @@ def render_profile_section():
             st.rerun()
 
         if st.button(
-            "🚪 Logout", key="menu_logout_btn", use_container_width=True
+            "🚪 Sign Out", key="menu_logout_btn", use_container_width=True
         ):
             try:
                 auth_manager.logout()
             except Exception as e:
-                st.error(f"Logout failed: {str(e)}")
+                st.error(f"Sign out failed: {str(e)}")
             st.rerun()
 
 
@@ -477,31 +483,31 @@ def render_sidebar() -> str:
             else -1
         )
 
-        nav_cols = st.columns([11, 1], vertical_alignment="center")
+        st.markdown(
+            "<div class='workflow-nav-marker' style='display:none;'></div>",
+            unsafe_allow_html=True,
+        )
+
+        nav_cols = st.columns([0.55, 0.55, 0.55, 8.85, 1.5], vertical_alignment="center")
 
         with nav_cols[0]:
-            st.markdown(
-                "<div class='workflow-nav-marker'></div>",
-                unsafe_allow_html=True,
-            )
-            if current_idx >= 0:
-                dots_html = ""
-                for i, step_key in enumerate(WORKFLOW_STEPS):
-                    step_title = WORKFLOW_TITLES.get(step_key, step_key.replace("_", " ").title())
-                    if i < current_idx:
-                        dots_html += f"<div class='workflow-dot completed' title='{step_title} (Completed)'></div>"
-                    elif i == current_idx:
-                        dots_html += f"<div class='workflow-dot current' title='{step_title} (Active)'></div>"
-                    else:
-                        dots_html += f"<div class='workflow-dot upcoming' title='{step_title} (Upcoming)'></div>"
-
-                active_title = WORKFLOW_TITLES.get(current_page, "Dashboard")
-                st.markdown(
-                    f"<div class='workflow-dots-container'>{dots_html}<span class='workflow-step-label'>{active_title}</span></div>",
-                    unsafe_allow_html=True,
-                )
+            if st.button("🏠", key="topnav_home_btn", help="Go to Dashboard"):
+                SessionStateManager.navigate_to("dashboard")
 
         with nav_cols[1]:
+            if st.button("←", key="topnav_prev_btn", help="Previous Page", disabled=(not SessionStateManager.can_go_back())):
+                SessionStateManager.go_back()
+                st.rerun()
+
+        with nav_cols[2]:
+            if st.button("→", key="topnav_next_btn", help="Next Page", disabled=(not SessionStateManager.can_go_forward())):
+                SessionStateManager.go_forward()
+                st.rerun()
+
+        with nav_cols[3]:
+            st.empty()
+
+        with nav_cols[4]:
             render_profile_section()
 
     else:

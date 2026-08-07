@@ -120,27 +120,21 @@ def render_page() -> None:
             if live_weather.get("rainfall") is not None:
                 active_dist_item["rainfall"] = live_weather.get("rainfall")
 
-    # 4. INTERACTIVE RAJASTHAN SPATIAL MAP (Driven directly by active_selected_district)
-    st.markdown("<h4 class='card-title'><i class='lucide lucide-map'></i> Interactive Rajasthan Spatial Map</h4>", unsafe_allow_html=True)
-    
-    try:
-        render_map_container(geojson_data, summary_data, active_selected_district)
-    except Exception as e:
-        from app.config.settings import settings as app_settings
-        st.error("Map Unavailable: District boundaries could not be rendered.")
-        if app_settings.DEBUG_MODE:
-            st.code(f"Reason: {str(e)}")
-        import logging
-        logging.getLogger("aquamind").exception("Failed to render interactive map container")
 
-    st.markdown("<div style='margin-bottom: 24px;'></div>", unsafe_allow_html=True)
 
-    # 5. REGIONAL FOCUS & DISTRICT CONTEXT (Location Selector Dropdown)
-    st.markdown("<h4 class='card-title' style='color: #43A047;'><i class='lucide lucide-target'></i> Regional Focus & District Context</h4>", unsafe_allow_html=True)
-    
-    col_sel, col_empty = st.columns([2, 1])
+    # 1. REGIONAL SELECTION CONTROL BAR & MAP VIEW MODE TOGGLE
+    col_sel, col_mode = st.columns([1.2, 1.2])
     with col_sel:
         district_id, selected_name = render_location_selector(token, "map")
+    with col_mode:
+        view_mode_choice = st.radio(
+            "GIS Map Visualization Mode",
+            options=["Groundwater Depth View (mbgl)", "Groundwater Risk View (RDSE)"],
+            horizontal=True,
+            key="map_view_mode_radio",
+            help="Switch between scientific continuous depth gradient (0-60+ mbgl) and 7-level RDSE Risk classification."
+        )
+        view_mode = "risk" if "Risk" in str(view_mode_choice) else "depth"
         
     final_selected_name = get_canonical_district_name(selected_name if (selected_name and selected_name != "Select District") else active_selected_district)
     
@@ -208,9 +202,7 @@ def render_page() -> None:
     ml_conf = selected_dist_item.get("ml_confidence", "94%")
     model_readiness = selected_dist_item.get("model_readiness", "Ready (High Confidence)")
 
-    st.markdown("<div style='margin-top: 16px;'></div>", unsafe_allow_html=True)
-
-    # 6. DISTRICT ANALYTICS (Self-contained metric cards grid)
+    # 2. COMPACT SUMMARY CARDS GRID
     c1, c2, c3, c4 = st.columns(4)
     with c1:
         st.markdown(f"""
@@ -245,28 +237,53 @@ def render_page() -> None:
             </div>
         """, unsafe_allow_html=True)
 
-    # 7. SCIENTIFIC GROUNDWATER ASSESSMENT (Self-contained panel block)
+    st.markdown("<div style='margin-bottom: 16px;'></div>", unsafe_allow_html=True)
+
+    # 3. INTERACTIVE RAJASTHAN SPATIAL MAP (PRIMARY CENTERPIECE)
+    st.markdown("<h4 class='card-title'><i class='lucide lucide-map'></i> Interactive Rajasthan Spatial Groundwater Map</h4>", unsafe_allow_html=True)
+    
+    try:
+        render_map_container(geojson_data, summary_data, final_selected_name, view_mode=view_mode)
+    except Exception as e:
+        st.warning("Groundwater visualization is temporarily unavailable. Please refresh the page or try again.")
+        import logging
+        logging.getLogger("aquamind").exception("Failed to render interactive map container")
+
+    # Task 9 — Observation Metadata Panel
+    obs_source = selected_dist_item.get("source", "Historical Observation Database")
+    st.markdown(f"""
+        <div style='margin-top: 12px; background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(51, 65, 85, 0.6); border-radius: 8px; padding: 10px 16px; font-size: 0.8rem; color: #94a3b8; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;'>
+            <div><b>Selected District:</b> <span style='color:#f8fafc;'>{final_selected_name}</span></div>
+            <div><b>Groundwater Depth:</b> <span style='color:#f8fafc;'>{depth_m_bgl}</span></div>
+            <div><b>Observation Source:</b> <span style='color:#f8fafc;'>{obs_source}</span></div>
+            <div><b>Assessment Confidence:</b> <span style='color:#34d399;'>High ({ml_conf})</span></div>
+        </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("<div style='margin-bottom: 20px;'></div>", unsafe_allow_html=True)
+
+    # 4. SELECTED DISTRICT DETAILS & SCIENTIFIC HYDROGEOLOGICAL ASSESSMENT PANEL
     st.markdown(f"""
         <div class='assessment-panel'>
-            <div style='display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;'>
-                <span style='font-size: 0.8rem; text-transform: uppercase; font-weight: 700; color: #38bdf8;'>🧪 Scientific Groundwater Assessment</span>
+            <div style='display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;'>
+                <span style='font-size: 0.85rem; text-transform: uppercase; font-weight: 700; color: #38bdf8;'>🧪 {final_selected_name} — Scientific Hydrogeological Assessment</span>
                 <span style='font-size: 0.75rem; font-weight: 600; color: #94a3b8;'>Assessment Confidence: <b style='color:#34d399;'>High ({ml_conf})</b></span>
             </div>
-            <div style='font-size: 0.9rem; color: #e2e8f0; line-height: 1.4;'>
-                <b>Current Table Depth:</b> {depth_m_bgl} &nbsp;|&nbsp; <b>Annual Trend:</b> {trend_str} &nbsp;|&nbsp; <b>AquaMind Category:</b> <span style='color:{badge_style["color"]}; font-weight:700;'>{gw_category}</span>
+            <div style='font-size: 0.9rem; color: #e2e8f0; line-height: 1.5;'>
+                <b>Observed Water Table Depth:</b> {depth_m_bgl} &nbsp;|&nbsp; <b>Annual Trend:</b> {trend_str} &nbsp;|&nbsp; <b>AquaMind Category:</b> <span style='color:{badge_style["color"]}; font-weight:700;'>{gw_category}</span>
             </div>
-            <div style='font-size: 0.85rem; color: #cbd5e1; margin-top: 6px; font-style: italic; border-top: 1px dashed rgba(51, 65, 85, 0.6); padding-top: 6px;'>
+            <div style='font-size: 0.85rem; color: #cbd5e1; margin-top: 8px; font-style: italic; border-top: 1px dashed rgba(51, 65, 85, 0.6); padding-top: 8px;'>
                 "{scientific_statement}"
             </div>
         </div>
     """, unsafe_allow_html=True)
 
-    # 8. CROP RECOMMENDATION (Self-contained preview card block)
+    # 5. PRELIMINARY CROP RECOMMENDATION PANEL
     st.markdown(f"""
-        <div style='margin-top: 16px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 8px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;'>
+        <div style='margin-top: 12px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 8px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;'>
             <div>
-                <span style='font-size: 0.8rem; text-transform: uppercase; font-weight: 700; color: #34d399;'>🌾 Preliminary Crop Recommendation</span>
-                <div style='font-size: 1.05rem; font-weight: 700; color: #f8fafc; margin-top: 2px;'>{rec_crop}</div>
+                <span style='font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #34d399;'>🌾 Preliminary Crop Recommendation Preview</span>
+                <div style='font-size: 1.0rem; font-weight: 700; color: #f8fafc; margin-top: 2px;'>{rec_crop}</div>
             </div>
             <div style='text-align: right;'>
                 <span style='font-size: 0.75rem; color: #94a3b8;'>Model Status</span>
@@ -275,34 +292,26 @@ def render_page() -> None:
         </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("<div style='margin-bottom: 24px;'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='margin-bottom: 20px;'></div>", unsafe_allow_html=True)
 
-    # 9. LEGEND (Self-contained grid block)
+    # 6. SCIENTIFIC LEGEND (Continuous Hydrogeological Gradient Scale)
     st.markdown("""
-        <div style='background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(51, 65, 85, 0.6); border-radius: 12px; padding: 20px;'>
-            <h4 style='color: #f8fafc; font-size: 1.05rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;'>
-                <i class='lucide lucide-layers'></i> Interactive Map Legend & Category Guide
-            </h4>
-            <div style='display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;'>
-                <div style='background: rgba(15, 23, 42, 0.4); padding: 12px; border-radius: 8px; border: 1px solid rgba(51, 65, 85, 0.4);'>
-                    <div style='font-weight: 700; font-size: 0.85rem; color: #60a5fa; margin-bottom: 8px;'>📍 Weather Station Markers</div>
-                    <div style='font-size: 0.8rem; color: #cbd5e1; margin-bottom: 4px;'>🔵 <b>Blue Pin:</b> Live Weather Station</div>
-                    <div style='font-size: 0.8rem; color: #cbd5e1;'>⭐ <b>Purple Star:</b> Selected Focus Station</div>
-                </div>
-                <div style='background: rgba(15, 23, 42, 0.4); padding: 12px; border-radius: 8px; border: 1px solid rgba(51, 65, 85, 0.4);'>
-                    <div style='font-weight: 700; font-size: 0.85rem; color: #34d399; margin-bottom: 8px;'>💧 Groundwater Status Polygons</div>
-                    <div style='display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: #cbd5e1;'>
-                        <div><span style='color:#10b981;'>🟢</span> <b>Healthy:</b> Shallow depth & stable water table</div>
-                        <div><span style='color:#f59e0b;'>🟡</span> <b>Moderate:</b> Balanced extraction monitoring</div>
-                        <div><span style='color:#f97316;'>🟠</span> <b>Deep:</b> Water conservation recommended</div>
-                        <div><span style='color:#ef4444;'>🔴</span> <b>Very Deep:</b> Urgent recharge & drought crop strategy</div>
-                    </div>
-                </div>
-                <div style='background: rgba(15, 23, 42, 0.4); padding: 12px; border-radius: 8px; border: 1px solid rgba(51, 65, 85, 0.4);'>
-                    <div style='font-weight: 700; font-size: 0.85rem; color: #3b82f6; margin-bottom: 8px;'>🔷 Selected Focus District</div>
-                    <div style='font-size: 0.8rem; color: #cbd5e1; margin-bottom: 6px;'><b>Blue Outline & Glow:</b> Selected district boundary polygon with high contrast opacity.</div>
-                    <div style='font-size: 0.75rem; color: #94a3b8;'>Layer controls in top-right permit toggling Weather Stations and Groundwater Status layers.</div>
-                </div>
+        <div style='background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(51, 65, 85, 0.6); border-radius: 12px; padding: 18px 24px;'>
+            <div style='display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;'>
+                <h4 style='color: #f8fafc; font-size: 0.95rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 8px;'>
+                    Groundwater Depth Across Rajasthan (Below Ground Level) <span style='color: #94a3b8; font-size: 0.8rem; font-weight: 400;'>ⓘ</span>
+                </h4>
+                <span style='font-size: 0.75rem; color: #94a3b8;'>Hydrogeological Continuous Scale</span>
+            </div>
+            <div style='height: 16px; border-radius: 8px; background: linear-gradient(to right, #1e3a8a 0%, #2563eb 15%, #60a5fa 30%, #93c5fd 45%, #fde047 60%, #f97316 75%, #ef4444 90%, #991b1b 100%); border: 1px solid rgba(255,255,255,0.15); margin-bottom: 8px;'></div>
+            <div style='display: flex; justify-content: space-between; font-size: 0.75rem; color: #cbd5e1; font-weight: 600;'>
+                <span>0–10m (Very Shallow)</span>
+                <span>10–20m (Shallow)</span>
+                <span>20–30m (Moderate)</span>
+                <span>30–40m (Moderately Deep)</span>
+                <span>40–50m (Deep)</span>
+                <span>50–60m (Very Deep)</span>
+                <span>&gt;60m (Critical)</span>
             </div>
         </div>
     """, unsafe_allow_html=True)

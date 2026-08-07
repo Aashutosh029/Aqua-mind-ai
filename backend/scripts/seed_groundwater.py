@@ -13,17 +13,47 @@ from app.models.district import District
 from sqlalchemy import select, text
 
 async def seed_groundwater_data():
-    csv_path = '/app/data/groundwater/Rajasthan-GW_Data_From_1991_to_2020.csv'
-    if not os.path.exists(csv_path):
-        print(f"File not found: {csv_path}")
+    candidate_paths = [
+        '/app/data/groundwater/gwl_tel_6_hourly_rajasthan_gw_rj_2021_2025.csv',
+        'backend/data/groundwater/gwl_tel_6_hourly_rajasthan_gw_rj_2021_2025.csv',
+        '/app/data/groundwater/Rajasthan-GW_Data_From_1991_to_2020.csv',
+        'backend/data/groundwater/Rajasthan-GW_Data_From_1991_to_2020.csv',
+    ]
+    csv_path = None
+    for p in candidate_paths:
+        if os.path.exists(p):
+            csv_path = p
+            break
+
+    if not csv_path:
+        print(f"No groundwater CSV file found in candidates: {candidate_paths}")
         return
 
-    print("Loading CSV...")
+    print(f"Loading CSV from {csv_path}...")
     df = pd.read_csv(csv_path)
     
     # Pre-process district names in CSV
     # We strip and title-case them.
     df['normalized_district'] = df['District'].astype(str).str.strip().str.title()
+
+    # Identify water level measurement column name
+    wl_col = None
+    for candidate_col in [
+        'Groundwater Level Telemetry 6 Hourly (meter)',
+        'Groundwater Level Telemetry Quadridaily (meter)',
+        'Water Level (m bgl)',
+        'groundwater_level_telemetry_6_hourly_(meter)',
+        'groundwater_level_telemetry_quadridaily_(meter)',
+    ]:
+        if candidate_col in df.columns:
+            wl_col = candidate_col
+            break
+
+    if not wl_col:
+        print(f"Could not identify water level column in CSV columns: {list(df.columns)}")
+        return
+
+    print(f"Using water level measurement column: '{wl_col}'")
 
     async with AsyncSessionLocal() as db:
         print("Fetching existing districts...")
@@ -73,7 +103,7 @@ async def seed_groundwater_data():
                 continue
                 
             try:
-                wl = float(row['Groundwater Level Telemetry Quadridaily (meter)'])
+                wl = float(row[wl_col])
             except:
                 continue
 

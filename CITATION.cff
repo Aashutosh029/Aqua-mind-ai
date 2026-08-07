@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use AquaMind AI in your scientific research or software, please cite it as below."
+authors:
+  - family-names: "AquaMind AI Contributors"
+    given-names: "Agricultural Decision Intelligence Team"
+title: "AquaMind AI: Intelligent Rajasthan Decision Support Engine & Hydrogeological Crop Recommendation System"
+version: 1.0.0
+date-released: 2026-08-07
+url: "https://github.com/aquamind-ai/aqua-mind-ai"
+keywords:
+  - agriculture
+  - decision-support-system
+  - hydrogeology
+  - crop-recommendation
+  - machine-learning
+  - rajasthan
+  - groundwater-management

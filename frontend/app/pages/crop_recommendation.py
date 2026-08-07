@@ -30,8 +30,8 @@ def init_recommendation_parameters() -> Dict[str, Any]:
     if "recommendation_parameters" not in st.session_state:
         st.session_state.recommendation_parameters = {
             "district_id": 1,
-            "region": "ALL",
-            "season": "Any Season",
+            "region": "RAJASTHAN",
+            "season": "Kharif",
             "nitrogen": 90.0,
             "phosphorus": 42.0,
             "potassium": 43.0,
@@ -96,9 +96,9 @@ def sync_recommendation_parameters() -> Dict[str, Any]:
 
 
 def render_progress_bar(active_step: int) -> None:
-    """Renders the horizontal multi-step progress bar."""
+    """Renders the horizontal multi-step progress bar with high-contrast WCAG AA styling."""
     steps = [
-        "Welcome", "Goals", "Process", 
+        "Welcome", "Process", 
         "Aquifer", "Parameters", "Results"
     ]
     html_steps = []
@@ -106,17 +106,23 @@ def render_progress_bar(active_step: int) -> None:
         if i == active_step:
             active_class = "active"
             prefix = "●"
+            style = "background-color: #2F855A; color: #FFFFFF; border: 1.5px solid #276749; font-weight: 700;"
         elif i < active_step:
             active_class = "completed"
             prefix = "✔"
+            style = "background-color: #EAF7EE; color: #1F2937; border: 1.5px solid #B7D9C4; font-weight: 700;"
         else:
             active_class = "upcoming"
             prefix = "○"
-        html_steps.append(f"<span class='wizard-step {active_class}'>{prefix} {i}. {name.upper()}</span>")
+            style = "background-color: #F3F4F6; color: #1F2937; border: 1.5px solid #D1D5DB; font-weight: 600;"
+            
+        html_steps.append(
+            f"<span class='wizard-step {active_class}' style='{style} display: inline-block; padding: 6px 14px; border-radius: 6px; font-size: 0.8rem; margin: 3px; white-space: nowrap;'>{prefix} {i}. {name.upper()}</span>"
+        )
     
     bar_html = f"""
-    <div class="text-center text-secondary mb-sm" style="font-weight: 600;">Step {active_step} of 6</div>
-    <div class="wizard-progress-bar">
+    <div class="text-center mb-sm" style="font-weight: 700; color: #f8fafc; font-size: 0.95rem;">Step {active_step} of 5</div>
+    <div class="wizard-progress-bar" style="display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; padding: 12px; background: rgba(255,255,255,0.03); border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
         {"".join(html_steps)}
     </div>
     """
@@ -198,42 +204,18 @@ def render_page() -> None:
             f"</div>"
             f"</div>"
             f"<p style='line-height: 1.6; color: var(--text-primary); font-size: 0.95rem; margin-top: 10px;'>"
-            f"Click <strong>Next Step</strong> below to define your agricultural goals and begin the diagnostic profile."
+            f"Click <strong>Next Step</strong> below to inspect the diagnostic process and define your farm parameters."
             f"</p>"
             f"</div>",
             unsafe_allow_html=True
         )
         
     elif step == 2:
-        # Step 2: Problem / Goals
-        st.markdown(
-            f"<div class='custom-card mb-lg'>"
-            f"<h3 class='section-title text-accent flex-align-center gap-sm mb-sm'>"
-            f"<i class='lucide lucide-leaf'></i> Crop Preferences"
-            f"</h3>"
-            f"<p class='text-secondary' style='margin: 0;'>Select your main crop and water challenges to tailor the advisories.</p>"
-            f"</div>",
-            unsafe_allow_html=True
-        )
-        
-        st.multiselect(
-            "Priority Challenges (Select all that apply)",
-            options=["Water Table Scarcity", "Soil Yield Degradation", "High Fertilizer Expenses", "Climate Shifts & Heat stress"],
-            key="wizard_goals"
-        )
-        
-        st.text_area(
-            "Optional details regarding your farm's history or target season",
-            placeholder="Describe previous crops, typical irrigation, or soil conditions...",
-            key="wizard_notes"
-        )
-        
-    elif step == 3:
-        # Step 3: Process
+        # Step 2: Diagnostic Process Overview
         st.markdown(
             f"<div class='custom-card'>"
             f"<h3 style='font-family: var(--font-display); color: var(--accent-color); display: flex; align-items: center; gap: 8px; margin-bottom: 12px;'>"
-            f"<i class='lucide lucide-list'></i> Step 3: Diagnostic Process"
+            f"<i class='lucide lucide-list'></i> Step 2: Diagnostic Process"
             f"</h3>"
             f"<p style='color: var(--text-secondary); margin-bottom: 28px;'>Here is how our decision support engine calculates results:</p>"
             
@@ -262,12 +244,12 @@ def render_page() -> None:
             unsafe_allow_html=True
         )
         
-    elif step == 4:
-        # Step 4: Aquifer Scan
+    elif step == 3:
+        # Step 3: Aquifer Scan
         st.markdown(
             f"<div class='custom-card' style='margin-bottom: 24px;'>"
             f"<h3 style='font-family: var(--font-display); color: var(--accent-color); display: flex; align-items: center; gap: 8px; margin-bottom: 8px;'>"
-            f"<i class='lucide lucide-droplet'></i> Step 4: Hydro-Geological Scan"
+            f"<i class='lucide lucide-droplet'></i> Step 3: Hydro-Geological Scan"
             f"</h3>"
             f"<p style='color: var(--text-secondary); margin: 0px;'>Select your location context to inspect aquifer status before making suggestions.</p>"
             f"</div>",
@@ -295,12 +277,12 @@ def render_page() -> None:
         if "critical" in str(status_val).lower() or "deep" in str(status_val).lower():
             render_warning_alert("Notice: Groundwater levels in this district require micro-irrigation and low-water crop selections.")
             
-    elif step == 5:
-        # Step 5: Parameters & Overrides Form (Populated directly from st.session_state.recommendation_parameters)
+    elif step == 4:
+        # Step 4: Parameters & Overrides Form
         st.markdown(
             f"<div class='custom-card' style='margin-bottom: 24px;'>"
             f"<h3 style='font-family: var(--font-display); color: var(--accent-color); display: flex; align-items: center; gap: 8px; margin-bottom: 8px;'>"
-            f"<i class='lucide lucide-sliders'></i> Step 5: Physical Parameters & Season Framework"
+            f"<i class='lucide lucide-sliders'></i> Step 4: Physical Parameters & Season Framework"
             f"</h3>"
             f"<p style='color: var(--text-secondary); margin: 0px;'>Submit soil telemetry, select growing season, and apply ambient climate overrides.</p>"
             f"</div>",
@@ -319,7 +301,7 @@ def render_page() -> None:
         if "wizard_season" not in st.session_state:
             st.session_state.wizard_season = str(params.get("season", "Any Season"))
         if "wizard_region" not in st.session_state:
-            st.session_state.wizard_region = str(params.get("region", "ALL"))
+            st.session_state.wizard_region = str(params.get("region", "RAJASTHAN"))
         if "wizard_enable_climate_overrides" not in st.session_state:
             st.session_state.wizard_enable_climate_overrides = bool(params.get("enable_climate_overrides", False))
         if "wizard_temperature" not in st.session_state:
@@ -370,7 +352,7 @@ def render_page() -> None:
             
         st.markdown("<br>", unsafe_allow_html=True)
         
-        # Phase 1 & 5: Season Selector Redesign
+        # Season Selector
         seasons = ["Any Season", "Kharif", "Rabi", "Zaid", "Perennial"]
         current_season = st.session_state.get("wizard_season", params.get("season", "Any Season"))
         season_index = seasons.index(current_season) if current_season in seasons else 0
@@ -391,23 +373,23 @@ def render_page() -> None:
             st.slider("Humidity Override (%)", min_value=0, max_value=100, step=1, key="wizard_humidity")
             st.number_input("Rainfall Override (mm)", min_value=0.0, max_value=2000.0, step=1.0, key="wizard_rainfall")
 
-        # Phase 6: Developer & Testing Mode Expander
+        # Developer Mode Expander
         st.markdown("<br>", unsafe_allow_html=True)
         with st.expander("🛠️ Developer & Region Testing Mode", expanded=st.session_state.get("wizard_developer_mode", False)):
             st.checkbox("Enable Developer Testing Mode", key="wizard_developer_mode")
-            regions = ["ALL", "RAJASTHAN", "KARNATAKA", "MAHARASHTRA", "PUNJAB"]
-            curr_reg = st.session_state.get("wizard_region", "ALL")
+            regions = ["RAJASTHAN", "ALL", "KARNATAKA", "MAHARASHTRA", "PUNJAB"]
+            curr_reg = st.session_state.get("wizard_region", "RAJASTHAN")
             reg_idx = regions.index(curr_reg) if curr_reg in regions else 0
             st.selectbox("Region Eligibility Scope", options=regions, index=reg_idx, key="wizard_region")
-            st.info(f"Current Region: **{st.session_state.get('wizard_region', 'ALL')}** | Current Season Filter: **{st.session_state.get('wizard_season', 'Any Season')}**")
+            st.info(f"Current Region: **{st.session_state.get('wizard_region', 'RAJASTHAN')}** | Current Season Filter: **{st.session_state.get('wizard_season', 'Any Season')}**")
 
         # Synchronize immediately
         sync_recommendation_parameters()
             
-    elif step == 6:
-        # Step 6: Pure JSON Recommendation Results
+    elif step == 5:
+        # Step 5: Pure Recommendation Results
         render_section_header(
-            title="Step 6: Assessment & Crop Recommendation Results",
+            title="Step 5: Assessment & Crop Recommendation Results",
             subtitle="Calculated using AquaMind AI ML Prediction Models & Groundwater Telemetry",
             icon="check-circle",
             color="#38bdf8"
@@ -416,45 +398,58 @@ def render_page() -> None:
         results = session_state.get(SessionKeys.PREDICTION_RESULTS) or session_state.get("recommendation_response")
         
         if not results:
-            render_empty_state("No Recommendation Results Available", "Please go back to Step 5 and submit soil parameters.")
+            render_empty_state("No Recommendation Results Available", "Please go back to Step 4 and submit soil parameters.")
         else:
             recs = results.get("recommendations", [])
             advice = results.get("water_management", {})
             alerts = results.get("alerts", [])
             
-            # 1. Environmental Alerts Component
-            render_section_header(title="Environmental Alerts & Climate Warnings", icon="alert-triangle", color="#f59e0b")
-            render_alerts_section(alerts)
+            # 1. Contextual Advisory Guidance Banner
+            st.markdown(
+                """<div style="background: rgba(16, 185, 129, 0.08); border-left: 4px solid #10b981; padding: 14px 18px; border-radius: 8px; margin-bottom: 20px;">
+<strong style="color: #34d399; font-size: 0.95rem; display: block; margin-bottom: 4px;"><i class="lucide lucide-info"></i> Contextual Decision Support Guidance</strong>
+<span style="color: #cbd5e1; font-size: 0.88rem; line-height: 1.5;">This advisory integrates live district groundwater telemetry, seasonal precipitation models, soil N-P-K chemistry, and regional agro-climatic zoning rules to formulate your Top 5 sustainable crop choices.</span>
+</div>""",
+                unsafe_allow_html=True
+            )
             
-            st.markdown("<div style='margin-bottom: 20px;'></div>", unsafe_allow_html=True)
+            # 2. Environmental Alerts Component
+            if alerts:
+                render_section_header(title="Environmental Alerts & Climate Warnings", icon="alert-triangle", color="#f59e0b")
+                render_alerts_section(alerts)
+                st.markdown("<div style='margin-bottom: 20px;'></div>", unsafe_allow_html=True)
 
-            # 2. Recommended Crops List
-            render_section_header(title="Suggested Crop Cultivations & Suitability Scores", icon="sprout", color="#10b981")
-            for crop_data in recs:
-                render_crop_recommendation_card(crop_data)
+            # 3. Top 5 Recommendation Comparison Table
+            from app.components.cards.crop_card import render_top_5_comparison_table
+            render_top_5_comparison_table(recs)
+
+            # 4. Recommended Crops Cards List
+            render_section_header(title="Ranked Crop Recommendations & Detailed Justifications", icon="sprout", color="#10b981")
+            for idx, crop_data in enumerate(recs, 1):
+                render_crop_recommendation_card(crop_data, rank_idx=idx)
                 
             st.markdown("<div style='margin-bottom: 20px;'></div>", unsafe_allow_html=True)
 
-            # 3. Water Resource Strategy Card
+            # 5. Water Resource Strategy Card
             render_water_strategy_card(advice)
 
-            # Developer Mode Inspection Panel (Phase 6)
+            # Developer Mode Inspection Panel
             if params.get("developer_mode"):
                 st.markdown("<br>", unsafe_allow_html=True)
                 with st.expander("🔍 Developer Inspection Panel (ML Probabilities & Region Scope)", expanded=True):
-                    st.write(f"**Target Region:** `{params.get('region', 'ALL')}`")
+                    st.write(f"**Target Region:** `{params.get('region', 'RAJASTHAN')}`")
                     st.write(f"**Season Filter:** `{params.get('season', 'Any Season')}`")
                     st.write(f"**Total Recommendations Returned:** `{len(recs)}`")
                     st.json(results)
 
         st.markdown("<div style='margin-bottom: 32px;'></div>", unsafe_allow_html=True)
 
-        # Bottom Wizard Action: Back to Step 5 or Continue to AI Explanation
+        # Bottom Wizard Action: Back to Step 4 or Continue to AI Explanation
         col_res1, col_res2 = st.columns([1, 1])
         with col_res1:
-            if st.button("← Back to Parameters", key="wizard_back_step5", type="secondary", use_container_width=True):
+            if st.button("← Back to Parameters", key="wizard_back_step4", type="secondary", use_container_width=True):
                 sync_recommendation_parameters()
-                st.session_state.wizard_step = 5
+                st.session_state.wizard_step = 4
                 st.rerun()
         with col_res2:
             if st.button("Continue to AI Explanation →", key="wizard_to_ai_exp_btn", type="primary", use_container_width=True):
@@ -463,7 +458,7 @@ def render_page() -> None:
                 st.rerun()
         return
         
-    # Wizard Footer Navigation Buttons (Steps 1 to 5)
+    # Wizard Footer Navigation Buttons (Steps 1 to 4)
     st.markdown("<br><br>", unsafe_allow_html=True)
     col_nav1, col_nav2 = st.columns([1, 1])
     
@@ -480,14 +475,14 @@ def render_page() -> None:
                 st.rerun()
                 
     with col_nav2:
-        if step < 6:
+        if step < 5:
             if st.button("Next Step →", key="wizard_next_btn", type="primary", use_container_width=True):
                 sync_recommendation_parameters()
-                if step == 5:
+                if step == 4:
                     current_params = st.session_state.recommendation_parameters
                     inputs = {
                         "district_id": current_params.get("district_id", 1),
-                        "region": current_params.get("region", "ALL"),
+                        "region": current_params.get("region", "RAJASTHAN"),
                         "season": str(current_params.get("season", "Any Season")),
                         "nitrogen": float(current_params.get("nitrogen", 90.0)),
                         "phosphorus": float(current_params.get("phosphorus", 42.0)),
@@ -506,7 +501,7 @@ def render_page() -> None:
                             res = crop_service.predict_crop(inputs, token)
                             session_state.set(SessionKeys.PREDICTION_RESULTS, res)
                             session_state.set("recommendation_response", res)
-                            st.session_state.wizard_step = 6
+                            st.session_state.wizard_step = 5
                             st.rerun()
                         except Exception as e:
                             st.error(f"Prediction failed: {e}")

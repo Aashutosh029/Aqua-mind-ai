@@ -8,7 +8,7 @@ from typing import Optional, List, Tuple
 
 from app.schemas.groundwater import GroundwaterCreate, GroundwaterUpdate
 from app.repositories.groundwater_repository import groundwater_repository
-from app.core.constants import GroundwaterThresholds
+from app.core.constants import GroundwaterThresholds, GroundwaterCategories, LEGACY_GROUNDWATER_STATUS_MAP
 
 
 def get_groundwater_status(depth: float) -> str:
@@ -22,13 +22,14 @@ def get_groundwater_status(depth: float) -> str:
     """
     depth_val = abs(depth)
     if depth_val > GroundwaterThresholds.OVER_EXPLOITED:
-        return "Very Deep"
+        return GroundwaterCategories.VERY_DEEP
     elif depth_val > GroundwaterThresholds.CRITICAL:
-        return "Deep"
+        return GroundwaterCategories.DEEP
     elif depth_val > GroundwaterThresholds.SEMI_CRITICAL:
-        return "Moderate"
+        return GroundwaterCategories.MODERATE
     else:
-        return "Healthy"
+        return GroundwaterCategories.HEALTHY
+
 
 
 class GroundwaterService:
@@ -157,15 +158,42 @@ class GroundwaterService:
         }
 
     async def get_district_summary(self, db: AsyncSession, district_id: int) -> dict:
+        import numpy as np
+        from app.repositories.district_repository import district_repository
+        district_obj = await district_repository.get(db=db, id=district_id)
+        district_name = district_obj.district_name if district_obj else f"District {district_id}"
+
+        latest = await groundwater_repository.get_latest_by_district(db=db, district_id=district_id)
+        annual_data = await groundwater_repository.get_annual_averages_by_district(db=db, district_id=district_id, limit=100)
+
+        latest_depth = abs(float(latest.water_level)) if latest else 25.0
+
+        if annual_data:
+            levels = [abs(float(d["avg_level"])) for d in annual_data]
+            mean_level = float(np.mean(levels))
+            median_level = float(np.median(levels))
+        else:
+            mean_level = latest_depth
+            median_level = latest_depth
+
+        trend, diff = ("Stable", 0.0)
+        if len(annual_data) >= 2:
+            curr_avg = abs(float(annual_data[-1]["avg_level"]))
+            prev_avg = abs(float(annual_data[-2]["avg_level"]))
+            trend, diff = self._interpret_trend(curr_avg, prev_avg)
+
+        status = self._determine_groundwater_status(latest_depth)
+
         return {
-            "district": "Nagaur",
-            "groundwater_status": "Very Deep",
-            "median_level": 51.4,
-            "mean_level": 52.1,
-            "trend": "Declining",
-            "stability": "Moderate",
-            "confidence": "High",
-            "warning": True
+            "district": district_name,
+            "groundwater_status": status,
+            "median_level": round(median_level, 2),
+            "mean_level": round(mean_level, 2),
+            "latest_level": round(latest_depth, 2),
+            "trend": trend,
+            "stability": "Moderate" if len(annual_data) >= 5 else "Low",
+            "confidence": "High" if len(annual_data) >= 10 else "Moderate",
+            "warning": status in (GroundwaterCategories.DEEP, GroundwaterCategories.VERY_DEEP)
         }
 
     async def get_seasonal_recharge(self, db: AsyncSession, district_id: int) -> dict:

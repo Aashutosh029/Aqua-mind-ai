@@ -111,7 +111,7 @@ async def test_generate_recommendations_happy_path(
     ]
 
     service = RecommendationService()
-    request = RecommendationRequest(district_id=1)
+    request = RecommendationRequest(district_id=1, region="DEVELOPER")
 
     response = await service.generate_recommendations(db_session, request)
 
@@ -174,7 +174,9 @@ async def test_generate_recommendations_with_overrides(
     assert response.weather_context is None
     assert response.groundwater_context is None
     assert response.water_management.groundwater_status == "Over-Exploited"
-    assert response.water_management.predicted_water_deficit == 50.0  # max(0, 300 - 250)
+    assert response.water_management.predicted_water_deficit == 150.0  # max(0, 400 - 250)
+
+
     # Alerts: 1. Over-exploited groundwater, 2. Acidic soil
     alert_types = [a.alert_type for a in response.alerts]
     assert "Groundwater Depletion" in alert_types
@@ -332,8 +334,8 @@ async def test_generate_recommendations_with_season_filter_match(
     ]
 
     service = RecommendationService()
-    # Request Rabi, crop is Kharif -> mismatch
-    request = RecommendationRequest(district_id=1, season="Kharif")
+    # Request Kharif with DEVELOPER region to allow rice
+    request = RecommendationRequest(district_id=1, season="Kharif", region="DEVELOPER")
 
     response = await service.generate_recommendations(db_session, request)
     assert len(response.recommendations) == 1

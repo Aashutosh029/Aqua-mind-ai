@@ -8,6 +8,9 @@ from .conversation import Conversation
 from .chat_message import ChatMessage
 from .ai_report import AIReport
 from .user_preferences import UserPreferences
+from .district_rainfall import DistrictRainfallBaseline
+from .region_crop_eligibility import RegionCropEligibility
+from .agro_climatic_zone import AgroClimaticZone
 
 __all__ = [
     "District",
@@ -18,5 +21,8 @@ __all__ = [
     "Conversation",
     "ChatMessage",
     "AIReport",
-    "UserPreferences"
+    "UserPreferences",
+    "DistrictRainfallBaseline",
+    "RegionCropEligibility",
+    "AgroClimaticZone",
 ]

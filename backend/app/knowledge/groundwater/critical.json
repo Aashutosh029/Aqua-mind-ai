@@ -1,0 +1,85 @@
+{
+  "stress_level": "Critical",
+  "risk_level": "HIGH",
+  "groundwater": [
+    "Enforce strict extraction limits; prohibit construction of new deep tube wells.",
+    "Implement rotational groundwater extraction schedules among neighboring agricultural holdings.",
+    "Monitor water table weekly to identify accelerating drawdown zones."
+  ],
+  "irrigation": [
+    "Mandatory 100% micro-irrigation (drip systems) for all irrigated crops.",
+    "Practice alternate wetting and drying (AWD) and deficit irrigation strategies.",
+    "Eliminate flood irrigation entirely across all seasonal crops."
+  ],
+  "crop": [
+    "Transition strictly to low-water and drought-tolerant crops (mothbean, bajra, mustard, cluster bean).",
+    "Prohibit high-water demand crops like paddy, sugarcane, and flood-irrigated summer crops.",
+    "Adopt intercropping with leguminous crops to optimize per-unit water economic yield."
+  ],
+  "conservation": [
+    "Construct artificial recharge structures (recharge wells, percolation tanks, continuous contour trenches).",
+    "Mandate extensive crop residue mulching to maximize soil moisture retention.",
+    "Establish village-level water budgeting committees for community water governance."
+  ],
+  "summary": "Groundwater levels are severely stressed with high depletion risk. Urgent intervention required for water conservation, strict extraction control, and drought-hardy crop choices.",
+  "seasonal": {
+    "Monsoon": {
+      "conservation": [
+        "Direct 100% of field runoff into artificial recharge wells during monsoon rain storms."
+      ]
+    },
+    "Winter": {
+      "crop": [
+        "Restrict Rabi planting strictly to low-water mustard and chickpea; ban flood-irrigated wheat."
+      ]
+    },
+    "Summer": {
+      "groundwater": [
+        "Total moratorium on non-essential groundwater pumping during dry summer months."
+      ]
+    }
+  },
+  "district_groups": {
+    "Arid": {
+      "crop": [
+        "Cultivate pearl millet (bajra) and mothbean with hydrogel soil amendments in arid critical zones."
+      ]
+    },
+    "Semi-Arid": {
+      "conservation": [
+        "Construct deep percolation tanks along micro-watershed boundaries to intercept deep drainage."
+      ]
+    },
+    "Sub-Humid": {
+      "irrigation": [
+        "Enforce strict pressure-regulated drip irrigation for all horticultural plantations."
+      ]
+    }
+  },
+  "actions": [
+    {
+      "priority": 1,
+      "title": "Enforce Strict Extraction Moratoriums",
+      "description": "Prohibit new deep borewell drilling and restrict daily tube well pumping hours.",
+      "urgency": "Immediate",
+      "expected_impact": "High",
+      "timeframe": "Next 30 days"
+    },
+    {
+      "priority": 2,
+      "title": "Mandate 100% Micro-Irrigation",
+      "description": "Transition all irrigated crops strictly to precision drip and micro-sprinkler networks.",
+      "urgency": "Immediate",
+      "expected_impact": "High",
+      "timeframe": "Next 30 days"
+    },
+    {
+      "priority": 3,
+      "title": "Mandatory Crop Substitution",
+      "description": "Substitute water-intensive crops exclusively with drought-hardy millets, mustard, and mothbean.",
+      "urgency": "High",
+      "expected_impact": "High",
+      "timeframe": "Next Season"
+    }
+  ]
+}

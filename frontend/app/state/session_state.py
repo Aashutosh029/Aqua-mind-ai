@@ -18,6 +18,9 @@ class SessionKeys:
     AUTH_TOKEN = "auth_token"
     CURRENT_USER = "current_user"
     SELECTED_PAGE = "selected_page"
+    PREVIOUS_PAGE = "previous_page"
+    NAV_STACK = "nav_stack"
+    NAV_INDEX = "nav_index"
     SELECTED_DISTRICT_ID = "selected_district_id"
     THEME_MODE = "theme_mode"
     PREDICTION_INPUTS = "prediction_inputs"
@@ -38,6 +41,9 @@ class SessionStateManager:
             SessionKeys.AUTH_TOKEN: None,
             SessionKeys.CURRENT_USER: None,
             SessionKeys.SELECTED_PAGE: "landing",
+            SessionKeys.PREVIOUS_PAGE: "dashboard",
+            SessionKeys.NAV_STACK: ["dashboard"],
+            SessionKeys.NAV_INDEX: 0,
             SessionKeys.SELECTED_DISTRICT_ID: None,
             SessionKeys.THEME_MODE: "light",
             SessionKeys.PREDICTION_INPUTS: {},
@@ -103,6 +109,111 @@ class SessionStateManager:
         # Reset navigation to Dashboard
         st.session_state[SessionKeys.SELECTED_PAGE] = "dashboard"
 
+    @classmethod
+    def get_previous_page(cls) -> str:
+        """
+        Retrieves stored previous workflow page, defaulting safely to 'dashboard'.
+        """
+        prev = cls.get(SessionKeys.PREVIOUS_PAGE, "dashboard")
+        if not prev or prev in ("profile", "settings", "user_management"):
+            return "dashboard"
+        return prev
+
+    @classmethod
+    def set_previous_page(cls, page: str) -> None:
+        """
+        Stores the previous workflow page origin.
+        Ignores profile/settings pages to prevent navigation loops.
+        """
+        if page and page not in ("profile", "settings", "user_management", "login", "register", "landing"):
+            cls.set(SessionKeys.PREVIOUS_PAGE, page)
+
+    @classmethod
+    def navigate_to(cls, page: str) -> None:
+        """
+        Centralized page navigation dispatcher.
+        Updates active route, syncs history stack, and triggers rerun.
+        """
+        if not page:
+            return
+        cls.set(SessionKeys.SELECTED_PAGE, page)
+        cls.push_page(page)
+        st.rerun()
+
+    @classmethod
+    def navigate_back(cls) -> None:
+        """
+        Returns the application state to the recorded previous workflow page.
+        """
+        target_page = cls.get_previous_page()
+        cls.set(SessionKeys.SELECTED_PAGE, target_page)
+
+    @classmethod
+    def push_page(cls, page: str) -> None:
+        """
+        Pushes a new page to the navigation history stack.
+        Clears forward history and avoids duplicate consecutive entries.
+        """
+        if not page or page in ("login", "register", "landing"):
+            return
+            
+        stack = list(cls.get(SessionKeys.NAV_STACK, ["dashboard"]))
+        index = cls.get(SessionKeys.NAV_INDEX, 0)
+        
+        if not stack:
+            cls.set(SessionKeys.NAV_STACK, [page])
+            cls.set(SessionKeys.NAV_INDEX, 0)
+            return
+
+        index = max(0, min(index, len(stack) - 1))
+        
+        if stack[index] == page:
+            return
+
+        stack = stack[:index + 1]
+        stack.append(page)
+        new_index = len(stack) - 1
+
+        cls.set(SessionKeys.NAV_STACK, stack)
+        cls.set(SessionKeys.NAV_INDEX, new_index)
+
+    @classmethod
+    def can_go_back(cls) -> bool:
+        """Checks if previous page exists in navigation history."""
+        index = cls.get(SessionKeys.NAV_INDEX, 0)
+        return index > 0
+
+    @classmethod
+    def can_go_forward(cls) -> bool:
+        """Checks if forward page exists in navigation history."""
+        stack = cls.get(SessionKeys.NAV_STACK, ["dashboard"])
+        index = cls.get(SessionKeys.NAV_INDEX, 0)
+        return index < len(stack) - 1
+
+    @classmethod
+    def go_back(cls) -> Optional[str]:
+        """Navigates back to the previous page in history."""
+        if cls.can_go_back():
+            index = cls.get(SessionKeys.NAV_INDEX, 0) - 1
+            stack = cls.get(SessionKeys.NAV_STACK, ["dashboard"])
+            target = stack[index]
+            cls.set(SessionKeys.NAV_INDEX, index)
+            cls.set(SessionKeys.SELECTED_PAGE, target)
+            return target
+        return None
+
+    @classmethod
+    def go_forward(cls) -> Optional[str]:
+        """Navigates forward to the next page in history."""
+        if cls.can_go_forward():
+            index = cls.get(SessionKeys.NAV_INDEX, 0) + 1
+            stack = cls.get(SessionKeys.NAV_STACK, ["dashboard"])
+            target = stack[index]
+            cls.set(SessionKeys.NAV_INDEX, index)
+            cls.set(SessionKeys.SELECTED_PAGE, target)
+            return target
+        return None
+
     # Typed Properties for Authentication
     @property
     def auth_token(self) -> Optional[str]:
@@ -133,3 +244,4 @@ class SessionStateManager:
 
 # Instance of session manager for property accesses
 session_state = SessionStateManager()
+

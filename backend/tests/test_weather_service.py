@@ -38,9 +38,38 @@ async def test_fetch_live_weather_returns_none_for_unavailable_metrics(monkeypat
     assert result["humidity"] is None
     assert result["pressure"] is None
     assert result["wind_speed"] is None
-    assert result["rainfall"] is None
+    assert result["rainfall"] == 0.0
     assert result["visibility"] is None
     assert result["cloud_cover"] is None
     assert result["weather_main"] == ""
     assert result["weather_description"] == ""
     assert result["icon"] == ""
+
+
+@pytest.mark.asyncio
+async def test_sync_weather_raises_error_on_api_failure(monkeypatch):
+    async def fake_failing_coords(lat, lon):
+        from app.core.exceptions import WeatherIntegrationError
+        raise WeatherIntegrationError("API connection failed", status_code=502)
+
+    monkeypatch.setattr(weather_service_module.open_weather_client, "get_live_weather_by_coords", fake_failing_coords)
+
+    class MockDistrict:
+        id = 999
+        district_name = "TestDistrict"
+        latitude = 26.0
+        longitude = 75.0
+
+    class MockDB:
+        async def execute(self, stmt):
+            class MockRes:
+                def scalar_one_or_none(self):
+                    return None
+            return MockRes()
+
+    from app.core.exceptions import WeatherIntegrationError
+    with pytest.raises(WeatherIntegrationError) as exc_info:
+        await weather_service_module.weather_service.sync_weather_for_district(MockDB(), MockDistrict())
+
+    assert exc_info.value.status_code == 502
+

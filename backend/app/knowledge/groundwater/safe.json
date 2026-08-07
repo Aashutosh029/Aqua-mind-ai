@@ -1,0 +1,97 @@
+{
+  "stress_level": "Safe",
+  "risk_level": "LOW",
+  "groundwater": [
+    "Maintain current sustainable extraction rates within historical withdrawal limits.",
+    "Conduct quarterly water level observations across piezometers and monitoring wells.",
+    "Regulate deep well drilling to prevent localized drawdown cones."
+  ],
+  "irrigation": [
+    "Utilize surface or furrow irrigation efficiently without over-allocating volumetric water.",
+    "Adopt drip or micro-sprinkler systems for high-value horticultural crops to optimize water productivity.",
+    "Schedule irrigation during early morning or evening hours to minimize evaporative losses."
+  ],
+  "crop": [
+    "Suitable for standard Kharif, Rabi, and Zaid cropping patterns.",
+    "Maintain crop diversification including pulses, oilseeds, and moderate water-demand cereals.",
+    "Incorporate green manure crops (e.g., dhaincha, sunn hemp) into seasonal rotations to enhance soil moisture retention."
+  ],
+  "conservation": [
+    "Implement rooftop and field-level rainwater harvesting structures to support aquifer recharge.",
+    "Apply organic or plastic mulching in row crops to preserve topsoil moisture during peak thermal periods.",
+    "Construct contour bunds and farm ponds to minimize surface runoff during monsoon events."
+  ],
+  "summary": "Groundwater levels are within safe operating limits. Maintain current sustainable practices and monitor seasonal water table fluctuations.",
+  "seasonal": {
+    "Monsoon": {
+      "irrigation": [
+        "Capitalize on monsoon rainfall; delay supplemental irrigation until dry spells exceed 10 days."
+      ],
+      "conservation": [
+        "Ensure rooftop rainwater pipes and field check dams are cleared prior to heavy rainfall events."
+      ]
+    },
+    "Winter": {
+      "irrigation": [
+        "Schedule Rabi irrigation during warmer mid-day windows to prevent thermal shock to young seedlings."
+      ],
+      "crop": [
+        "Prioritize mustard, wheat, and gram with regulated 3-stage irrigation scheduling."
+      ]
+    },
+    "Summer": {
+      "irrigation": [
+        "Apply frequent light irrigations during early morning hours to counteract high evapotranspiration."
+      ],
+      "conservation": [
+        "Maintain continuous organic mulching on summer horticultural crops."
+      ]
+    }
+  },
+  "district_groups": {
+    "Arid": {
+      "groundwater": [
+        "Monitor deep desert aquifer piezometers for seasonal drawdown in sandy soils."
+      ],
+      "conservation": [
+        "Construct farm ponds lined with low-permeability sheets to prevent rapid infiltration in coarse sand."
+      ]
+    },
+    "Semi-Arid": {
+      "irrigation": [
+        "Adopt drip systems for castor and pomegranate cultivations."
+      ]
+    },
+    "Sub-Humid": {
+      "conservation": [
+        "Promote village tank desiltation and contour bunding on sloping terrain."
+      ]
+    }
+  },
+  "actions": [
+    {
+      "priority": 1,
+      "title": "Maintain Sustainable Withdrawal Limits",
+      "description": "Ensure groundwater extraction remains within seasonal natural recharge rates.",
+      "urgency": "Low",
+      "expected_impact": "High",
+      "timeframe": "Long Term"
+    },
+    {
+      "priority": 2,
+      "title": "Expand Rainwater Harvesting Infrastructure",
+      "description": "Construct rooftop and farm-level rainwater catchment structures to recharge shallow aquifers.",
+      "urgency": "Medium",
+      "expected_impact": "Medium",
+      "timeframe": "1-3 months"
+    },
+    {
+      "priority": 3,
+      "title": "Establish Routine Piezometer Monitoring",
+      "description": "Conduct quarterly water table depth observations to detect early signs of localized drawdown.",
+      "urgency": "Low",
+      "expected_impact": "Medium",
+      "timeframe": "Next 30 days"
+    }
+  ]
+}

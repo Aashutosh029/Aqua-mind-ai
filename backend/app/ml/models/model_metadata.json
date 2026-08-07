@@ -1,0 +1,14 @@
+{
+  "model_designation": "AquaMind_GW_Model_v1.0",
+  "selected_algorithm": "random_forest",
+  "feature_specification_version": "AquaMind_Feature_Spec_v1.0",
+  "target_specification_version": "AquaMind_GW_Stress_Spec_v1.0",
+  "feature_count": 28,
+  "artifacts": {
+    "model_file": "C:\\Users\\aashu\\OneDrive\\Desktop\\Groundwater_Redesign\\models/groundwater_stress_model.pkl",
+    "feature_file": "C:\\Users\\aashu\\OneDrive\\Desktop\\Groundwater_Redesign\\models/feature_list.json",
+    "metadata_file": "C:\\Users\\aashu\\OneDrive\\Desktop\\Groundwater_Redesign\\models/model_metadata.json",
+    "metrics_file": "C:\\Users\\aashu\\OneDrive\\Desktop\\Groundwater_Redesign\\models/training_metrics.json",
+    "label_encoder_file": "C:\\Users\\aashu\\OneDrive\\Desktop\\Groundwater_Redesign\\models/label_encoder.pkl"
+  }
+}

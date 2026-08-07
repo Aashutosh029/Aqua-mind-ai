@@ -6,6 +6,7 @@ import streamlit as st
 from typing import List, Optional
 from app.components.layout.header import render_header
 from app.components.layout.footer import render_footer
+from app.utils.scroll import reset_scroll_position
 
 
 def render_base_page(
@@ -16,12 +17,16 @@ def render_base_page(
     """
     Renders the unified base layout template for pages.
     Includes breadcrumbs navigation indicators and page header banners.
+    Resets the main scrollable viewport to top (0, 0) on page load.
     
     Args:
         title: Main text heading.
         subtitle: Helper subheading.
         breadcrumbs: List of step elements (e.g. ['Home', 'Analytics']).
     """
+    # 0. Globally Reset Viewport Scroll to Top
+    reset_scroll_position()
+
     # 1. Render Breadcrumbs Placeholder
     if breadcrumbs:
         crumb_text = " / ".join(crumb for crumb in breadcrumbs)

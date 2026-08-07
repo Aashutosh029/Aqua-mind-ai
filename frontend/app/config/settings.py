@@ -21,7 +21,7 @@ class FrontendSettings(BaseSettings):
     PAGE_TITLE: str = Field(default="AquaMind AI - Decision Support", description="Title shown in browser tab")
     PAGE_ICON: str = Field(default="💧", description="Favicon icon for browser tab")
     LAYOUT: str = Field(default="wide", description="Streamlit page layout (centered or wide)")
-    INITIAL_SIDEBAR_STATE: str = Field(default="expanded", description="Initial sidebar state")
+    INITIAL_SIDEBAR_STATE: str = Field(default="collapsed", description="Initial sidebar state")
 
     # API Connection Settings
     BACKEND_API_URL: str = Field(
