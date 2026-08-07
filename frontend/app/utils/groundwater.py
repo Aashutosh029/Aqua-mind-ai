@@ -6,21 +6,22 @@ color scales, and HTML badge formatting across all frontend modules.
 from typing import Dict, Any, Optional
 from branca.colormap import LinearColormap
 
-# Continuous Hydrogeological Color Scale (Task 3)
-# 0m (#2166ac) -> 10m (#67a9cf) -> 20m (#d1e5f0) -> 30m (#fee090) -> 40m (#fc8d59) -> 50m (#d73027) -> 60m+ (#7f0000)
+# Professional Hydrogeological 8-Stop Continuous Color Scale (Phases 4 & 9)
+# 0m (#08306b) -> 10m (#2171b5) -> 20m (#6baed6) -> 30m (#c6dbef) -> 40m (#fee08b) -> 50m (#fdae61) -> 60m (#f46d43) -> 70m+ (#a50026)
 DEPTH_COLORMAP = LinearColormap(
     colors=[
-        "#2166ac",  # 0m  (Very Shallow - Blue)
-        "#67a9cf",  # 10m (Shallow - Light Blue)
-        "#d1e5f0",  # 20m (Moderate - Pale Blue)
-        "#fee090",  # 30m (Moderately Deep - Yellow)
-        "#fc8d59",  # 40m (Deep - Orange)
-        "#d73027",  # 50m (Very Deep - Red)
-        "#7f0000",  # 60m+ (Critical - Dark Red)
+        "#08306b",  # 0m   (Dark Blue)
+        "#2171b5",  # 10m  (Medium Blue)
+        "#6baed6",  # 20m  (Light Blue)
+        "#c6dbef",  # 30m  (Ice Blue)
+        "#fee08b",  # 40m  (Soft Yellow)
+        "#fdae61",  # 50m  (Orange)
+        "#f46d43",  # 60m  (Red-Orange)
+        "#a50026",  # 70m+ (Dark Red)
     ],
-    index=[0, 10, 20, 30, 40, 50, 60],
+    index=[0, 10, 20, 30, 40, 50, 60, 70],
     vmin=0,
-    vmax=60,
+    vmax=70,
     caption="Groundwater Depth (m bgl)"
 )
 
@@ -29,7 +30,7 @@ def get_station_depth_color(depth_meters: float) -> str:
     Returns exact hex color from continuous LinearColormap for groundwater monitoring stations.
     """
     val = max(0.0, float(depth_meters if depth_meters is not None else 15.0))
-    val = min(60.0, val)
+    val = min(70.0, val)
     return DEPTH_COLORMAP.rgb_hex_str(val)
 
 # AquaMind AI Centralized Groundwater Categories Mapping

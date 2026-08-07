@@ -122,19 +122,26 @@ def render_page() -> None:
 
 
 
-    # 1. REGIONAL SELECTION CONTROL BAR & MAP VIEW MODE TOGGLE
-    col_sel, col_mode = st.columns([1.2, 1.2])
+    # 1. REGIONAL SELECTION CONTROL BAR & GIS LAYER CONTROL PANEL
+    col_sel, col_layers = st.columns([1.1, 1.3])
     with col_sel:
         district_id, selected_name = render_location_selector(token, "map")
-    with col_mode:
-        view_mode_choice = st.radio(
-            "GIS Map Visualization Mode",
-            options=["Groundwater Depth View (mbgl)", "Groundwater Risk View (RDSE)"],
-            horizontal=True,
-            key="map_view_mode_radio",
-            help="Switch between scientific continuous depth gradient (0-60+ mbgl) and 7-level RDSE Risk classification."
-        )
-        view_mode = "risk" if "Risk" in str(view_mode_choice) else "depth"
+    
+    with col_layers:
+        with st.expander("🗺️ Map Layer Controls", expanded=True):
+            lc1, lc2 = st.columns(2)
+            with lc1:
+                show_stations = st.checkbox("Show Monitoring Stations", value=True, key="map_layer_stations", help="Display all ~954 National Water Data Portal (NWDP) telemetry station points")
+                show_risk_overlay = st.checkbox("Show RDSE Risk Overlay", value=False, key="map_layer_risk", help="Overlay AI risk classification halo rings around station markers")
+            with lc2:
+                show_tehsil = st.checkbox("Show Tehsil Boundaries", value=False, key="map_layer_tehsil", help="Render thin reference boundary lines for sub-district tehsils")
+                show_labels = st.checkbox("Show District Labels", value=False, key="map_layer_labels", help="Display permanent district name text labels at centroids")
+            
+            with st.popover("⚙️ Future Layers (Roadmap)", use_container_width=True):
+                st.caption("AquaMind AI Multi-Layer GIS Expansion Engine")
+                st.checkbox("🛰️ Satellite Basemap", value=False, disabled=True, help="High-resolution satellite imagery base layer")
+                st.checkbox("🌧️ Rainfall Layer", value=False, disabled=True, help="Monsoon precipitation radar overlay")
+                st.checkbox("🌱 Soil Health Layer", value=False, disabled=True, help="Soil salinity and NPK nutrient map layer")
         
     final_selected_name = get_canonical_district_name(selected_name if (selected_name and selected_name != "Select District") else active_selected_district)
     
@@ -243,7 +250,15 @@ def render_page() -> None:
     st.markdown("<h4 class='card-title'><i class='lucide lucide-map'></i> Interactive Rajasthan Spatial Groundwater Map</h4>", unsafe_allow_html=True)
     
     try:
-        render_map_container(geojson_data, summary_data, final_selected_name, view_mode=view_mode)
+        render_map_container(
+            geojson_data, 
+            summary_data, 
+            final_selected_name, 
+            show_stations=show_stations,
+            show_risk_overlay=show_risk_overlay,
+            show_tehsil=show_tehsil,
+            show_labels=show_labels
+        )
     except Exception as e:
         st.warning("Groundwater visualization is temporarily unavailable. Please refresh the page or try again.")
         import logging

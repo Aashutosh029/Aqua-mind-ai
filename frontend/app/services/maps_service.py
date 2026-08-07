@@ -22,7 +22,8 @@ def load_nwdp_telemetry_stations() -> List[Dict[str, Any]]:
     Extracts Station ID, Station Name, District, Tehsil, Block, Village, Latitude, Longitude,
     Water Level Depth (m bgl), and Last Measurement Date with sub-millisecond memory caching.
     """
-    csv_path = "backend/data/groundwater/gwl_tel_6_hourly_rajasthan_gw_rj_2021_2025.csv"
+    csv_rel = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "backend", "data", "groundwater", "gwl_tel_6_hourly_rajasthan_gw_rj_2021_2025.csv"))
+    csv_path = csv_rel if os.path.exists(csv_rel) else "backend/data/groundwater/gwl_tel_6_hourly_rajasthan_gw_rj_2021_2025.csv"
     if not os.path.exists(csv_path):
         return []
         

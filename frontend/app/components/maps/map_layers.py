@@ -73,79 +73,43 @@ def add_district_boundaries(m: folium.Map, geojson_data: dict, summary_data: lis
     def style_function(feature):
         dtname = feature.get("properties", {}).get("dtname", "")
         norm_dtname = normalize_name(dtname)
-        color = get_feature_color(dtname)
         
-        # TASK 1: Groundwater Depth View uses hollow boundaries (fillOpacity = 0, weight = 1, color = "#888888", opacity = 0.7)
-        if view_mode != "risk":
-            if target_selected_norm and norm_dtname == target_selected_norm:
-                return {
-                    'fillColor': '#888888',
-                    'color': '#FFD400',     # Glowing Gold/Yellow Accent Outline for active district focus
-                    'weight': 3.5,
-                    'fillOpacity': 0,
-                    'opacity': 0.9,
-                    'dashArray': ''
-                }
-            return {
-                'fillColor': '#888888',
-                'color': '#888888',         # Gray boundary reference line per Task 1
-                'weight': 1.0,              # 1.0px weight per Task 1
-                'fillOpacity': 0,           # fillOpacity = 0 per Task 1
-                'opacity': 0.7              # opacity = 0.7 per Task 1
-            }
-
-        # TASK 9: RDSE Groundwater Risk View preserves existing polygon risk choropleth fill
+        # Neutral district reference outlines (Phase 6)
         if target_selected_norm and norm_dtname == target_selected_norm:
             return {
-                'fillColor': color,
-                'color': '#FFD400',     # Glowing Gold/Yellow Accent Outline
-                'weight': 3.5,
-                'fillOpacity': 0.92,
+                'fillColor': '#808080',
+                'color': '#FFD400',     # Glowing Gold/Yellow Accent Outline for active district focus
+                'weight': 3.0,
+                'fillOpacity': 0,
+                'opacity': 1.0,
                 'dashArray': ''
             }
-
         return {
-            'fillColor': color,
-            'color': '#FFFFFF',         # Crisp White Boundary Line
-            'weight': 1.0,
-            'fillOpacity': 0.82
+            'fillColor': '#808080',
+            'color': '#808080',         # Neutral gray reference line per Phase 6
+            'weight': 1.0,              # 1.0px weight per Phase 6
+            'fillOpacity': 0,           # fillOpacity = 0 per Phase 6
+            'opacity': 0.75
         }
         
     def highlight_function(feature):
         dtname = feature.get("properties", {}).get("dtname", "")
         norm_dtname = normalize_name(dtname)
-        color = get_feature_color(dtname)
         
-        if view_mode != "risk":
-            if target_selected_norm and norm_dtname == target_selected_norm:
-                return {
-                    'fillColor': '#888888',
-                    'color': '#FFD400',
-                    'weight': 4.5,
-                    'fillOpacity': 0,
-                    'opacity': 1.0
-                }
-            return {
-                'fillColor': '#888888',
-                'color': '#FDE047',
-                'weight': 2.0,
-                'fillOpacity': 0,
-                'opacity': 0.9
-            }
-
         if target_selected_norm and norm_dtname == target_selected_norm:
             return {
-                'fillColor': color,
+                'fillColor': '#777777',
                 'color': '#FFD400',
-                'weight': 5.0,
-                'fillOpacity': 0.95
+                'weight': 4.0,
+                'fillOpacity': 0,
+                'opacity': 1.0
             }
-
         return {
-            'fillColor': color,
-            'color': '#FDE047',
-            'weight': 2.5,
-            'fillOpacity': 0.90
+            'fillColor': '#777777',
+            'color': '#FFD400',
+            'weight': 2.0,
+            'fillOpacity': 0,
+            'opacity': 0.9
         }
 
     # Filter out features with null or invalid geometry and enrich properties for hover tooltip
@@ -202,3 +166,50 @@ def add_district_boundaries(m: folium.Map, geojson_data: dict, summary_data: lis
             child.add_child(folium.Popup(popup_html, max_width=320))
     
     geojson_layer.add_to(m)
+
+
+def add_district_labels(m: folium.Map, geojson_data: dict) -> None:
+    """
+    Renders permanent GIS text labels at district centroids when District Labels layer is enabled.
+    """
+    if not isinstance(geojson_data, dict) or "features" not in geojson_data:
+        return
+
+    label_fg = folium.FeatureGroup(name="District Labels", show=True)
+
+    def extract_coords(coords):
+        flat = []
+        if not coords:
+            return flat
+        if isinstance(coords[0], (int, float)) and len(coords) >= 2:
+            return [(coords[1], coords[0])]
+        for sub in coords:
+            flat.extend(extract_coords(sub))
+        return flat
+
+    for feature in geojson_data.get("features", []):
+        dtname = feature.get("properties", {}).get("dtname", "")
+        geom = feature.get("geometry")
+        if not dtname or not geom or not geom.get("coordinates"):
+            continue
+
+        pts = extract_coords(geom["coordinates"])
+        if not pts:
+            continue
+
+        lats = [p[0] for p in pts]
+        lons = [p[1] for p in pts]
+        c_lat, c_lon = sum(lats) / len(lats), sum(lons) / len(lons)
+
+        label_html = f"""
+        <div style="font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; color: #f8fafc; text-shadow: 0px 1px 3px rgba(0,0,0,0.9); text-transform: uppercase; white-space: nowrap; pointer-events: none;">
+            {dtname.title()}
+        </div>
+        """
+        folium.Marker(
+            location=[c_lat, c_lon],
+            icon=folium.DivIcon(html=label_html, icon_size=(100, 20), icon_anchor=(50, 10))
+        ).add_to(label_fg)
+
+    label_fg.add_to(m)
+

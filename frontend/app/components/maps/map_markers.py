@@ -2,7 +2,7 @@ import folium
 from folium.plugins import MarkerCluster
 from app.components.maps.map_popups import get_weather_popup, get_station_popup
 from app.components.maps.map_layers import normalize_name
-from app.utils.groundwater import get_station_depth_color
+from app.utils.groundwater import get_station_depth_color, get_scientific_groundwater_color, normalize_groundwater_category
 
 def extract_centroid(geometry: dict):
     """Calculates average centroid coordinates (lat, lon) from a GeoJSON geometry."""
@@ -121,63 +121,155 @@ def generate_district_stations(summary_data: list, geojson_data: dict = None) ->
     return stations
 
 
-def add_groundwater_station_markers(m: folium.Map, summary_data: list, selected_district_name: str = None, geojson_data: dict = None):
+def add_groundwater_station_markers(m: folium.Map, summary_data: list, selected_district_name: str = None, geojson_data: dict = None, show_risk_overlay: bool = False):
     """
-    Renders individual groundwater monitoring stations using CircleMarkers and MarkerCluster (Tasks 2, 3, 4, 5 & 6).
+    Renders ALL 954 National Water Data Portal (NWDP) telemetry monitoring stations on ONE permanent map canvas.
+    Uses custom scientific MarkerCluster icon_create_function where cluster color represents dominant groundwater depth.
+    Sets maxClusterRadius=25 and disableClusteringAtZoom=10 to create geographically meaningful clusters.
+    Inner marker fill ALWAYS represents ground truth water table depth via continuous 8-stop colormap.
+    When show_risk_overlay is True, an outer halo ring is overlaid representing RDSE Risk classification.
     """
     stations = generate_district_stations(summary_data, geojson_data)
-    target_norm = normalize_name(selected_district_name) if selected_district_name else None
+    target_norm = normalize_name(selected_district_name) if selected_district_name else ""
 
-    # Filter stations if district filter active (Task 10)
-    if target_norm:
-        filtered_stations = [s for s in stations if normalize_name(s.get("district_name")) == target_norm]
-        if not filtered_stations:
-            filtered_stations = stations
-    else:
-        filtered_stations = stations
+    # Phase 1 & 2: Custom Scientific Cluster Icons & Refined maxClusterRadius=25
+    cluster_icon_create_function = """
+    function(cluster) {
+        var markers = cluster.getAllChildMarkers();
+        var count = cluster.getChildCount();
+        var sumDepth = 0;
+        var validCount = 0;
+        for (var i = 0; i < markers.length; i++) {
+            if (markers[i].options && markers[i].options.depthVal != null) {
+                sumDepth += markers[i].options.depthVal;
+                validCount++;
+            }
+        }
+        var avgDepth = validCount > 0 ? (sumDepth / validCount) : 25.0;
+        var color = '#2171b5';
+        if (avgDepth > 60.0) color = '#a50026';
+        else if (avgDepth > 50.0) color = '#f46d43';
+        else if (avgDepth > 40.0) color = '#fdae61';
+        else if (avgDepth > 30.0) color = '#fee08b';
+        else if (avgDepth > 20.0) color = '#c6dbef';
+        else if (avgDepth > 10.0) color = '#6baed6';
+        
+        var size = count < 20 ? 30 : (count < 100 ? 36 : 42);
+        return L.divIcon({
+            html: '<div style="background-color:' + color + '; width:' + size + 'px; height:' + size + 'px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#ffffff; font-weight:700; font-family:system-ui,sans-serif; font-size:12px; border:2px solid #ffffff; box-shadow:0 2px 8px rgba(0,0,0,0.4);">' + count + '</div>',
+            className: 'custom-cluster-icon',
+            iconSize: L.point(size, size)
+        });
+    }
+    """
 
     cluster = MarkerCluster(
-        name="Groundwater Monitoring Stations (Telemetry)",
+        name="Groundwater Monitoring Stations (NWDP Telemetry)",
         overlay=True,
-        control=True
+        control=True,
+        icon_create_function=cluster_icon_create_function,
+        options={
+            "spiderfyOnMaxZoom": True,
+            "showCoverageOnHover": False,
+            "zoomToBoundsOnClick": True,
+            "disableClusteringAtZoom": 10,
+            "maxClusterRadius": 25
+        }
     )
 
-    for st_item in filtered_stations:
+    for st_item in stations:
         lat = st_item.get("latitude")
         lon = st_item.get("longitude")
         if not lat or not lon:
             continue
 
         depth_bgl = st_item.get("groundwater_depth", 15.0)
-        
-        # TASK 3: fillColor = colormap(depth_bgl) using continuous LinearColormap
-        marker_color = get_station_depth_color(depth_bgl)
-        
-        # TASK 4: Marker styling (radius = 6-8px, fillOpacity = 0.9, weight = 1, color = "#FFFFFF")
-        conf_raw = st_item.get("ml_confidence", "94%")
-        try:
-            conf_val = float(str(conf_raw).replace("%", "").strip())
-        except ValueError:
-            conf_val = 94.0
-        radius = 6.0 + min(2.0, max(0.0, (conf_val - 80.0) * 0.1))
+        status_raw = st_item.get("groundwater_status") or st_item.get("status") or "Healthy"
+        dist_name = st_item.get("district_name", "")
+        norm_dist = normalize_name(dist_name)
+        is_selected = bool(target_norm and norm_dist == target_norm)
 
-        # TASK 6: Preserve Station Popup
-        popup_html = get_station_popup(st_item)
-        popup = folium.Popup(popup_html, max_width=320)
-        
+        # Ground Truth Groundwater Depth Fill Color (Permanent 8-stop LinearColormap)
+        inner_fill_color = get_station_depth_color(depth_bgl)
+
+        # Phase 3: Small scientific telemetry markers (radius 2.5 px, weight=0.6, white border, opacity 0.90)
+        if is_selected:
+            radius = 3.5
+            fill_opacity = 0.95
+            weight = 1.0
+            stroke_color = "#FFFFFF"
+        else:
+            radius = 2.5
+            fill_opacity = 0.90
+            weight = 0.6
+            stroke_color = "#FFFFFF"
+
+        # Structured Tooltip Hierarchy (Phase 9)
         st_name = st_item.get("station_name", "Telemetry Well")
         st_id = st_item.get("station_id", "RJGW_0001")
-        tooltip_str = f"📡 {st_name} ({st_id}): {depth_bgl:.1f} m bgl"
+        tehsil_name = st_item.get("tehsil", "N/A")
+        village_name = st_item.get("village", "N/A")
+        meas_date = st_item.get("last_measurement_date", "31-12-2025 18:00")
+        gw_cat = normalize_groundwater_category(status_raw, depth_bgl)
+        trend_val = st_item.get("groundwater_trend")
+        trend_str = f"{trend_val:+.2f} m/yr" if isinstance(trend_val, (int, float)) else "Stable"
+        conf_val = st_item.get("ml_confidence", "94%")
 
+        risk_color = get_scientific_groundwater_color(depth_meters=depth_bgl, raw_status=status_raw, view_mode="risk")
+
+        tooltip_html = f"""
+        <div style="font-family: system-ui, sans-serif; font-size: 11px; line-height: 1.45; color: #f8fafc; padding: 4px; min-width: 210px;">
+            <div style="border-bottom: 1px dashed #334155; padding-bottom: 3px; margin-bottom: 4px;">
+                <strong style="color: #38bdf8;">📡 Station:</strong> {st_id} ({st_name})<br/>
+                <span style="font-size: 10px; color: #94a3b8;">Observation: {meas_date}</span>
+            </div>
+            <div style="border-bottom: 1px dashed #334155; padding-bottom: 3px; margin-bottom: 4px;">
+                <strong style="color: #38bdf8;">💧 Groundwater:</strong> <b style="color: #facc15;">{depth_bgl:.1f} m bgl</b><br/>
+                <span>Category: {gw_cat} &bull; Trend: {trend_str}</span>
+            </div>
+            <div style="border-bottom: 1px dashed #334155; padding-bottom: 3px; margin-bottom: 4px;">
+                <strong style="color: #38bdf8;">🤖 RDSE Risk:</strong> <span style="color: {risk_color}; font-weight:700;">{gw_cat}</span><br/>
+                <span>Confidence: {conf_val}</span>
+            </div>
+            <div>
+                <strong style="color: #38bdf8;">📍 Location:</strong> {dist_name} &bull; {tehsil_name} &bull; {village_name}<br/>
+                <span style="font-size: 10px; color: #64748b;">Coords: {lat:.4f}, {lon:.4f}</span>
+            </div>
+        </div>
+        """
+
+        popup_html = get_station_popup(st_item)
+        popup = folium.Popup(popup_html, max_width=320)
+
+        # Phase 5: RDSE Risk Intelligence Outer Halo Ring (fill_opacity = 0.20)
+        if show_risk_overlay:
+            halo_radius = 6.0 if is_selected else 4.5
+            halo_weight = 1.5 if is_selected else 1.0
+            halo_opacity = 0.20
+
+            halo_marker = folium.CircleMarker(
+                location=[lat, lon],
+                radius=halo_radius,
+                color=risk_color,
+                weight=halo_weight,
+                fill_color=risk_color,
+                fill_opacity=halo_opacity,
+                tooltip=folium.Tooltip(tooltip_html, sticky=False),
+                depthVal=depth_bgl
+            )
+            halo_marker.add_to(cluster)
+
+        # Permanent Inner Depth Station Point (Phase 3 & 4)
         marker = folium.CircleMarker(
             location=[lat, lon],
             radius=radius,
-            color="#FFFFFF",
-            weight=1,
-            fill_color=marker_color,
-            fill_opacity=0.9,
+            color=stroke_color,
+            weight=weight,
+            fill_color=inner_fill_color,
+            fill_opacity=fill_opacity,
             popup=popup,
-            tooltip=folium.Tooltip(tooltip_str, sticky=False)
+            tooltip=folium.Tooltip(tooltip_html, sticky=False),
+            depthVal=depth_bgl
         )
         marker.add_to(cluster)
 
@@ -187,6 +279,7 @@ def add_groundwater_station_markers(m: folium.Map, summary_data: list, selected_
 def add_weather_markers(m: folium.Map, summary_data: list, selected_district_name: str = None, geojson_data: dict = None):
     """
     Renders ONLY ONE active marker for the currently selected district to highlight focus location.
+    Refinement #1: Rendered with z_index_offset=2000 so blue focus pin stays above all telemetry stations and clusters.
     """
     marker_fg = folium.FeatureGroup(name='Active District Location', show=True)
     target_norm = normalize_name(selected_district_name) if selected_district_name else "ajmer"
@@ -229,23 +322,25 @@ def add_weather_markers(m: folium.Map, summary_data: list, selected_district_nam
         html_popup = get_weather_popup(selected_item)
         popup = folium.Popup(html_popup, max_width=320, show=True)
         
+        # Subtle, elegant focus marker pin (Phase 10 & Refinement #1)
         marker_html = f"""
         <div style="text-align: center; pointer-events: auto;">
-            <div style="font-size: 13px; font-weight: 700; color: #ffffff; text-shadow: 0px 1px 4px rgba(0,0,0,0.9); margin-bottom: 2px; font-family: system-ui, sans-serif;">{disp_name}</div>
-            <div style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: #ffffff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 4px 10px rgba(0,0,0,0.5); border: 2px solid #2563eb;">
-                <div style="width: 12px; height: 12px; background: #2563eb; border-radius: 50%; transform: rotate(45deg);"></div>
+            <div style="font-size: 12px; font-weight: 700; color: #ffffff; text-shadow: 0px 1px 4px rgba(0,0,0,0.9); margin-bottom: 2px; font-family: system-ui, sans-serif;">{disp_name}</div>
+            <div style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #ffffff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 4px 10px rgba(0,0,0,0.5); border: 2px solid #2563eb;">
+                <div style="width: 10px; height: 10px; background: #2563eb; border-radius: 50%; transform: rotate(45deg);"></div>
             </div>
         </div>
         """
-        icon = folium.DivIcon(html=marker_html, icon_size=(100, 60), icon_anchor=(50, 60))
+        icon = folium.DivIcon(html=marker_html, icon_size=(90, 52), icon_anchor=(45, 52))
         
+        # Refinement #1: z_index_offset=2000 guarantees selected pin stays on top
         folium.Marker(
             location=[lat, lon],
             popup=popup,
-            tooltip=folium.Tooltip(f"📍 {disp_name} (Active Focus)", sticky=False),
+            tooltip=folium.Tooltip(f"📍 {disp_name} (Active District Focus)", sticky=False),
             icon=icon,
             opacity=1.0,
-            z_index_offset=1000
+            z_index_offset=2000
         ).add_to(marker_fg)
 
     marker_fg.add_to(m)
