@@ -72,63 +72,33 @@ AquaMind-AI/
 
 ---
 
-## 🚀 Getting Started with Docker (Recommended)
+## 📋 Prerequisites
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Aashutosh029/Aqua-mind-ai.git
-   cd Aqua-mind-ai
-   ```
-
-2. **Launch via Docker Compose:**
-   ```bash
-   docker compose up --build
-   ```
-
-3. **Access Services:**
-   - **Frontend Application:** `http://localhost:8501`
-   - **Backend API Gateway:** `http://localhost:8000`
-   - **Interactive Swagger Documentation:** `http://localhost:8000/docs`
-   - **ReDoc API Documentation:** `http://localhost:8000/redoc`
+Ensure you have the following tools installed on your local environment:
+- **Python**: `3.12+`
+- **Docker & Docker Compose**: `24.0+` (Recommended for one-command execution)
+- **PostgreSQL**: `15.0+` (Required only if running without Docker)
+- **Git**: `2.40+`
 
 ---
 
-## 💻 Local Development Setup
+## ⚙️ Step 1: Environment Configuration & Security Setup
 
-1. **Set up virtual environment:**
-   ```bash
-   python -m venv .venv
-   .venv\Scripts\activate  # Windows
-   # source .venv/bin/activate  # Linux / macOS
-   ```
-
-2. **Install root dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. **Run Services Individually:**
-   - **Backend:** `cd backend && uvicorn app.main:app --reload --port 8000`
-   - **Frontend:** `cd frontend && streamlit run app/main.py --server.port 8501`
-
----
-
-## ⚙️ Environment Configuration & Permanent Git Security Policy
-
-AquaMind AI enforces a **Strict Permanent Git Security & Secret Management Policy**. Sensitive credentials (API keys, secrets, database passwords) must **NEVER** be committed to Git repositories.
-
-### 1. Initializing Environment Files
-Copy the tracked `.env.example` template files to `.env` in both backend and frontend directories:
+AquaMind AI requires environment configuration files for both backend and frontend microservices. **Initialize `.env` files before running the application:**
 
 ```bash
-# Initialize Backend Environment Configuration
+# 1. Clone the repository
+git clone https://github.com/Aashutosh029/Aqua-mind-ai.git
+cd Aqua-mind-ai
+
+# 2. Initialize backend environment configuration
 cp backend/.env.example backend/.env
 
-# Initialize Frontend Environment Configuration
+# 3. Initialize frontend environment configuration
 cp frontend/.env.example frontend/.env
 ```
 
-### 2. Environment Variable Reference
+### Environment Variable Reference
 
 | Parameter | Required? | Location | Description |
 | :--- | :---: | :--- | :--- |
@@ -140,19 +110,82 @@ cp frontend/.env.example frontend/.env
 | `GEMINI_API_KEY` | **Yes** | `backend/.env` | Google Gemini AI API key |
 | `BACKEND_API_URL` | **Yes** | `frontend/.env` | Backend API gateway URL (`http://localhost:8000/api/v1`) |
 
-### 3. Security Best Practices & Secret Protection
-- **Never Commit Secrets**: Real `.env` files are ignored by `.gitignore` and must **never** be tracked by Git.
-- **Always Track `.env.example`**: Update `.env.example` whenever new configuration parameters are added so other developers have a valid template.
-- **Startup Validation**: The backend automatically validates environment variables at startup and halts cleanly if required keys are missing.
-- **Rotating Compromised Keys**: If an API key is exposed:
-  1. Revoke the key immediately at the provider (OpenWeather / Google AI Studio).
-  2. Generate a new key and update `backend/.env`.
-  3. Restart backend services: `docker compose restart backend`.
-  4. If committed to Git history, purge historical occurrences using `git-filter-repo`:
-     ```bash
-     pip install git-filter-repo
-     git filter-repo --replace-text scratch/git_replacements.txt --force
-     ```
+---
+
+## 🚀 Step 2: Quick Start with Docker (Recommended)
+
+Launch the full dual-container microservice stack (PostgreSQL + FastAPI + Streamlit) with a single command:
+
+```bash
+# Build and start all services in detached mode
+docker compose up --build -d
+```
+
+### Access Platform Services
+- **Frontend Streamlit Application**: `http://localhost:8501`
+- **Backend API Gateway**: `http://localhost:8000`
+- **Interactive Swagger API Docs**: `http://localhost:8000/docs`
+- **ReDoc API Documentation**: `http://localhost:8000/redoc`
+
+```bash
+# View live container logs
+docker compose logs -f
+
+# Shutdown container stack
+docker compose down
+```
+
+---
+
+## 💻 Step 3: Local Development Setup (Manual)
+
+If you prefer developing locally without Docker containers:
+
+### 1. Create Virtual Environment & Install Dependencies
+```bash
+# Create and activate virtual environment
+python -m venv .venv
+.venv\Scripts\activate      # Windows (PowerShell / CMD)
+# source .venv/bin/activate  # Linux / macOS
+
+# Install project dependencies
+pip install -r requirements.txt
+```
+
+### 2. Database Migration & Reference Data Seeding
+```bash
+cd backend
+
+# Run database migrations
+alembic upgrade head
+
+# Seed regional groundwater telemetry & reference datasets
+python scripts/seed_groundwater.py
+python scripts/seed_reference_data.py
+cd ..
+```
+
+### 3. Launch Services Individually
+```bash
+# Terminal 1: Launch FastAPI Backend Server
+cd backend
+uvicorn app.main:app --reload --port 8000
+
+# Terminal 2: Launch Streamlit Frontend UI
+cd frontend
+streamlit run app/main.py --server.port 8501
+```
+
+---
+
+## 🧪 Step 4: Verification & Automated Test Suite
+
+Run the comprehensive pytest suite (86 tests) to verify ML inference, API contracts, and decision engine logic:
+
+```bash
+# Execute backend test suite
+pytest backend/tests
+```
 
 ---
 
