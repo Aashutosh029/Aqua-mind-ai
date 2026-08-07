@@ -44,20 +44,39 @@ def add_district_boundaries(m: folium.Map, geojson_data: dict, summary_data: lis
         norm_dtname = normalize_name(dtname)
         color = get_feature_color(dtname)
         
-        # Selected District Highlight (3.5px Glowing Yellow Border #FFD400)
+        # TASK 1: Groundwater Depth View uses hollow boundaries (fillOpacity = 0, weight = 1, color = "#888888", opacity = 0.7)
+        if view_mode != "risk":
+            if target_selected_norm and norm_dtname == target_selected_norm:
+                return {
+                    'fillColor': '#888888',
+                    'color': '#FFD400',     # Glowing Gold/Yellow Accent Outline for active district focus
+                    'weight': 3.5,
+                    'fillOpacity': 0,
+                    'opacity': 0.9,
+                    'dashArray': ''
+                }
+            return {
+                'fillColor': '#888888',
+                'color': '#888888',         # Gray boundary reference line per Task 1
+                'weight': 1.0,              # 1.0px weight per Task 1
+                'fillOpacity': 0,           # fillOpacity = 0 per Task 1
+                'opacity': 0.7              # opacity = 0.7 per Task 1
+            }
+
+        # TASK 9: RDSE Groundwater Risk View preserves existing polygon risk choropleth fill
         if target_selected_norm and norm_dtname == target_selected_norm:
             return {
                 'fillColor': color,
                 'color': '#FFD400',     # Glowing Gold/Yellow Accent Outline
-                'weight': 3.5,          # Crisp 3.5px outline
-                'fillOpacity': 0.92,    # High opacity focus
+                'weight': 3.5,
+                'fillOpacity': 0.92,
                 'dashArray': ''
             }
 
         return {
             'fillColor': color,
             'color': '#FFFFFF',         # Crisp White Boundary Line
-            'weight': 1.0,              # 1.0px Boundary
+            'weight': 1.0,
             'fillOpacity': 0.82
         }
         
@@ -66,6 +85,23 @@ def add_district_boundaries(m: folium.Map, geojson_data: dict, summary_data: lis
         norm_dtname = normalize_name(dtname)
         color = get_feature_color(dtname)
         
+        if view_mode != "risk":
+            if target_selected_norm and norm_dtname == target_selected_norm:
+                return {
+                    'fillColor': '#888888',
+                    'color': '#FFD400',
+                    'weight': 4.5,
+                    'fillOpacity': 0,
+                    'opacity': 1.0
+                }
+            return {
+                'fillColor': '#888888',
+                'color': '#FDE047',
+                'weight': 2.0,
+                'fillOpacity': 0,
+                'opacity': 0.9
+            }
+
         if target_selected_norm and norm_dtname == target_selected_norm:
             return {
                 'fillColor': color,

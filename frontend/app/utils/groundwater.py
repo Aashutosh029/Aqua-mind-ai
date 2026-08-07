@@ -4,6 +4,33 @@ Provides standardized AquaMind AI groundwater depth categories, scientific inter
 color scales, and HTML badge formatting across all frontend modules.
 """
 from typing import Dict, Any, Optional
+from branca.colormap import LinearColormap
+
+# Continuous Hydrogeological Color Scale (Task 3)
+# 0m (#2166ac) -> 10m (#67a9cf) -> 20m (#d1e5f0) -> 30m (#fee090) -> 40m (#fc8d59) -> 50m (#d73027) -> 60m+ (#7f0000)
+DEPTH_COLORMAP = LinearColormap(
+    colors=[
+        "#2166ac",  # 0m  (Very Shallow - Blue)
+        "#67a9cf",  # 10m (Shallow - Light Blue)
+        "#d1e5f0",  # 20m (Moderate - Pale Blue)
+        "#fee090",  # 30m (Moderately Deep - Yellow)
+        "#fc8d59",  # 40m (Deep - Orange)
+        "#d73027",  # 50m (Very Deep - Red)
+        "#7f0000",  # 60m+ (Critical - Dark Red)
+    ],
+    index=[0, 10, 20, 30, 40, 50, 60],
+    vmin=0,
+    vmax=60,
+    caption="Groundwater Depth (m bgl)"
+)
+
+def get_station_depth_color(depth_meters: float) -> str:
+    """
+    Returns exact hex color from continuous LinearColormap for groundwater monitoring stations.
+    """
+    val = max(0.0, float(depth_meters if depth_meters is not None else 15.0))
+    val = min(60.0, val)
+    return DEPTH_COLORMAP.rgb_hex_str(val)
 
 # AquaMind AI Centralized Groundwater Categories Mapping
 GROUNDWATER_CATEGORIES = {
