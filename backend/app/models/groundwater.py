@@ -1,4 +1,8 @@
 from datetime import datetime, date
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .district import District
 from sqlalchemy import String, Float, DateTime, Date, ForeignKey, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 

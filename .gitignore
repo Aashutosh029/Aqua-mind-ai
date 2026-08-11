@@ -1,70 +1,125 @@
-# Byte-compiled / optimized / DLL files
+# ==============================================================================
+# AquaMind AI — Production Git Ignore Rules
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Python & Byte-compiled Files
+# ------------------------------------------------------------------------------
 __pycache__/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
 *.py[cod]
 *$py.class
-*.pyc
-.coverage
-htmlcov/
+*.so
 
+# ------------------------------------------------------------------------------
+# Virtual Environments
+# ------------------------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ------------------------------------------------------------------------------
+# Testing & Code Coverage
+# ------------------------------------------------------------------------------
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.noserc
+.tox/
+
+# ------------------------------------------------------------------------------
+# Type Checking & Linter Caches
+# ------------------------------------------------------------------------------
+.mypy_cache/
+.ruff_cache/
+.pyright/
+
+# ------------------------------------------------------------------------------
+# Jupyter Notebook Checkpoints
+# ------------------------------------------------------------------------------
+.ipynb_checkpoints/
+
+# ------------------------------------------------------------------------------
+# IDEs & Operating System Files
+# ------------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ------------------------------------------------------------------------------
+# Python Build Artifacts
+# ------------------------------------------------------------------------------
+build/
+dist/
+*.egg-info/
+*.egg
+sdist/
+
+# ------------------------------------------------------------------------------
 # Environment Files & Secrets (STRICT SECURITY RULE)
+# ------------------------------------------------------------------------------
 .env
 .env.*
 !.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+.streamlit/secrets.toml
+credentials.json
+service-account.json
+secrets.json
 
 # Cryptographic Keys & Certificates
 *.pem
 *.key
 *.p12
 
-# Cloud & Service Credentials
-credentials.json
-service-account.json
-secrets.json
+# ------------------------------------------------------------------------------
+# Local Databases & Storage
+# ------------------------------------------------------------------------------
+*.db
+*.sqlite
+*.sqlite3
 
-# Virtual Environments
-.venv/
-env/
-venv/
-ENV/
-env.bak/
-venv.bak/
+# ------------------------------------------------------------------------------
+# Logs & Token Caches
+# ------------------------------------------------------------------------------
+*.log
+logs/
+backend/logs/
+frontend/logs/
+.token_cache.json
+frontend/.token_cache.json
 
-# Streamlit & Notebooks
-.streamlit/
-.ipynb_checkpoints
+# ------------------------------------------------------------------------------
+# Temporary & Backup Files
+# ------------------------------------------------------------------------------
+*.tmp
+*.temp
+*.bak
 
-# IDEs & OS Files
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-
-# Project-specific Ignore Rules
+# ------------------------------------------------------------------------------
+# Project-Specific Ignore Rules & Experimental Outputs
+# (Note: Production ML models in backend/models/ are tracked in Git)
+# ------------------------------------------------------------------------------
 datasets/*
 !datasets/.gitkeep
 reports/*
 !reports/.gitkeep
-
-# Experimental Outputs & Temporary Artifacts (NOTE: Production ML models in backend/models/ ARE tracked)
 artifacts/
 experiments/
 outputs/
 checkpoints/
 models/experiments/
 scratch/
-
-# Logs & Token Caches
-logs/*.log
-*.log
-backend/logs/
-frontend/logs/
-.token_cache.json
-frontend/.token_cache.json
-
-# Validation output report
 backend/app/services/validation_output/
 
 # Large Raw Telemetry Datasets (>100MB)

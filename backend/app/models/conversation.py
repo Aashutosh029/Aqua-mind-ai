@@ -1,6 +1,10 @@
 import uuid
 from datetime import datetime, timezone
-from typing import List
+from typing import TYPE_CHECKING, List
+
+if TYPE_CHECKING:
+    from .chat_message import ChatMessage
+    from .user import User
 
 from sqlalchemy import String, DateTime, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship

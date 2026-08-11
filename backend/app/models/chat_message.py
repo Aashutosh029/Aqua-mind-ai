@@ -1,6 +1,10 @@
 import uuid
 from datetime import datetime, timezone
 import enum
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .conversation import Conversation
 
 from sqlalchemy import String, DateTime, ForeignKey, Text, Enum
 from sqlalchemy.orm import Mapped, mapped_column, relationship

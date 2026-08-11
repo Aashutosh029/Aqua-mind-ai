@@ -1,7 +1,12 @@
 import uuid
 from datetime import datetime, timezone
 import enum
-from typing import List, Optional
+from typing import TYPE_CHECKING, List, Optional
+
+if TYPE_CHECKING:
+    from .ai_report import AIReport
+    from .conversation import Conversation
+    from .user_preferences import UserPreferences
 
 from sqlalchemy import String, Boolean, DateTime, Enum
 from sqlalchemy.orm import Mapped, mapped_column, relationship

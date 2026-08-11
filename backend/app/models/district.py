@@ -1,5 +1,9 @@
 from datetime import datetime
-from typing import List, Optional
+from typing import TYPE_CHECKING, List, Optional
+
+if TYPE_CHECKING:
+    from .groundwater import Groundwater
+    from .weather import Weather
 from sqlalchemy import String, Float, DateTime, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
