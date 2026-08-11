@@ -33,6 +33,11 @@ jobs:
           flake8 . --count --exit-zero --max-complexity=10 --max-line-length=120 --statistics --exclude=.venv,venv,env,build,dist
 
       - name: Run Backend Pytest Suite
+        env:
+          SECRET_KEY: ci-test-secret-key-for-running-pytest-suite-32bytes
+          JWT_SECRET_KEY: ci-jwt-test-secret-key-for-running-pytest-32bytes
+          JWT_REFRESH_SECRET: ci-jwt-refresh-test-secret-key-for-pytest-32bytes
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/aquamind_test
         run: |
           pytest backend/tests
 
